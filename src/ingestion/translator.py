@@ -154,6 +154,36 @@ def _translate_local(text: str, source_lang: str) -> tuple[str, bool]:
 
 _google_lock = threading.Lock()
 _google_last = 0.0
+# Circuit breaker: consecutive chunks that failed every retry, and the current
+# pause length. When Google blocks the IP, pausing the whole run beats marking
+# thousands of articles as failed one minute at a time.
+_breaker_failures = 0
+_breaker_pause = 0.0
+
+
+def _breaker_wait() -> None:
+    """Sleep if Google has been failing consistently (pause doubles up to a cap)."""
+    global _breaker_failures, _breaker_pause
+    threshold = int(settings("ingestion.translation_breaker_threshold", 3))
+    if threshold <= 0 or _breaker_failures < threshold:
+        return
+    base = float(settings("ingestion.translation_breaker_pause", 600))
+    cap = float(settings("ingestion.translation_breaker_max_pause", 3600))
+    _breaker_pause = min(cap, _breaker_pause * 2 if _breaker_pause else base)
+    log.warning(
+        "Google Translate failing repeatedly (%d chunks in a row): pausing %.0f min",
+        _breaker_failures, _breaker_pause / 60,
+    )
+    time.sleep(_breaker_pause)
+    _breaker_failures = threshold - 1  # one more failure re-trips with a longer pause
+
+
+def _breaker_record(ok: bool) -> None:
+    global _breaker_failures, _breaker_pause
+    if ok:
+        _breaker_failures, _breaker_pause = 0, 0.0
+    else:
+        _breaker_failures += 1
 
 
 def _google_wait() -> None:
@@ -199,6 +229,7 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
     max_backoff = float(settings("ingestion.translation_max_backoff", 120))
 
     for chunk in chunks:
+        _breaker_wait()
         for attempt in range(1, max_retries + 1):
             try:
                 _google_wait()
@@ -207,6 +238,7 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
                 if not result or _looks_like_error_page(result):
                     raise RuntimeError(f"translator returned an error page: {result!r:.120}")
                 translated_chunks.append(result)
+                _breaker_record(True)
                 break
             except Exception as exc:
                 if attempt == max_retries:
@@ -216,6 +248,7 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
                     )
                     translated_chunks.append(chunk)
                     all_ok = False
+                    _breaker_record(False)
                 else:
                     time.sleep(min(_RETRY_DELAY * 2 ** (attempt - 1), max_backoff))
 

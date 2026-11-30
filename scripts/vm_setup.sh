@@ -32,11 +32,18 @@ EOF
 echo "--- connectivity check"
 .venv/bin/python - <<'EOF'
 import requests
-for url in ("https://translate.google.com", "https://www.reuters.com"):
-    try:
-        print(f"{url}: HTTP {requests.get(url, timeout=15).status_code}")
-    except Exception as exc:
-        print(f"{url}: FAILED ({type(exc).__name__}) -- the VM needs open outbound internet")
+from deep_translator import GoogleTranslator
+try:
+    out = GoogleTranslator(source="ro", target="en").translate("Bună ziua, prietene.")
+    print(f"Google Translate : OK ({out!r})")
+except Exception as exc:
+    print(f"Google Translate : FAILED ({str(exc)[:90]})")
+    print("  -> no outbound access, or this IP is rate-limited by Google; the run would pause/retry")
+try:
+    code = requests.get("https://www.bbc.com", timeout=15).status_code
+    print(f"news sites       : reachable (HTTP {code})")
+except Exception as exc:
+    print(f"news sites       : FAILED ({type(exc).__name__}) -- the VM needs open outbound internet")
 EOF
 echo "--- seed: $(($(wc -l < data/seed/all_articles.csv) - 1)) URLs"
 echo "Setup done. Smoke test:  bash scripts/vm_run.sh test"

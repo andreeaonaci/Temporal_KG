@@ -54,8 +54,9 @@ the translation failures, and then prints `FINISHED` in the log.
 | Setting (env var, exported before `start`) | Default | Meaning |
 |---|---|---|
 | `TEMPORAL_KG_INGESTION_TRANSLATION_BACKEND` | `google` | `google` or `local` (NLLB, needs torch and a GPU) |
-| `TEMPORAL_KG_INGESTION_TRANSLATION_RATE_LIMIT_DELAY` | `0.5` | Seconds between Google requests. Raise it if `status` shows many translation failures |
-| `TEMPORAL_KG_INGESTION_TRANSLATION_MAX_RETRIES` | `6` | Attempts per chunk, with exponential backoff (2 s, 4 s, … up to 120 s) |
+| `TEMPORAL_KG_INGESTION_TRANSLATION_RATE_LIMIT_DELAY` | `0.3` | Seconds between Google requests (about 3.3/s; Google's hard limit is 5/s and 200k/day). Raise it if the log shows pauses |
+| `TEMPORAL_KG_INGESTION_TRANSLATION_MAX_RETRIES` | `4` | Attempts per chunk, with exponential backoff (2 s, 4 s, 8 s) |
+| `TEMPORAL_KG_INGESTION_TRANSLATION_BREAKER_PAUSE` | `600` | After 3 chunks in a row fail, the whole run pauses this many seconds (doubling to 1 h) instead of failing articles |
 | `TEMPORAL_KG_INGESTION_SCRAPE_WORKERS` | `8` | Parallel page downloads |
 
 ## Outputs

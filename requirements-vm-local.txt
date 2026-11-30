@@ -1,0 +1,5 @@
+# Extra dependencies for the local NLLB translation backend (scripts/vm_setup.sh
+# installs these when the backend is "local"; torch comes from the PyTorch index
+# matching the machine: CUDA if nvidia-smi finds a GPU, CPU otherwise).
+transformers==4.53.2
+sentencepiece==0.2.2

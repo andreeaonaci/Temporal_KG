@@ -1,9 +1,11 @@
-# Full rerun on a VM: re-scrape and re-translate everything with Google Translate
+# Full rerun on a VM: re-scrape and re-translate everything
 
 This rebuilds the article corpus from scratch on a clean Linux machine. Every
 article we ever ingested (18,212 URLs in `data/seed/all_articles.csv`) is
-scraped again, translated to English with Google Translate (the free
-`deep-translator` endpoint), filtered for relevance, and stored. This time the
+scraped again, translated to English with the local NLLB-200 model
+(`facebook/nllb-200-distilled-600M`, downloaded from Hugging Face by
+`vm_setup.sh`; no token needed), filtered for relevance, and stored. Google
+Translate is not used by default: it blocks server IPs. This time the
 original-language text is kept in `content_raw`.
 
 The pages must be downloaded again because the old database never stored the
@@ -12,8 +14,9 @@ source text was discarded.
 
 ## Requirements
 
-- Linux with Python ≥ 3.10 and `python3-venv`. No GPU is needed.
-- About 2 GB of free disk space.
+- Linux with Python ≥ 3.10 and `python3-venv`.
+- An NVIDIA GPU is strongly recommended. On CPU the model works but is many times slower.
+- About 10 GB of free disk space (torch ~3–5 GB, model ~2.5 GB, results ~1 GB).
 - **Open outbound internet access.** The run downloads pages from thousands of
   news sites and calls `translate.google.com`.
   - In a Claude Code cloud environment, set the environment's network access to
@@ -53,7 +56,9 @@ the translation failures, and then prints `FINISHED` in the log.
 
 | Setting (env var, exported before `start`) | Default | Meaning |
 |---|---|---|
-| `TEMPORAL_KG_INGESTION_TRANSLATION_BACKEND` | `google` | `google` or `local` (NLLB, needs torch and a GPU) |
+| `TEMPORAL_KG_INGESTION_TRANSLATION_BACKEND` | `local` | `local` (NLLB) or `google`. Export it before `vm_setup.sh` too, so setup installs the right things |
+| `TEMPORAL_KG_INGESTION_TRANSLATION_GOOGLE_FALLBACK` | `false` | `true` sends languages the local model doesn't cover to Google; `false` marks them failed instead |
+| `TEMPORAL_KG_INGESTION_MIN_BODY_CHARS` | `1000` | A scraped page shorter than this (Chinese/Japanese/Korean characters count 3×) is treated as junk and the article is stored title-only |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_RATE_LIMIT_DELAY` | `0.3` | Seconds between Google requests (about 3.3/s; Google's hard limit is 5/s and 200k/day). Raise it if the log shows pauses |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_MAX_RETRIES` | `4` | Attempts per chunk, with exponential backoff (2 s, 4 s, 8 s) |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_BREAKER_PAUSE` | `600` | After 3 chunks in a row fail, the whole run pauses this many seconds (doubling to 1 h) instead of failing articles |
@@ -81,6 +86,12 @@ Do not commit the database to git. It is about 100+ MB, and it holds full
 article texts.
 
 ## Notes
+
+- **Language detection uses the domain.** On a country domain (`.cn`, `.ro`,
+  `.de`, …), a detected language the domain doesn't allow, or "unknown", is
+  replaced by the domain's language. English always wins, since many national
+  sites have English editions. The map is `_TLD_LANGS` in
+  `src/ingestion/language_detector.py`.
 
 - **Translation failures.** Google's free endpoint has no quota guarantee. When
   it throttles, requests back off and retry. An article whose translation still

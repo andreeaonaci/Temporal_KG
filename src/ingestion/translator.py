@@ -213,6 +213,14 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
     ):
         return _translate_local(text, source_lang)
 
+    if (
+        settings("ingestion.translation_backend", "google") == "local"
+        # env overrides arrive as strings, so "false" must be parsed, not truth-tested
+        and str(settings("ingestion.translation_google_fallback", True)).lower() in ("false", "0", "no")
+    ):
+        log.warning("No local model for '%s' and Google fallback is off — keeping original", source_lang)
+        return text, False
+
     try:
         from deep_translator import GoogleTranslator
     except ImportError:

@@ -226,3 +226,13 @@ def test_translator_raises_when_translation_required_and_fails():
     with patch("src.ingestion.translator._translate_text_with_status", return_value=("orig", False)):
         with pytest.raises(RuntimeError):
             t.translate(art)
+
+
+def test_local_backend_without_google_fallback_never_calls_google(monkeypatch):
+    # "af" has no local model; with the fallback off (env value "false") Google must not be tried.
+    monkeypatch.setitem(_TEST_SETTINGS, "ingestion.translation_backend", "local")
+    monkeypatch.setitem(_TEST_SETTINGS, "ingestion.translation_google_fallback", "false")
+    with patch("deep_translator.GoogleTranslator") as google:
+        out, ok = _translate_text_with_status("Goeie more", "af")
+    google.assert_not_called()
+    assert (out, ok) == ("Goeie more", False)

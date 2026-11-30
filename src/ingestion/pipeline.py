@@ -27,6 +27,7 @@ Usage
 
 from __future__ import annotations
 
+import re
 import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
@@ -45,6 +46,15 @@ from src.utils.config import settings
 from src.utils.db import DatabaseManager, get_db
 from src.utils.logger import get_logger
 from src.ingestion.translator import Translator
+
+_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
+def _body_weight(text: str) -> int:
+    """Length for the min_body_chars check; a CJK character carries about as much
+    as 3 Latin ones, so a 400-character Chinese article is not dropped as a stub."""
+    text = (text or "").strip()
+    return len(text) + 2 * len(_CJK.findall(text))
 
 
 log = get_logger(__name__)
@@ -78,6 +88,7 @@ class IngestionPipeline:
         self._scraper = ArticleScraper()
         self._scrape_enabled = bool(settings("ingestion.scrape_full_text", True))
         self._scrape_delay = float(settings("ingestion.rate_limit_delay", 1.5))
+        self._min_body = int(settings("ingestion.min_body_chars", 0))
 
     # ── Public API ────────────────────────────────────────────────────────────
 
@@ -228,8 +239,11 @@ class IngestionPipeline:
             if scraped is None:  # not prefetched (single-article callers)
                 scraped = self._scraper.fetch(article.url)
                 time.sleep(self._scrape_delay)
-            if scraped.ok:
+            if scraped.ok and _body_weight(scraped.text) >= self._min_body:
                 body_text = scraped.text
+            elif scraped.ok:
+                # Cookie walls, paywall stubs and index pages: keep the article title-only.
+                article.fetch_error = f"short_body:{len(scraped.text.strip())}"
             else:
                 article.fetch_error = scraped.error
 
@@ -245,7 +259,7 @@ class IngestionPipeline:
         article.status = ArticleStatus.CLEANED
 
         # ── Language detection ─────────────────────────────────────────────────
-        article.language = detect_language(article.content_clean)
+        article.language = detect_language(article.content_clean, article.url)
 
 
         # ── Translate to English ──────────────────────────────────────────────

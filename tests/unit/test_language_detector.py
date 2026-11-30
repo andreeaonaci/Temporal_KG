@@ -36,3 +36,18 @@ def test_romanian_text():
     lang = detect_language(text)
     # langdetect may return "ro" for Romanian
     assert lang in ("ro", "en", "unknown")   # permissive — library can vary
+
+
+def test_domain_overrides_misdetection_and_unknown():
+    junk = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+    assert detect_language(junk, "https://finance.sina.com.cn/roll/x.shtml") == "zh-cn"
+    assert detect_language("短标题", "http://news.china.com.cn/a.htm") == "zh-cn"
+
+
+def test_domain_keeps_english_and_allowed_languages():
+    en = ("China and Romania have strengthened bilateral relations "
+          "through a series of diplomatic meetings this year.")
+    assert detect_language(en, "https://www.chinadaily.com.cn/a.html") == "en"
+    assert detect_language("Hi", "https://example.com/a") == "unknown"
+    ru = "Правительство Украины провело переговоры с европейскими партнерами о поставках энергии."
+    assert detect_language(ru, "https://www.unian.ua/x") == "ru"

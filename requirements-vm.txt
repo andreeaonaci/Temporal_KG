@@ -1,0 +1,13 @@
+# Minimal dependencies for the scrape + Google-translate rerun on a fresh VM
+# (scripts/vm_setup.sh). requirements.txt is a full machine freeze and does not
+# install on a clean Linux box. No torch/transformers: Google backend only.
+deep-translator==1.11.4
+feedparser==6.0.14
+googlenewsdecoder==0.1.7
+langdetect==1.0.9
+lxml==6.1.1
+python-dotenv==1.2.3
+PyYAML==6.0.3
+requests==2.34.2
+tqdm==4.70.0
+trafilatura==2.2.0

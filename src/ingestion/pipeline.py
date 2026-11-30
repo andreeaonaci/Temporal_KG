@@ -235,7 +235,9 @@ class IngestionPipeline:
 
         text_parts = [article.title.strip(), body_text or article.content_clean.strip()]
         article.content_clean = "\n".join(part for part in text_parts if part).strip()
-        article.content_raw = ""
+        # Keep the pre-translation text: without it a bad translation can only
+        # be audited or redone by scraping the page again.
+        article.content_raw = article.content_clean
 
         if not article.content_clean and article.url:
             article.content_clean = article.url

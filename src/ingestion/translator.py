@@ -193,8 +193,13 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
     translated_chunks: list[str] = []
     all_ok = True
 
+    # Long unattended runs hit Google's free-endpoint throttling; back off
+    # exponentially instead of failing the article after a 2 s pause.
+    max_retries = int(settings("ingestion.translation_max_retries", _MAX_RETRIES))
+    max_backoff = float(settings("ingestion.translation_max_backoff", 120))
+
     for chunk in chunks:
-        for attempt in range(1, _MAX_RETRIES + 1):
+        for attempt in range(1, max_retries + 1):
             try:
                 _google_wait()
                 translator = GoogleTranslator(source=source_lang, target=target_lang)
@@ -204,15 +209,15 @@ def _translate_text_with_status(text: str, source_lang: str, target_lang: str = 
                 translated_chunks.append(result)
                 break
             except Exception as exc:
-                if attempt == _MAX_RETRIES:
+                if attempt == max_retries:
                     log.warning(
                         "Translation failed after %d attempts: %s — keeping original",
-                        _MAX_RETRIES, exc,
+                        max_retries, exc,
                     )
                     translated_chunks.append(chunk)
                     all_ok = False
                 else:
-                    time.sleep(_RETRY_DELAY)
+                    time.sleep(min(_RETRY_DELAY * 2 ** (attempt - 1), max_backoff))
 
     return "\n".join(translated_chunks), all_ok
 

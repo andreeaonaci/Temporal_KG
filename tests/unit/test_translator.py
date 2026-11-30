@@ -6,6 +6,7 @@
 
 import pytest
 from unittest.mock import patch, MagicMock
+import src.ingestion.translator as tr
 from src.ingestion.models import ArticleRecord
 from src.ingestion.translator import (
     Translator,
@@ -13,6 +14,26 @@ from src.ingestion.translator import (
     _translate_text,
     _translate_text_with_status,
 )
+
+# Pinned so these tests don't depend on config/settings.yaml (which selects the
+# local NLLB backend and disables translating unknown-language pages).
+_TEST_SETTINGS = {
+    "ingestion.translation_backend": "google",
+    "ingestion.translate_to_english": True,
+    "ingestion.translate_unknown_to_english": True,
+    "ingestion.require_translation_success": True,
+    "ingestion.translation_target_language": "en",
+}
+
+
+@pytest.fixture(autouse=True)
+def offline_translator(monkeypatch):
+    real = tr.settings
+    monkeypatch.setattr(tr, "settings", lambda key, default=None: _TEST_SETTINGS.get(key, real(key, default)))
+    monkeypatch.setattr(tr, "_google_wait", lambda: None)
+    monkeypatch.setattr(tr.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(tr, "_breaker_failures", 0)
+    monkeypatch.setattr(tr, "_breaker_pause", 0.0)
 
 
 # ── _chunk_text ───────────────────────────────────────────────────────────────
@@ -134,6 +155,16 @@ def test_translator_skips_unknown():
     assert mock_tr.call_args_list[0][0][1] == "auto"
 
 
+def test_translator_leaves_unknown_when_disabled(monkeypatch):
+    monkeypatch.setitem(_TEST_SETTINGS, "ingestion.translate_unknown_to_english", False)
+    t = Translator()
+    art = make_article(lang="unknown")
+    with patch("src.ingestion.translator._translate_text_with_status") as mock_tr:
+        t.translate(art)
+    mock_tr.assert_not_called()
+    assert art.title == "Bună ziua"
+
+
 def test_translator_translates_romanian():
     t = Translator()
     art = make_article(lang="ro")
@@ -178,7 +209,10 @@ def test_translator_marks_relevance_reason():
     art = make_article(lang="ro")
     art.relevance_reason = "china+romania_co-occurrence"
 
-    with patch("src.ingestion.translator._translate_text", return_value="translated"):
+    with patch(
+        "src.ingestion.translator._translate_text_with_status",
+        return_value=("translated", True),
+    ):
         t.translate(art)
 
     assert "translated_from_ro" in art.relevance_reason

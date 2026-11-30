@@ -58,7 +58,7 @@ the translation failures, and then prints `FINISHED` in the log.
 |---|---|---|
 | `TEMPORAL_KG_INGESTION_TRANSLATION_BACKEND` | `local` | `local` (NLLB) or `google`. Export it before `vm_setup.sh` too, so setup installs the right things |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_GOOGLE_FALLBACK` | `false` | `true` sends languages the local model doesn't cover to Google; `false` marks them failed instead |
-| `TEMPORAL_KG_INGESTION_MIN_BODY_CHARS` | `1000` | A scraped page shorter than this (Chinese/Japanese/Korean characters count 3×) is treated as junk and the article is stored title-only |
+| `TEMPORAL_KG_INGESTION_MIN_BODY_CHARS` | `500` | A scraped page shorter than this (Chinese/Japanese/Korean characters count 3×) is treated as junk and the article is stored title-only |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_RATE_LIMIT_DELAY` | `0.3` | Seconds between Google requests (about 3.3/s; Google's hard limit is 5/s and 200k/day). Raise it if the log shows pauses |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_MAX_RETRIES` | `4` | Attempts per chunk, with exponential backoff (2 s, 4 s, 8 s) |
 | `TEMPORAL_KG_INGESTION_TRANSLATION_BREAKER_PAUSE` | `600` | After 3 chunks in a row fail, the whole run pauses this many seconds (doubling to 1 h) instead of failing articles |

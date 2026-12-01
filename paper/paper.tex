@@ -16,7 +16,7 @@
 \usepackage{balance}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
-\usetikzlibrary{shapes.geometric,arrows.meta,fit,backgrounds,calc}
+\usetikzlibrary{shapes.geometric,arrows.meta,fit,backgrounds,calc,positioning}
 
 % Shared style for the result plots: greyscale, print-safe, paper fonts.
 \pgfplotsset{
@@ -218,10 +218,10 @@ and (iii) label each group of claims that report the same fact as
 
 \paragraph*{Architecture}
 Fig.~\ref{fig:architecture} shows the pipeline on a running example.
-Acquisition (panel~1) turns a URL into a deduplicated, translated,
-relevance-checked article. Extraction (panel~2) tags entities, events and
+Acquisition turns a URL into a deduplicated, translated,
+relevance-checked article. Extraction tags entities, events and
 time expressions, maps each event to the ontology, loads it into Neo4j and
-emits one claim per event mention. Adjudication (panel~3) groups claims and
+emits one claim per event mention. Claim adjudication groups claims and
 assigns verification labels, which are written back to the graph. All
 intermediate results are stored in SQLite under numbered schema migrations,
 and five competency questions are answered over the graph in Cypher. Every stage can be rerun on its
@@ -231,150 +231,200 @@ configuration.
 \begin{figure*}[t]
   \centering
   \resizebox{\textwidth}{!}{%
-\definecolor{acqC}{HTML}{3A6488}\definecolor{acqF}{HTML}{EDF2F7}
-\definecolor{extC}{HTML}{3D7558}\definecolor{extF}{HTML}{ECF4EE}
-\definecolor{adjC}{HTML}{A35A1F}\definecolor{adjF}{HTML}{F9F1E8}
-\definecolor{inkC}{HTML}{262626}\definecolor{midC}{HTML}{6E6E6E}
+\definecolor{mC}{HTML}{2F5D8A}   % learned models
+\definecolor{dC}{HTML}{B0601C}   % decisions / outputs
+\definecolor{tC}{HTML}{3F7A52}   % time
+\definecolor{gC}{HTML}{6B6B6B}   % secondary text
+\definecolor{lC}{HTML}{BDBDBD}   % rules, context
 \providecommand{\fsix}{\fontsize{6.2}{7.2}\selectfont}
+\providecommand{\ffive}{\fontsize{5.4}{6.2}\selectfont}
 \begin{tikzpicture}[
-  x=1cm, y=1cm, font=\scriptsize, text=inkC,
-  >={Stealth[length=2.3pt,width=2.1pt]},
-  flow/.style={->, line width=0.45pt, draw=inkC},
-  thin/.style={line width=0.35pt},
-  chip/.style={draw=acqC, line width=0.4pt, fill=white, rounded corners=1.2pt,
-    text width=3.5cm, minimum height=4.4mm, inner xsep=2.5pt, inner ysep=0.5pt},
-  ptitle/.style={font=\footnotesize\bfseries, text=#1, anchor=north west, inner sep=0pt},
-  note/.style={font=\fsix, text=midC, inner sep=0.6pt},
-  ent/.style={draw=acqC, line width=0.45pt, fill=white, rounded corners=1.5pt, inner xsep=2.5pt, inner ysep=1.2pt, font=\fsix},
-  rel/.style={font=\fontsize{5.2}{6}\selectfont\ttfamily, text=midC, inner sep=0.6pt, fill=extF},
-  stepn/.style={circle, fill=adjC, text=white, font=\fontsize{5.6}{6}\selectfont\bfseries, inner sep=0.8pt},
-  state/.style={draw=midC, thin, rounded corners=3.5pt, inner xsep=2pt, inner ysep=0.9pt, font=\fsix, fill=white},
-  card/.style={draw=adjC!70, thin, fill=white, rounded corners=1.2pt, text width=3.12cm, inner sep=2.2pt, anchor=north west, font=\fsix, align=left},
+  x=1cm, y=1cm, font=\scriptsize,
+  >={Stealth[length=2.4pt,width=2.2pt]},
+  flow/.style={->, line width=0.5pt},
+  hair/.style={line width=0.3pt},
+  sec/.style={font=\fsix\scshape, text=gC, anchor=south west, inner sep=0pt},
+  tok/.style={inner sep=0.6pt, anchor=base west, font=\scriptsize},
+  note/.style={font=\fsix, text=gC, inner sep=0.5pt},
+  kg/.style={circle, draw=black!75, line width=0.45pt, fill=white, minimum size=4.6mm, inner sep=0pt, font=\ffive},
+  kgc/.style={circle, draw=lC, line width=0.4pt, fill=white, minimum size=3.6mm, inner sep=0pt},
+  rel/.style={font=\ffive\ttfamily, text=gC, inner sep=0.5pt, fill=white},
+  enc/.style={trapezium, trapezium angle=72, shape border rotate=0, draw=mC, line width=0.5pt, fill=mC!7,
+    minimum width=1.25cm, minimum height=0.62cm, inner sep=1pt, font=\fsix, text=mC, align=center},
+  dec/.style={diamond, aspect=2.1, draw=dC, line width=0.5pt, fill=white, inner sep=0.4pt, font=\fsix, align=center},
+  outn/.style={font=\fsix, inner sep=0.8pt},
 ]
-% ── panels ──────────────────────────────────────────────────────────────────
-\fill[acqF, rounded corners=3pt] (0,0) rectangle (4.2,7.3);
-\fill[extF, rounded corners=3pt] (4.4,0) rectangle (10.8,7.3);
-\fill[adjF, rounded corners=3pt] (11.0,0) rectangle (18,7.3);
-\node[ptitle=acqC] at (0.18,7.12) {1\enspace Acquisition};
-\node[ptitle=extC] at (4.58,7.12) {2\enspace Extraction and temporal KG};
-\node[ptitle=adjC] at (11.18,7.12) {3\enspace Claim adjudication};
+% ── section labels and rules ───────────────────────────────────────────────
+\node[sec] at (0,6.55) {Acquisition};
+\node[sec] at (4.15,6.55) {Extraction};
+\node[sec] at (10.75,6.55) {Temporal knowledge graph (Neo4j)};
+\node[sec] at (0,3.02) {Claim adjudication};
+\foreach \a/\b in {0/3.85, 4.15/10.45, 10.75/18}{\draw[hair, draw=lC] (\a,6.5) -- (\b,6.5);}
+\draw[hair, draw=lC] (0,2.97) -- (18,2.97);
 
-% ── 1 acquisition ───────────────────────────────────────────────────────────
-\foreach \x/\lab in {0.62/{GDELT\\DOC API}, 2.1/{GDELT GKG\\BigQuery}, 3.58/{RSS\\4 feeds}}{
-  \begin{scope}[shift={(\x,6.12)}]
-    \draw[thin, draw=acqC, fill=white] (-0.36,-0.33) -- (-0.36,0.33) -- (0.2,0.33) -- (0.36,0.17) -- (0.36,-0.33) -- cycle;
-    \draw[thin, draw=acqC] (0.2,0.33) -- (0.2,0.17) -- (0.36,0.17);
-    \foreach \yy in {0.1,-0.02,-0.14}{\draw[line width=0.3pt, draw=acqC!40] (-0.25,\yy) -- (0.2,\yy);}
-    \node[note, align=center] at (0,-0.6) {\lab};
+% ── acquisition: multilingual documents -> filtering funnel -> store ───────
+\foreach \dx/\dy/\lg in {0.28/-0.22/en, 0.14/-0.11/ro, 0/0/zh}{
+  \begin{scope}[shift={(0.15+\dx,5.05+\dy)}]
+    \draw[line width=0.4pt, fill=white] (0,0) -- (0,1.0) -- (0.58,1.0) -- (0.76,0.82) -- (0.76,0) -- cycle;
+    \draw[line width=0.4pt] (0.58,1.0) -- (0.58,0.82) -- (0.76,0.82);
+    \foreach \yy in {0.66,0.52,0.38,0.24}{\draw[line width=0.8pt, draw=lC] (0.1,\yy) -- (0.58,\yy);}
+    \node[font=\ffive, text=gC, anchor=north west, inner sep=0pt] at (0.07,0.97) {\lg};
   \end{scope}}
-\draw[thin, draw=acqC] (0.62,5.12) -- (0.62,5.0) -- (3.58,5.0) -- (3.58,5.12) (2.1,5.12) -- (2.1,5.0);
-\foreach \t/\n [count=\i] in {
-  {URL dedup}/{SHA-256},
-  {Scrape}/{trafilatura, $|b|{\ge}500$},
-  {Language ID}/{langdetect + ccTLD},
-  {Translate}/{NLLB-200, keeps raw},
-  {Content dedup}/{SHA-256},
-  {Relevance}/{CN${\wedge}$RO, no sport}}{
-  \node[chip] (a\i) at (2.1,{4.55-(\i-1)*0.6}) {\textbf{\t}\hfill\mbox{\fsix\color{midC}\n}};
-}
-\draw[flow] (2.1,5.0) -- (a1.north);
-\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5}{\draw[flow] (a\i.south) -- (a\j.north);}
-\node[cylinder, shape border rotate=90, aspect=0.22, draw=acqC, line width=0.45pt, fill=white,
-  minimum width=2.2cm, minimum height=0.9cm, align=center, inner sep=0.5pt] (sql) at (2.1,0.62)
-  {\textbf{SQLite}\\[-1.5pt]{\fsix\color{midC}raw + English text}};
-\draw[flow] (a6.south) -- (sql.north);
+\node[note, align=center] at (0.62,4.45) {GDELT DOC, GKG\\4 RSS feeds};
+% funnel
+\coordinate (f1) at (1.45,6.25); \coordinate (f2) at (3.8,6.25);
+\coordinate (f3) at (3.42,4.0);  \coordinate (f4) at (1.83,4.0);
+\draw[line width=0.5pt, fill=black!2] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
+\foreach \i/\t in {0/{URL dedup},1/{scrape, $|b|{\geq}500$},2/{lang-ID + ccTLD},3/{NLLB-200 $\to$ en},4/{content dedup},5/{CN${\wedge}$RO, $\neg$sport}}{
+  \pgfmathsetmacro\yy{6.25-(\i+0.5)*0.375}
+  \node[font=\ffive] at (2.625,\yy) {\t};
+  \ifnum\i<5 \pgfmathsetmacro\yb{6.25-(\i+1)*0.375}
+    \pgfmathsetmacro\xl{1.45+0.38*(6.25-\yb)/2.25}\pgfmathsetmacro\xr{3.8-0.38*(6.25-\yb)/2.25}
+    \draw[hair, draw=lC] (\xl,\yb) -- (\xr,\yb); \fi}
+\draw[flow] (1.05,5.55) -- (1.55,5.55);
+\node[cylinder, shape border rotate=90, aspect=0.25, draw=black!75, line width=0.45pt, fill=white,
+  minimum width=1.25cm, minimum height=0.62cm, inner sep=0.4pt, font=\ffive, align=center] (sql) at (2.625,3.52)
+  {SQLite\\[-1.5pt]raw + en};
+\draw[flow] (2.625,4.0) -- (sql.north);
 
-% ── 2 extraction: example sentence ──────────────────────────────────────────
-{\setlength{\fboxsep}{0.8pt}
-\node[draw=extC!55, thin, fill=white, rounded corners=1.5pt, text width=4.25cm,
-  inner sep=3pt, anchor=north west, font=\scriptsize] (sent) at (4.6,6.78)
-  {\colorbox{acqF}{Romania} and \colorbox{acqF}{China} \textbf{\color{adjC}signed} an energy
-   agreement on \fcolorbox{extC}{white}{12 June 2025}.};}
-\draw[flow] (sql.east) -- (4.3,0.62) -- (4.3,6.45) -- (sent.west |- 0,6.45);
-\node[note, anchor=north west, align=left] (legend) at (4.6,5.95) {%
-  {\setlength{\fboxsep}{0.8pt}\colorbox{acqF}{\phantom{x}}}\,entities: rules, spaCy, DeepKE\\[0.5pt]
-  {\color{adjC}\textbf{w}}\,event trigger: lexicon, 11 types\\[0.5pt]
-  {\setlength{\fboxsep}{0.8pt}\fcolorbox{extC}{white}{\phantom{x}}}\,TIMEX3: HeidelTime, anchored at $p$};
-\node[draw=adjC, line width=0.45pt, fill=white, rounded corners=1.2pt, inner sep=2.2pt] (tuple) at (9.85,5.45) {$c=(s,\tau,I,p,d)$};
-\draw[flow] (sent.east |- 0,6.45) -| (tuple.north);
+% ── extraction: annotated sentence with argument arcs ──────────────────────
+\node[tok] (w1) at (4.3,5.35) {Romania};
+\node[tok, right=1.6pt of w1.base east, anchor=base west] (w2) {and};
+\node[tok, right=1.6pt of w2.base east, anchor=base west] (w3) {China};
+\node[tok, right=1.6pt of w3.base east, anchor=base west] (w4) {\textbf{signed}};
+\node[tok, right=1.6pt of w4.base east, anchor=base west] (w5) {an};
+\node[tok, right=1.6pt of w5.base east, anchor=base west] (w6) {energy};
+\node[tok, right=1.6pt of w6.base east, anchor=base west] (w7) {deal};
+\node[tok, right=1.6pt of w7.base east, anchor=base west] (w8) {on};
+\node[tok, right=1.6pt of w8.base east, anchor=base west] (w9) {12};
+\node[tok, right=1.6pt of w9.base east, anchor=base west] (w10) {June};
+\node[tok, right=1.6pt of w10.base east, anchor=base west] (w11) {2025};
+% argument arcs above the tokens
+\draw[hair, ->, draw=dC] (w4.north) to[out=150, in=30, looseness=0.9] (w1.north);
+\draw[hair, ->, draw=dC] (w4.north) to[out=135, in=45, looseness=1.4] (w3.north);
+\draw[hair, ->, draw=tC] (w4.north) to[out=40, in=140, looseness=0.6] (w10.north);
+% span brackets and tags below
+\newcommand{\spanmark}[4]{% from, to, colour, label
+  \draw[line width=0.7pt, draw=#3] ([yshift=-2.2pt]#1.base west) -- ([yshift=-2.2pt]#2.base east);
+  \node[font=\ffive\scshape, text=#3, anchor=north, inner sep=0.5pt] at ($([yshift=-2.8pt]#1.base west)!0.5!([yshift=-2.8pt]#2.base east)$) {#4};}
+\spanmark{w1}{w1}{mC}{ent}
+\spanmark{w3}{w3}{mC}{ent}
+\spanmark{w4}{w4}{dC}{event}
+\spanmark{w9}{w11}{tC}{timex3}
+\node[font=\ffive\ttfamily, text=tC, anchor=north] at ($(w9.base west)!0.5!(w11.base east)+(0,-0.3)$) {2025-06-12};
+% tools
+\node[note, anchor=north west, align=left] at (4.3,4.6) {%
+  {\color{mC}\rule[0.4ex]{6pt}{0.7pt}}\,entities: rules, spaCy, DeepKE\qquad
+  {\color{dC}\rule[0.4ex]{6pt}{0.7pt}}\,event + arguments: lexicon, 11 types\\
+  {\color{tC}\rule[0.4ex]{6pt}{0.7pt}}\,TIMEX3: HeidelTime, anchored at $p$\qquad
+  \phantom{\rule{6pt}{0.7pt}}\,relations: patterns, DeepKE};
+\draw[flow] (sql.east) -- (3.95,3.52) -- (3.95,5.42) -- (4.22,5.42);
 
-% mini property graph
-\node[ent] (ro) at (5.45,4.1) {Romania\,{\color{midC}(Country)}};
-\node[ent] (cn) at (5.45,2.3) {China\,{\color{midC}(Country)}};
-\node[draw=extC, line width=0.5pt, fill=white, ellipse, inner sep=1pt, font=\fsix, align=center] (ev) at (7.75,3.2) {\textbf{TradeAgreement}\\[-1pt]{\color{midC}CAMEO 057}};
-\node[draw=extC, line width=0.45pt, fill=white, rounded corners=1.5pt, inner xsep=2.5pt, inner ysep=1.2pt, font=\fsix] (tx) at (9.85,4.15) {[2025-06-12]};
-\node[draw=midC, line width=0.45pt, fill=white, rounded corners=1.5pt, inner xsep=2.5pt, inner ysep=1.2pt, font=\fsix] (ar) at (9.85,2.25) {Article};
-\draw[thin, ->] (ro) -- (ev);
-\node[rel, anchor=east] at (6.62,3.25) {PARTICIPATED\_IN};
-\draw[thin, ->] (cn) -- (ev);
-\draw[thin, ->] (ev) -- node[rel, pos=0.5]{VALID\_DURING} (tx);
-\draw[thin, ->] (ev) -- node[rel, pos=0.66]{REPORTED\_BY} (ar);
-\node[note, anchor=south] at (tx.north) {OWL-Time interval $I$};
+% ── temporal KG ────────────────────────────────────────────────────────────
+\node[draw=dC, line width=0.6pt, rounded corners=5pt, fill=white, inner xsep=3pt, inner ysep=1.5pt, font=\ffive, align=center] (ev) at (12.9,5.0) {\textbf{TradeAgreement}\\[-1pt]{\color{gC}Event, CAMEO 057}};
+\node[kg] (ro) at (11.3,5.85) {RO};
+\node[kg] (cn) at (11.3,4.2) {CN};
+\node[kg, draw=tC] (tx) at (14.45,5.8) {Time};
+\node[kg] (ar) at (14.45,4.2) {Art.};
+\node[kg, draw=dC] (cl) at (12.15,3.5) {Claim};
+\draw[hair, ->] (ev) -- node[rel, sloped, above=0.3pt]{INVOLVES} (ro);
+\draw[hair, ->] (ev) -- node[rel, sloped, below=0.3pt]{INVOLVES} (cn);
+\draw[hair, ->] (ev) -- node[rel, sloped, above=0.3pt]{HAS\_TIME} (tx);
+\draw[hair, ->] (ev) -- node[rel, sloped, below=0.3pt, pos=0.42]{REPORTED\_IN} (ar);
+\draw[hair, ->] (cl) -- node[rel, sloped, below=0.3pt]{RELATED\_TO} (ev);
+\node[note, anchor=south] at (tx.north) {[2025-06-12]};
 \node[note, anchor=north] at (ar.south) {url, $p$, $d$, prior};
-\draw[flow] (7.75,5.15) -- node[note, left=1pt, pos=0.45]{ontology mapping} (ev.north);
-% graph store
-\draw[extC!55, thin, dashed] (4.55,1.05) -- (10.65,1.05);
-\node[anchor=west, inner sep=0pt] at (4.6,0.55) {\textbf{\color{extC}Neo4j}\enspace{\fsix\color{midC}MERGE loads, indexed}};
-\node[draw=extC, line width=0.4pt, fill=white, rounded corners=1.2pt, inner sep=2pt, anchor=east] (cq) at (10.6,0.55) {CQ1--CQ5 {\fsix\color{midC}Cypher}};
+% context: the rest of the graph
+\node[kgc] (x1) at (12.0,6.3) {}; \node[kgc] (x2) at (10.95,3.45) {}; \node[kgc] (x3) at (13.45,3.35) {};
+\node[kgc] (x4) at (15.2,5.0) {};
+\draw[hair, draw=lC] (x1) -- (ro) (x1) -- (tx) (x2) -- (cn) (x3) -- (ar) (x3) -- (cn) (x4) -- (tx) (x4) -- (ar);
+\draw[flow] (10.45,5.05) -- (ev.west);
+% a competency query
+\node[draw=lC, line width=0.4pt, fill=black!2, anchor=north west, inner sep=2pt, font=\ffive\ttfamily, align=left] (cq) at (15.75,6.3)
+  {\textcolor{gC}{// CQ1}\\MATCH (e:Event)\\\ \ -[:INVOLVES]->(r)\\WHERE e.type IN\\\ \ \$economic\\RETURN e.type,\\\ \ count(*)};
+\node[note, anchor=north, align=center] at (cq.south) {CQ1--CQ5 in Cypher};
 
-% ── 3 adjudication: two claims about one agreement ─────────────────────────
-\node[card] (c1) at (11.2,6.78) {$c_1$\enspace{\color{midC}Mar 2025}\\``\dots are \textbf{negotiating} an\\energy agreement''};
-\node[card] (c2) at (14.6,6.78) {$c_2$\enspace{\color{midC}Jun 2025}\\``\dots \textbf{signed} an\\energy agreement''};
-\draw[flow] (tuple.east) -- (10.9,5.45) |- (c1.west);
-
-\newcommand{\row}[4]{%
-  \node[stepn] at (11.35,#1) {#2};
-  \node[anchor=west] at (11.52,#1) {\textbf{#3}\enspace{\fsix\color{midC}#4}};}
-\row{5.25}{a}{Group}{MiniLM, union--find}
-\node[anchor=east] at (17.85,5.25) {$\cos(c_1,c_2)=0.81\geq\tau_m$};
-\row{4.65}{b}{Contradiction}{NLI, both directions}
-\node[anchor=east] at (17.85,4.65) {$d(c_1,c_2)=0.93\geq\tau_n$};
-\row{4.05}{c}{Temporal gate}{Allen relation $\mathcal{R}(c_1,c_2)$}
-\row{2.6}{d}{Lifecycle}{zero-shot state, transitions $E_\tau$}
-\row{1.3}{e}{Verdict}{support, publisher diversity, prior}
-\foreach \yy in {5.55,4.95,4.35,2.9,1.6}{\draw[thin, draw=adjC!30] (11.2,\yy) -- (17.85,\yy);}
-
-% timeline
-\draw[thin, draw=midC] (11.9,3.3) -- (16.1,3.3);
-\foreach \m/\x in {Mar/12.4,Apr/13.2,May/14.0,Jun/14.8,Jul/15.6}{\draw[thin,draw=midC] (\x,3.26)--(\x,3.34); \node[note, below] at (\x,3.24) {\m};}
-\fill[adjC] (12.4,3.3) circle (1.6pt); \node[note, above=1.5pt] at (12.4,3.3) {$c_1$};
-\fill[adjC] (14.8,3.3) circle (1.6pt); \node[note, above=1.5pt] at (14.8,3.3) {$c_2$};
-\draw[thin, ->, draw=adjC] (12.55,3.62) -- node[note, above=0pt, text=adjC]{before} (14.65,3.62);
-\node[align=left, anchor=west, font=\fsix] at (16.25,3.45) {before $\in\mathrm{SEQ}$\\[-0.5pt]$\Rightarrow$ \textbf{evolution}};
-
-% lifecycle
-\node[state] (s1) at (12.15,2.08) {proposed};
-\node[state, draw=adjC, line width=0.7pt] (s2) at (13.7,2.08) {negotiating};
-\node[state, draw=adjC, line width=0.7pt] (s3) at (15.25,2.08) {signed};
-\node[state] (s4) at (16.75,2.08) {ratified};
-\draw[thin, ->, draw=midC] (s1) -- (s2); \draw[thin, ->, draw=midC] (s3) -- (s4);
-\draw[line width=0.85pt, ->, draw=adjC] (s2) -- node[note, below=1.5pt, text=adjC]{$\in E_\tau$} (s3);
-
+% ── claim adjudication ─────────────────────────────────────────────────────
+% source prior from the article store
+\node[draw=black!70, line width=0.4pt, rounded corners=1pt, inner sep=2pt, font=\fsix, align=center] (pri) at (1.45,2.05)
+  {source prior\\[-0.5pt]{\ffive\color{gC}domain $\to$ publisher}};
+\draw[flow] (sql.south) |- (pri.east) node[pos=0.25, coordinate]{};
+% the two claims
+\node[draw=black!70, line width=0.4pt, rounded corners=1pt, text width=2.75cm, inner sep=2pt, font=\ffive, anchor=west, align=left] (c1) at (3.5,2.35)
+  {$c_1$ \textcolor{gC}{Mar 2025}\enspace``\dots are \textbf{negotiating} an energy deal''};
+\node[draw=black!70, line width=0.4pt, rounded corners=1pt, text width=2.75cm, inner sep=2pt, font=\ffive, anchor=west, align=left] (c2) at (3.5,1.45)
+  {$c_2$ \textcolor{gC}{Jun 2025}\enspace``\dots \textbf{signed} an energy deal''};
+\draw[flow] (4.9,3.95) -- (4.9,2.68);
+\node[note, anchor=west] at (4.98,3.3) {claims $c=(s,\tau,I,p,d)$};
+% bi-encoder and cross-encoder
+\node[enc] (bi) at (7.35,2.35) {MiniLM\\[-1pt]bi-encoder};
+\node[enc] (ce) at (7.35,1.15) {DeBERTa-v3\\[-1pt]cross-enc.};
+\draw[flow] (c1.east) -- ([yshift=2pt]bi.west); \draw[flow] (c2.east) -- ++(0.15,0) |- ([yshift=-3pt]bi.west);
+\node[note, anchor=west] at (bi.east) {$\cos{=}0.81\geq\tau_m$};
+\node[font=\ffive\ttfamily, text=gC] at (7.35,0.6) {[CLS] $c_1$ [SEP] $c_2$};
+\draw[flow] (bi.south) -- (ce.north);
+% decision chain
+\node[dec] (d1) at (9.95,1.15) {$d\geq\tau_n$?};
+\node[dec] (d2) at (12.15,1.15) {$\mathcal{R}\subseteq\mathrm{SEQ}$?};
+\node[dec] (d3) at (14.35,1.15) {legal in $E_\tau$?};
+\draw[flow] (ce.east) -- node[note, above]{$d{=}0.93$} (d1.west);
+\draw[flow] (d1.east) -- node[note, above]{yes} (d2.west);
+\draw[flow] (d2.east) -- node[note, above]{yes} (d3.west);
+\node[outn, text=gC] (o1) at (9.95,0.45) {consistent};
+\node[outn, text=dC] (o2) at (12.15,0.45) {contradiction};
+\node[outn, text=dC] (o3) at (14.35,0.45) {contradiction};
+\draw[flow, draw=gC] (d1.south) -- node[note, right]{no} (o1.north);
+\draw[flow, draw=gC] (d2.south) -- node[note, right]{no} (o2.north);
+\draw[flow, draw=gC] (d3.south) -- node[note, right]{no} (o3.north);
+\node[outn, font=\fsix\bfseries, text=tC] (evo) at (15.75,1.15) {evolution};
+\draw[flow] (d3.east) -- node[note, above]{yes} (evo.west);
+% inset: Allen timeline over the second decision
+\draw[hair, draw=gC] (11.2,2.35) -- (13.1,2.35);
+\foreach \x/\m in {11.4/M,11.75/A,12.1/M,12.45/J,12.8/J}{\draw[hair,draw=gC] (\x,2.32) -- (\x,2.38);}
+\fill[tC] (11.4,2.35) circle (1.5pt); \fill[tC] (12.45,2.35) circle (1.5pt);
+\node[font=\ffive, text=tC, above=1pt] at (11.4,2.35) {$c_1$};
+\node[font=\ffive, text=tC, above=1pt] at (12.45,2.35) {$c_2$};
+\node[font=\ffive, text=gC, below=0.5pt] at (11.4,2.32) {Mar}; \node[font=\ffive, text=gC, below=0.5pt] at (12.45,2.32) {Jun};
+\draw[hair, ->, draw=tC] (11.5,2.62) -- node[font=\ffive, text=tC, above=-1pt]{before} (12.35,2.62);
+\draw[hair, dotted, draw=lC] (12.15,2.2) -- (d2.north);
+% inset: lifecycle state machine over the third decision
+\foreach \s/\x [count=\k] in {P/13.35,N/13.9,S/14.45,R/15.0}{\node[circle, draw=gC, line width=0.4pt, minimum size=3.4mm, inner sep=0pt, font=\ffive] (q\k) at (\x,2.4) {\s};}
+\draw[hair, ->, draw=gC] (q1) -- (q2); \draw[hair, ->, draw=gC] (q3) -- (q4);
+\draw[line width=0.8pt, ->, draw=dC] (q2) -- (q3);
+\draw[line width=0.6pt, draw=dC] (q2) circle (1.9mm) (q3) circle (1.9mm);
+\node[font=\ffive, text=gC, align=center] at (14.2,2.83) {proposed$\to$negotiating$\to$signed$\to$ratified};
+\draw[hair, dotted, draw=lC] (14.35,2.2) -- (d3.north);
 % verdict
-\foreach \v/\x [count=\k] in {corroborated/12.1,{weakly supported}/13.8,contradictory/15.5,unresolved/16.95}{
-  \node[draw=midC, thin, rounded corners=1.2pt, inner xsep=2pt, inner ysep=0.9pt, font=\fsix, fill=white] (v\k) at (\x,0.62) {\v};}
-\node[draw=adjC, fill=adjC, text=white, rounded corners=1.2pt, inner xsep=2pt, inner ysep=0.9pt, font=\fsix\bfseries] at (v2) {weakly supported};
-\draw[flow, draw=adjC] (v1.west) -- (cq.east);
+\node[draw=black!70, line width=0.4pt, rounded corners=1pt, inner sep=2.2pt, font=\fsix, align=left, anchor=west] (ver) at (16.45,1.15)
+  {\textbf{group label}\\[-0.5pt]
+   {\ffive\color{gC}corroborated}\\[-1.5pt]
+   {\ffive\color{dC}\textbf{weakly supported}}\\[-1.5pt]
+   {\ffive\color{gC}contradictory}\\[-1.5pt]
+   {\ffive\color{gC}unresolved}};
+\draw[flow] (evo.east) -- (ver.west);
+\draw[flow, draw=gC] (pri.south) -- (1.45,0.02) -| (17.25,0.3) -- (ver.south);
+\node[note, anchor=north] at (5.2,0.0) {support count, publisher diversity, source prior};
+\draw[flow, draw=dC] (ver.north) |- (cl.east);
 \end{tikzpicture}%
   }
-  \caption{System architecture, following one example through the pipeline.
-  (1)~Acquisition: URL deduplication, full-text scraping (bodies shorter than
-  $|b|=500$ characters are discarded), language identification with a
-  country-domain prior, translation to English with the original text kept,
-  content deduplication and the China--Romania relevance filter.
-  (2)~Extraction: entities, event triggers and TIMEX3 expressions are tagged
-  in each sentence; the event is mapped to the ontology and stored in Neo4j
-  with its participants, interval and source article, and each event mention
-  becomes a claim $c=(s,\tau,I,p,d)$: sentence, event type, interval,
-  publication time, source domain.
-  (3)~Adjudication of two claims about the same agreement: (a)~they are
-  grouped ($\tau_m=0.75$); (b)~NLI finds the sentences incompatible
-  ($\tau_n=0.5$); (c)~their dates stand in the Allen relation
-  \emph{before}, a sequential relation, so the disagreement is evolution, not
-  contradiction; (d)~\emph{negotiating}$\to$\emph{signed} is a legal
-  lifecycle transition; (e)~with two reports and no contradiction the group
-  is \emph{weakly supported}, and the label is written back to the graph.
-  Scores in (a) and (b) are illustrative.}
+  \caption{System architecture, with one example followed through the
+  pipeline. \emph{Acquisition}: multilingual articles pass a filtering
+  sequence (URL deduplication; full-text scraping, discarding bodies shorter
+  than 500 characters; language identification with a country-domain prior;
+  NLLB-200 translation; content deduplication; China--Romania relevance) into
+  SQLite, which keeps the original text. \emph{Extraction}: entities, event
+  triggers with their arguments, and TIMEX3 expressions are tagged; every
+  event mention becomes a claim $c=(s,\tau,I,p,d)$ (sentence, event type,
+  interval, publication time, source domain). \emph{Temporal KG}: the event,
+  its participants, time and source article are merged into Neo4j (grey:
+  the rest of the graph) and queried in Cypher. \emph{Claim adjudication}:
+  two claims about the same agreement are grouped by a MiniLM bi-encoder
+  ($\tau_m=0.75$) and scored by an NLI cross-encoder ($\tau_n=0.5$); since
+  their dates stand in the sequential relation \emph{before} and
+  \emph{negotiating}$\to$\emph{signed} is a legal lifecycle transition, the
+  disagreement is classified as evolution, and the group, with two reports
+  and no contradiction, is labelled \emph{weakly supported} in the graph.
+  Scores are illustrative.}
   \label{fig:architecture}
 \end{figure*}
 
@@ -391,7 +441,7 @@ Radio Romania International, Radio Free Europe, Bursa.ro), each with a prior
 credibility between 0.6 and 0.8.
 
 \paragraph*{Pipeline}
-Each URL passes through seven steps (Fig.~\ref{fig:architecture}, panel~1).
+Each URL passes through seven steps (Fig.~\ref{fig:architecture}, \emph{Acquisition}).
 \begin{enumerate}
   \item \emph{URL deduplication}: the SHA-256 hash of the URL is checked
         against all stored articles.
@@ -499,12 +549,15 @@ the most specific relation is returned: two single-day events on the same date
 are \emph{equals}, not \emph{meets}.
 
 \paragraph*{Graph schema}
-Neo4j holds four node labels, \texttt{Entity} (with subtypes Person,
-Organization, Location, Country), \texttt{Event} (one subtype per ontology
-type), \texttt{Article} and \texttt{TemporalExpression}, plus \texttt{Claim}
-nodes for claim groups. The main relationships are \texttt{PARTICIPATED\_IN},
-\texttt{OCCURRED\_AT}, \texttt{VALID\_DURING}, \texttt{REPORTED\_BY} (carrying
-URL, publication time and credibility) and \texttt{CORROBORATES}. The loader
+Neo4j holds five node labels: \texttt{Entity} (Person, Organization,
+Location, Country), \texttt{Event} (typed by the ontology), \texttt{Article},
+\texttt{TemporalExpression} and \texttt{Claim}. Events point to their
+participants (\texttt{INVOLVES}) and time (\texttt{HAS\_TIME}); events,
+entities, time expressions and claims point to their source article
+(\texttt{REPORTED\_IN}), which carries URL, publication time and
+credibility; articles point to the entities they mention (\texttt{MENTIONS});
+claims point to the event they report, and extracted relations link entities
+(\texttt{RELATED\_TO}). The loader
 uses \texttt{MERGE}, so repeated loads never duplicate nodes, and indexes the
 canonical entity name, the event type and the article URL hash.
 

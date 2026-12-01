@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Blind pair annotation in the browser, for the human evaluation sets.
+
+Each annotator runs this on their own machine; nobody sees anyone else's
+labels or the system's prediction. Every answer is saved immediately, so you
+can close the page and resume later.
+
+    python scripts/annotate.py --pool nli_ablation --annotator ana
+    python scripts/annotate.py --pool semantic_ablation --annotator ana
+    python scripts/annotate.py --pool mined_pairs --annotator ana
+    python scripts/annotate.py --pairs my_pairs.json --task relation --annotator ana
+
+Then open http://127.0.0.1:8765. Keys: 1/2/3 (relation task: 1-5), Backspace to
+go back one pair. Labels go to data/evaluation/human/<pool>__<annotator>.json in
+the same format as the LLM-judge files, so scripts/score_judge_pools.py --human
+and scripts/evaluate_argument_check.py --labels read them directly.
+
+Pairs files: JSON list of {"id", "sentence_a", "sentence_b"}, optionally with
+"date_a"/"date_b" (shown for the relation task). Identical pairs are shown once
+and the label is saved for every id.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import re
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EVAL = ROOT / "data" / "evaluation"
+
+TASKS = {
+    "same_claim": {
+        "key": "same_claim",
+        "question": "Do A and B report the same real-world claim or event?",
+        "options": [("Same claim", True), ("Different", False), ("Unsure", None)],
+        "guide": "Same claim: the same event or statement, possibly in other words, from another outlet, "
+        "or with a different site name at the end. Different: other people, other dates, another "
+        "meeting or event, or unrelated text, even if the wording is similar.",
+    },
+    "contradiction": {
+        "key": "contradiction",
+        "question": "Do A and B contradict each other about the same event?",
+        "options": [("Contradiction", True), ("No contradiction", False), ("Unsure", None)],
+        "guide": "Contradiction: both are about the same event and cannot both be true (12 vs. 2 injured; "
+        "signed vs. collapsed; confirmed vs. denied). Not a contradiction: paraphrases, duplicates, "
+        "complementary details, different events, or unrelated text.",
+    },
+    "relation": {
+        "key": "relation",
+        "question": "How do A and B relate, given their dates?",
+        "options": [("Contradiction", "contradiction"), ("Evolution", "evolution"),
+                    ("Consistent", "consistent"), ("Unrelated", "unrelated"), ("Unsure", None)],
+        "guide": "Contradiction: same event, same time, incompatible facts. Evolution: the same process at "
+        "different times (proposed, then signed). Consistent: compatible reports. Unrelated: different events.",
+    },
+}
+POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim"}
+FAST_SECONDS = 3.0  # an answer faster than this is kept but marked, see label_pairs.py history
+
+
+def load_units(pairs_path: Path, annotator: str) -> list[dict]:
+    """Group identical pairs; shuffle with a per-annotator seed (order effects differ per person)."""
+    units: dict[tuple, dict] = {}
+    for p in json.loads(pairs_path.read_text(encoding="utf-8")):
+        key = tuple(sorted((p["sentence_a"].strip(), p["sentence_b"].strip())))
+        unit = units.setdefault(key, {"ids": [], "a": p["sentence_a"].strip(), "b": p["sentence_b"].strip(),
+                                       "date_a": p.get("date_a"), "date_b": p.get("date_b")})
+        unit["ids"].append(p["id"])
+    out = list(units.values())
+    random.Random(int(hashlib.sha256(annotator.encode()).hexdigest(), 16)).shuffle(out)
+    for i, u in enumerate(out):
+        u["uid"] = i
+    return out
+
+
+class Store:
+    def __init__(self, path: Path, annotator: str, task: str, source: str) -> None:
+        self.path = path
+        self.data = {"annotator": annotator, "task": task, "source": source, "items": []}
+        if path.exists():
+            self.data = json.loads(path.read_text(encoding="utf-8"))
+        self.by_id = {i["id"]: i for i in self.data["items"]}
+
+    def save(self, ids: list[str], key: str, value, seconds: float) -> None:
+        for pid in ids:
+            item = {"id": pid, key: value, "seconds": round(seconds, 1),
+                    "fast": seconds < FAST_SECONDS, "labelled_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+            if key == "relation":
+                item["contradiction"] = None if value is None else value == "contradiction"
+            self.by_id[pid] = item
+        self.data["items"] = list(self.by_id.values())
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(self.path)  # atomic: a crash never leaves a half-written file
+
+
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Pair annotation</title>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#dcdcd6;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#21211f;--ink:#ecece8;--muted:#9a9a93;--line:#3a3a36;--accent:#7aa7d6}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}.muted{color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0 18px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.q{font-weight:600;margin:0 0 12px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.s b{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button:hover,button:focus-visible{border-color:var(--accent);outline:none}
+button kbd{font:12px ui-monospace,monospace;color:var(--muted);margin-right:6px}
+details{margin-top:24px}.done{font-size:18px;margin-top:40px}
+</style></head><body><main>
+<header><h1 id="title"></h1><span class="muted" id="count"></span></header>
+<div class="bar"><i id="prog" style="width:0"></i></div>
+<div id="card"></div>
+<details><summary>Guidelines</summary><p id="guide" class="muted"></p>
+<p class="muted">Judge only from the two texts. Use Unsure rarely. Backspace goes back one pair.</p></details>
+</main><script>
+let S=null,pos=0,shown=0;
+async function load(){S=await (await fetch('/state')).json();document.title=S.title;
+ document.getElementById('title').textContent=S.title;document.getElementById('guide').textContent=S.guide;
+ pos=S.units.findIndex(u=>!u.done);if(pos<0)pos=S.units.length;render();}
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function render(){const done=S.units.filter(u=>u.done).length;
+ document.getElementById('count').textContent=done+' / '+S.units.length+' labelled';
+ document.getElementById('prog').style.width=(100*done/S.units.length)+'%';
+ const c=document.getElementById('card');
+ if(pos>=S.units.length){c.innerHTML='<p class="done">All pairs labelled. Thank you! The file is saved: '+esc(S.out)+'</p>';return}
+ const u=S.units[pos],d=(x)=>x?' <span class="muted">('+esc(x)+')</span>':'';
+ c.innerHTML='<p class="q">'+esc(S.question)+'</p>'+
+  '<div class="s"><b>A'+(S.dates?d(u.date_a):'')+'</b>'+esc(u.a)+'</div>'+
+  '<div class="s"><b>B'+(S.dates?d(u.date_b):'')+'</b>'+esc(u.b)+'</div>'+
+  '<div class="opts">'+S.options.map((o,i)=>'<button data-i="'+i+'"'+(u.value_index===i?' style="border-color:var(--accent)"':'')+'><kbd>'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div>'+
+  '<p class="muted">Pair '+(pos+1)+' of '+S.units.length+(u.done?' (already labelled, choose again to change)':'')+'</p>';
+ c.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));shown=performance.now();}
+async function answer(i){const u=S.units[pos];const r=await fetch('/label',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({uid:u.uid,option:i,seconds:(performance.now()-shown)/1000})});
+ if(!r.ok){alert('Not saved: '+await r.text());return}
+ u.done=true;u.value_index=i;pos=S.units.findIndex((x,k)=>k>pos&&!x.done);if(pos<0)pos=S.units.findIndex(x=>!x.done);if(pos<0)pos=S.units.length;render();}
+document.addEventListener('keydown',e=>{if(!S||e.target.tagName==='INPUT')return;
+ if(e.key==='Backspace'){e.preventDefault();pos=Math.max(0,Math.min(pos,S.units.length)-1);render();return}
+ const n=parseInt(e.key,10);if(n>=1&&n<=S.options.length&&pos<S.units.length)answer(n-1);});
+load();
+</script></body></html>"""
+
+
+def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
+    values = [v for _, v in task["options"]]
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):  # quiet console
+            pass
+
+        def _send(self, code: int, body: bytes, ctype: str) -> None:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path == "/":
+                return self._send(200, PAGE.encode(), "text/html; charset=utf-8")
+            if self.path == "/state":
+                state = []
+                for u in units:
+                    item = store.by_id.get(u["ids"][0])
+                    done = item is not None and task["key"] in item
+                    state.append({"uid": u["uid"], "a": u["a"], "b": u["b"], "date_a": u["date_a"],
+                                  "date_b": u["date_b"], "done": done,
+                                  "value_index": values.index(item[task["key"]]) if done else None})
+                body = {"title": title, "question": task["question"], "guide": task["guide"],
+                        "options": [label for label, _ in task["options"]], "units": state,
+                        "dates": show_dates, "out": str(store.path.relative_to(ROOT))}
+                return self._send(200, json.dumps(body).encode(), "application/json")
+            self._send(404, b"not found", "text/plain")
+
+        def do_POST(self):
+            if self.path != "/label":
+                return self._send(404, b"not found", "text/plain")
+            try:
+                req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0))
+                unit = units[int(req["uid"])]
+                value = values[int(req["option"])]
+                store.save(unit["ids"], task["key"], value, float(req.get("seconds", 0)))
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                return self._send(400, f"bad request: {exc}".encode(), "text/plain")
+            self._send(200, b"ok", "text/plain")
+
+    return Handler
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--annotator", required=True, help="your short name, e.g. ana (letters, digits, - or _)")
+    ap.add_argument("--pool", choices=sorted(POOL_TASK), help="one of the released pools in data/evaluation/")
+    ap.add_argument("--pairs", type=Path, help="any pairs file instead of --pool")
+    ap.add_argument("--task", choices=sorted(TASKS), help="required with --pairs")
+    ap.add_argument("--port", type=int, default=8765)
+    args = ap.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", args.annotator):
+        ap.error("--annotator: use letters, digits, '-' or '_' only")
+    if bool(args.pool) == bool(args.pairs):
+        ap.error("give exactly one of --pool or --pairs")
+    if args.pool:
+        pairs, task_name, name = EVAL / f"{args.pool}_blind.json", POOL_TASK[args.pool], args.pool
+    else:
+        if not args.task:
+            ap.error("--pairs needs --task")
+        pairs, task_name, name = args.pairs, args.task, args.pairs.stem.removesuffix("_blind")
+    task = TASKS[task_name]
+    out = EVAL / "human" / f"{name}__{args.annotator}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    units = load_units(pairs, args.annotator)
+    store = Store(out, args.annotator, task_name, str(pairs))
+    title = f"{name} · {args.annotator}"
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, task_name == "relation"))
+    done = sum(1 for u in units if u["ids"][0] in store.by_id)
+    print(f"{len(units)} pairs ({done} already labelled). Open http://127.0.0.1:{args.port}  (Ctrl-C to stop)")
+    print(f"Labels are saved to {out.relative_to(ROOT)}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped. Run the same command to continue.")
+
+
+if __name__ == "__main__":
+    main()

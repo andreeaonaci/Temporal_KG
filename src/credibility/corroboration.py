@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from src.credibility.argument_check import contradicts
 from src.credibility.contradiction_nli import ContradictionDetector
 from src.credibility.publisher_networks import resolve_publisher
 from src.credibility.scorer import CredibilityScorer
@@ -77,6 +78,9 @@ class CorroborationAnalyzer:
         self._use_nli_contradiction = bool(
             settings("credibility.contradiction_nli.enabled", True)
         )
+        # "argument" (default): argument-level check; "nli": the original NLI-only
+        # detector, which failed on the mined pool (paper, Sec. IX-B). See argument_check.py.
+        self._contradiction_mode = str(settings("credibility.contradiction_nli.mode", "argument"))
         self._min_contradiction_relevance = float(
             settings("credibility.contradiction_nli.min_relevance_similarity", 0.15)
         )
@@ -384,7 +388,9 @@ class CorroborationAnalyzer:
         NLI disagreement as a contradiction when either date is unresolved
         -- there's no temporal evidence to reclassify it as evolution.
         """
-        if not self._use_nli_contradiction or not self._contradiction_detector.available():
+        if not self._use_nli_contradiction:
+            return False, False
+        if self._contradiction_mode != "argument" and not self._contradiction_detector.available():
             return False, False
         distinct: dict[str, EvidenceRecord] = {}
         for item in items:
@@ -406,8 +412,12 @@ class CorroborationAnalyzer:
                     )
                     if relevance < self._min_contradiction_relevance:
                         continue
-                if not self._contradiction_detector.is_contradiction(
-                    sentences[i], sentences[j]
+                if not contradicts(
+                    self._contradiction_mode,
+                    sentences[i],
+                    sentences[j],
+                    self._contradiction_detector.contradiction_score,
+                    self._contradiction_detector.threshold,
                 ):
                     continue
 

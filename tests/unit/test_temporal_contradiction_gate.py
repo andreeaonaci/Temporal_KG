@@ -17,9 +17,24 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
+import src.credibility.corroboration as corroboration
 from src.credibility.contradiction_nli import ContradictionDetector
 from src.credibility.corroboration import CorroborationAnalyzer
 from src.credibility.semantic_similarity import SemanticSimilarityScorer
+
+
+@pytest.fixture(autouse=True)
+def nli_mode(monkeypatch):
+    # These tests exercise the temporal gate given an NLI signal; the default
+    # "argument" mode (tested in test_argument_check.py) would not fire on them.
+    real = corroboration.settings
+    monkeypatch.setattr(
+        corroboration,
+        "settings",
+        lambda key, default=None: "nli" if key == "credibility.contradiction_nli.mode" else real(key, default),
+    )
 
 
 class FakeContradictionDetector(ContradictionDetector):

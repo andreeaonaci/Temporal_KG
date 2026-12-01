@@ -231,200 +231,182 @@ configuration.
 \begin{figure*}[t]
   \centering
   \resizebox{\textwidth}{!}{%
-\definecolor{mC}{HTML}{2F5D8A}   % learned models
-\definecolor{dC}{HTML}{B0601C}   % decisions / outputs
-\definecolor{tC}{HTML}{3F7A52}   % time
-\definecolor{gC}{HTML}{6B6B6B}   % secondary text
-\definecolor{lC}{HTML}{BDBDBD}   % rules, context
+\definecolor{entC}{HTML}{2F6DB5}\definecolor{entF}{HTML}{DDE9F8}
+\definecolor{evtC}{HTML}{D27A22}\definecolor{evtF}{HTML}{FCE8D2}
+\definecolor{timC}{HTML}{2E8B57}\definecolor{timF}{HTML}{DCF0E3}
+\definecolor{clmC}{HTML}{7A55A8}\definecolor{clmF}{HTML}{EDE5F6}
+\definecolor{modC}{HTML}{3E4C9A}\definecolor{modF}{HTML}{E2E6F6}
+\definecolor{decC}{HTML}{A9790F}\definecolor{decF}{HTML}{FFF4D6}
+\definecolor{badC}{HTML}{C0392B}\definecolor{badF}{HTML}{F9DFDC}
+\definecolor{gC}{HTML}{6B6B6B}\definecolor{lC}{HTML}{C9C9C9}\definecolor{bgF}{HTML}{F5F6F8}
 \providecommand{\fsix}{\fontsize{6.2}{7.2}\selectfont}
 \providecommand{\ffive}{\fontsize{5.4}{6.2}\selectfont}
 \begin{tikzpicture}[
   x=1cm, y=1cm, font=\scriptsize,
-  >={Stealth[length=2.4pt,width=2.2pt]},
-  flow/.style={->, line width=0.5pt},
+  >={Stealth[length=2.6pt,width=2.4pt]},
+  flow/.style={->, line width=0.55pt, draw=black!80},
+  soft/.style={->, line width=0.45pt, draw=gC},
   hair/.style={line width=0.3pt},
-  sec/.style={font=\fsix\scshape, text=gC, anchor=south west, inner sep=0pt},
-  tok/.style={inner sep=0.6pt, anchor=base west, font=\scriptsize},
-  note/.style={font=\fsix, text=gC, inner sep=0.5pt},
-  kg/.style={circle, draw=black!75, line width=0.45pt, fill=white, minimum size=4.6mm, inner sep=0pt, font=\ffive},
-  kgc/.style={circle, draw=lC, line width=0.4pt, fill=white, minimum size=3.6mm, inner sep=0pt},
+  sec/.style={font=\fsix\bfseries\scshape, text=gC, anchor=south west, inner sep=0pt},
+  tok/.style={inner sep=0.7pt, anchor=base west, font=\scriptsize},
+  box/.style={draw=#1, fill=white, line width=0.45pt, rounded corners=2pt},
+  kg/.style={circle, draw=#1C, fill=#1F, line width=0.6pt, minimum size=5.4mm, inner sep=0pt, font=\ffive\bfseries, text=#1C},
+  ctx/.style={circle, draw=lC, fill=white, line width=0.4pt, minimum size=3.4mm, inner sep=0pt},
   rel/.style={font=\ffive\ttfamily, text=gC, inner sep=0.5pt, fill=white},
-  enc/.style={trapezium, trapezium angle=72, shape border rotate=0, draw=mC, line width=0.5pt, fill=mC!7,
-    minimum width=1.25cm, minimum height=0.62cm, inner sep=1pt, font=\fsix, text=mC, align=center},
-  dec/.style={diamond, aspect=2.1, draw=dC, line width=0.5pt, fill=white, inner sep=0.4pt, font=\fsix, align=center},
-  outn/.style={font=\fsix, inner sep=0.8pt},
+  enc/.style={draw=modC, fill=modF, line width=0.55pt, rounded corners=2.5pt, text width=1.18cm,
+    minimum height=0.62cm, inner sep=1pt, font=\fsix, text=modC, align=center},
+  dec/.style={diamond, aspect=2.0, draw=decC, fill=decF, line width=0.55pt, inner sep=0.3pt, font=\fsix, align=center},
+  pill/.style={draw=#1C, fill=#1F, line width=0.5pt, rounded corners=4pt, inner xsep=3pt, inner ysep=1.2pt, font=\fsix\bfseries, text=#1C},
 ]
-% ── section labels and rules ───────────────────────────────────────────────
-\node[sec] at (0,6.55) {Acquisition};
-\node[sec] at (4.15,6.55) {Extraction};
-\node[sec] at (10.75,6.55) {Temporal knowledge graph (Neo4j)};
-\node[sec] at (0,3.02) {Claim adjudication};
-\foreach \a/\b in {0/3.85, 4.15/10.45, 10.75/18}{\draw[hair, draw=lC] (\a,6.5) -- (\b,6.5);}
-\draw[hair, draw=lC] (0,2.97) -- (18,2.97);
+% ── section labels ─────────────────────────────────────────────────────────
+\node[sec] at (0,6.6) {Acquisition};
+\node[sec] at (4.15,6.6) {Extraction};
+\node[sec] at (10.75,6.6) {Temporal knowledge graph};
+\node[sec] at (0,3.0) {Claim adjudication};
+\foreach \a/\b in {0/3.9, 4.15/10.5, 10.75/18}{\draw[hair, draw=lC] (\a,6.55) -- (\b,6.55);}
+\draw[hair, draw=lC] (0,2.95) -- (18,2.95);
 
-% ── acquisition: multilingual documents -> filtering funnel -> store ───────
-\foreach \dx/\dy/\lg in {0.28/-0.22/en, 0.14/-0.11/ro, 0/0/zh}{
-  \begin{scope}[shift={(0.15+\dx,5.05+\dy)}]
-    \draw[line width=0.4pt, fill=white] (0,0) -- (0,1.0) -- (0.58,1.0) -- (0.76,0.82) -- (0.76,0) -- cycle;
-    \draw[line width=0.4pt] (0.58,1.0) -- (0.58,0.82) -- (0.76,0.82);
-    \foreach \yy in {0.66,0.52,0.38,0.24}{\draw[line width=0.8pt, draw=lC] (0.1,\yy) -- (0.58,\yy);}
-    \node[font=\ffive, text=gC, anchor=north west, inner sep=0pt] at (0.07,0.97) {\lg};
+% ── acquisition ────────────────────────────────────────────────────────────
+\foreach \dx/\dy/\lg/\col in {0.3/-0.24/en/entF, 0.15/-0.12/ro/timF, 0/0/zh/evtF}{
+  \begin{scope}[shift={(0.12+\dx,5.0+\dy)}]
+    \draw[line width=0.45pt, fill=white] (0,0) -- (0,1.0) -- (0.58,1.0) -- (0.76,0.82) -- (0.76,0) -- cycle;
+    \draw[line width=0.45pt] (0.58,1.0) -- (0.58,0.82) -- (0.76,0.82);
+    \fill[\col] (0.08,0.08) rectangle (0.68,0.3);
+    \foreach \yy in {0.68,0.55,0.42}{\draw[line width=0.8pt, draw=lC] (0.1,\yy) -- (0.56,\yy);}
+    \node[font=\ffive\bfseries, inner sep=0pt] at (0.38,0.19) {\lg};
   \end{scope}}
-\node[note, align=center] at (0.62,4.45) {GDELT DOC, GKG\\4 RSS feeds};
-% funnel
-\coordinate (f1) at (1.45,6.25); \coordinate (f2) at (3.8,6.25);
-\coordinate (f3) at (3.42,4.0);  \coordinate (f4) at (1.83,4.0);
-\draw[line width=0.5pt, fill=black!2] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
+\coordinate (docs) at (1.18,5.45);
+\node[font=\ffive, text=gC, align=center] at (0.62,4.4) {GDELT DOC, GKG\\RSS feeds};
+\coordinate (f1) at (1.5,6.3); \coordinate (f2) at (3.85,6.3); \coordinate (f3) at (3.45,4.05); \coordinate (f4) at (1.9,4.05);
+\shade[top color=entF, bottom color=entF!35] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
+\draw[line width=0.5pt, draw=entC] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
 \foreach \i/\t in {0/{URL dedup},1/{scrape, $|b|{\geq}500$},2/{lang-ID + ccTLD},3/{NLLB-200 $\to$ en},4/{content dedup},5/{CN${\wedge}$RO, $\neg$sport}}{
-  \pgfmathsetmacro\yy{6.25-(\i+0.5)*0.375}
-  \node[font=\ffive] at (2.625,\yy) {\t};
-  \ifnum\i<5 \pgfmathsetmacro\yb{6.25-(\i+1)*0.375}
-    \pgfmathsetmacro\xl{1.45+0.38*(6.25-\yb)/2.25}\pgfmathsetmacro\xr{3.8-0.38*(6.25-\yb)/2.25}
-    \draw[hair, draw=lC] (\xl,\yb) -- (\xr,\yb); \fi}
-\draw[flow] (1.05,5.55) -- (1.55,5.55);
-\node[cylinder, shape border rotate=90, aspect=0.25, draw=black!75, line width=0.45pt, fill=white,
-  minimum width=1.25cm, minimum height=0.62cm, inner sep=0.4pt, font=\ffive, align=center] (sql) at (2.625,3.52)
-  {SQLite\\[-1.5pt]raw + en};
-\draw[flow] (2.625,4.0) -- (sql.north);
+  \pgfmathsetmacro\yy{6.3-(\i+0.5)*0.375}
+  \node[font=\ffive] at (2.675,\yy) {\t};
+  \ifnum\i<5 \pgfmathsetmacro\yb{6.3-(\i+1)*0.375}
+    \pgfmathsetmacro\xl{1.5+0.4*(6.3-\yb)/2.25}\pgfmathsetmacro\xr{3.85-0.4*(6.3-\yb)/2.25}
+    \draw[hair, draw=entC!45] (\xl,\yb) -- (\xr,\yb); \fi}
+\draw[flow] (docs) -- (1.62,5.45);
+\node[cylinder, shape border rotate=90, aspect=0.25, draw=black!75, fill=bgF, line width=0.5pt,
+  minimum width=1.3cm, minimum height=0.6cm, inner sep=0.4pt, font=\ffive, align=center] (sql) at (2.675,3.52)
+  {\textbf{SQLite}\\[-1.5pt]raw + en};
+\draw[flow] (2.675,4.05) -- (sql.north);
 
-% ── extraction: annotated sentence with argument arcs ──────────────────────
-\node[tok] (w1) at (4.3,5.35) {Romania};
-\node[tok, right=1.6pt of w1.base east, anchor=base west] (w2) {and};
-\node[tok, right=1.6pt of w2.base east, anchor=base west] (w3) {China};
-\node[tok, right=1.6pt of w3.base east, anchor=base west] (w4) {\textbf{signed}};
-\node[tok, right=1.6pt of w4.base east, anchor=base west] (w5) {an};
-\node[tok, right=1.6pt of w5.base east, anchor=base west] (w6) {energy};
-\node[tok, right=1.6pt of w6.base east, anchor=base west] (w7) {deal};
-\node[tok, right=1.6pt of w7.base east, anchor=base west] (w8) {on};
-\node[tok, right=1.6pt of w8.base east, anchor=base west] (w9) {12};
-\node[tok, right=1.6pt of w9.base east, anchor=base west] (w10) {June};
-\node[tok, right=1.6pt of w10.base east, anchor=base west] (w11) {2025};
-% argument arcs above the tokens
-\draw[hair, ->, draw=dC] (w4.north) to[out=150, in=30, looseness=0.9] (w1.north);
-\draw[hair, ->, draw=dC] (w4.north) to[out=135, in=45, looseness=1.4] (w3.north);
-\draw[hair, ->, draw=tC] (w4.north) to[out=40, in=140, looseness=0.6] (w10.north);
-% span brackets and tags below
-\newcommand{\spanmark}[4]{% from, to, colour, label
-  \draw[line width=0.7pt, draw=#3] ([yshift=-2.2pt]#1.base west) -- ([yshift=-2.2pt]#2.base east);
-  \node[font=\ffive\scshape, text=#3, anchor=north, inner sep=0.5pt] at ($([yshift=-2.8pt]#1.base west)!0.5!([yshift=-2.8pt]#2.base east)$) {#4};}
-\spanmark{w1}{w1}{mC}{ent}
-\spanmark{w3}{w3}{mC}{ent}
-\spanmark{w4}{w4}{dC}{event}
-\spanmark{w9}{w11}{tC}{timex3}
-\node[font=\ffive\ttfamily, text=tC, anchor=north] at ($(w9.base west)!0.5!(w11.base east)+(0,-0.3)$) {2025-06-12};
-% tools
-\node[note, anchor=north west, align=left] at (4.3,4.6) {%
-  {\color{mC}\rule[0.4ex]{6pt}{0.7pt}}\,entities: rules, spaCy, DeepKE\qquad
-  {\color{dC}\rule[0.4ex]{6pt}{0.7pt}}\,event + arguments: lexicon, 11 types\\
-  {\color{tC}\rule[0.4ex]{6pt}{0.7pt}}\,TIMEX3: HeidelTime, anchored at $p$\qquad
-  \phantom{\rule{6pt}{0.7pt}}\,relations: patterns, DeepKE};
-\draw[flow] (sql.east) -- (3.95,3.52) -- (3.95,5.42) -- (4.22,5.42);
+% ── extraction: the example sentence, tagged ───────────────────────────────
+\node[tok] (w1) at (4.45,5.25) {Romania};
+\foreach \w/\p/\t in {w2/w1/and, w3/w2/China, w4/w3/{signed}, w5/w4/an, w6/w5/energy, w7/w6/deal, w8/w7/on, w9/w8/12, w10/w9/June, w11/w10/2025}{
+  \node[tok, anchor=base west] (\w) at ([xshift=1.7pt]\p.base east) {\t};}
+\draw[hair, ->, draw=evtC, line width=0.45pt] (w4.north) to[out=150, in=35, looseness=0.85] (w1.north);
+\draw[hair, ->, draw=evtC, line width=0.45pt] (w4.north) to[out=130, in=50, looseness=1.5] (w3.north);
+\draw[hair, ->, draw=timC, line width=0.45pt] (w4.north) to[out=35, in=145, looseness=0.55] (w10.north);
+\foreach \w/\c/\l in {w1/entC/entity, w3/entC/entity, w4/evtC/event}{\node[font=\ffive\bfseries, text=\c, anchor=north, inner sep=0.5pt] at ([yshift=-1pt]\w.south) {\l};}
+\node[font=\ffive\bfseries, text=timC, anchor=north, inner sep=0.5pt] (tl) at ($([yshift=-1pt]w9.south west)!0.5!([yshift=-1pt]w11.south east)$) {2025-06-12};
+\node[font=\ffive, text=gC, anchor=north west, inner sep=0pt] (tools) at (4.45,4.62) {spaCy \textperiodcentered{} DeepKE \textperiodcentered{} trigger lexicon (11 types) \textperiodcentered{} HeidelTime TIMEX3};
+\begin{scope}[on background layer]
+  \node[box=lC, fit=(w1)(w11)(tools)(tl), inner xsep=4pt, inner ysep=5pt, yshift=1.5pt] (sent) {};
+  \foreach \w/\c in {w1/entF, w3/entF, w4/evtF}{\fill[\c, rounded corners=1pt] ([xshift=-0.5pt,yshift=-0.5pt]\w.south west) rectangle ([xshift=0.5pt,yshift=0.5pt]\w.north east);}
+  \fill[timF, rounded corners=1pt] ([xshift=-0.5pt,yshift=-0.5pt]w9.south west) rectangle ([xshift=0.5pt,yshift=0.5pt]w11.north east);
+\end{scope}
+\draw[flow] (sql.east) -- (3.98,3.52) |- (sent.west);
 
 % ── temporal KG ────────────────────────────────────────────────────────────
-\node[draw=dC, line width=0.6pt, rounded corners=5pt, fill=white, inner xsep=3pt, inner ysep=1.5pt, font=\ffive, align=center] (ev) at (12.9,5.0) {\textbf{TradeAgreement}\\[-1pt]{\color{gC}Event, CAMEO 057}};
-\node[kg] (ro) at (11.3,5.85) {RO};
-\node[kg] (cn) at (11.3,4.2) {CN};
-\node[kg, draw=tC] (tx) at (14.45,5.8) {Time};
-\node[kg] (ar) at (14.45,4.2) {Art.};
-\node[kg, draw=dC] (cl) at (12.15,3.5) {Claim};
-\draw[hair, ->] (ev) -- node[rel, sloped, above=0.3pt]{INVOLVES} (ro);
-\draw[hair, ->] (ev) -- node[rel, sloped, below=0.3pt]{INVOLVES} (cn);
-\draw[hair, ->] (ev) -- node[rel, sloped, above=0.3pt]{HAS\_TIME} (tx);
-\draw[hair, ->] (ev) -- node[rel, sloped, below=0.3pt, pos=0.42]{REPORTED\_IN} (ar);
-\draw[hair, ->] (cl) -- node[rel, sloped, below=0.3pt]{RELATED\_TO} (ev);
-\node[note, anchor=south] at (tx.north) {[2025-06-12]};
-\node[note, anchor=north] at (ar.south) {url, $p$, $d$, prior};
-% context: the rest of the graph
-\node[kgc] (x1) at (12.0,6.3) {}; \node[kgc] (x2) at (10.95,3.45) {}; \node[kgc] (x3) at (13.45,3.35) {};
-\node[kgc] (x4) at (15.2,5.0) {};
+\node[draw=evtC, fill=evtF, line width=0.6pt, rounded corners=6pt, inner xsep=3pt, inner ysep=2pt, font=\ffive\bfseries, text=evtC] (ev) at (12.95,5.0) {TradeAgreement};
+\node[kg=ent] (ro) at (11.35,5.85) {RO};
+\node[kg=ent] (cn) at (11.35,4.15) {CN};
+\node[kg=tim] (tx) at (14.5,5.85) {Time};
+\node[draw=gC, fill=bgF, line width=0.55pt, rounded corners=1.5pt, inner xsep=2.5pt, inner ysep=2pt, font=\ffive\bfseries, text=black!75] (ar) at (14.5,4.15) {Article};
+\node[kg=clm] (cl) at (12.95,3.5) {Claim};
+\node[ctx] (x1) at (12.2,6.3) {}; \node[ctx] (x2) at (10.95,3.4) {}; \node[ctx] (x3) at (14.05,3.3) {}; \node[ctx] (x4) at (15.3,5.0) {};
 \draw[hair, draw=lC] (x1) -- (ro) (x1) -- (tx) (x2) -- (cn) (x3) -- (ar) (x3) -- (cn) (x4) -- (tx) (x4) -- (ar);
-\draw[flow] (10.45,5.05) -- (ev.west);
-% a competency query
-\node[draw=lC, line width=0.4pt, fill=black!2, anchor=north west, inner sep=2pt, font=\ffive\ttfamily, align=left] (cq) at (15.75,6.3)
-  {\textcolor{gC}{// CQ1}\\MATCH (e:Event)\\\ \ -[:INVOLVES]->(r)\\WHERE e.type IN\\\ \ \$economic\\RETURN e.type,\\\ \ count(*)};
-\node[note, anchor=north, align=center] at (cq.south) {CQ1--CQ5 in Cypher};
+\draw[line width=0.5pt, ->, draw=entC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.45]{INVOLVES} (ro);
+\draw[line width=0.5pt, ->, draw=entC] (ev) -- node[rel, sloped, below=0.4pt, pos=0.45]{INVOLVES} (cn);
+\draw[line width=0.5pt, ->, draw=timC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.55]{HAS\_TIME} (tx);
+\draw[line width=0.5pt, ->, draw=gC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.6]{REPORTED\_IN} (ar);
+\draw[line width=0.5pt, ->, draw=clmC] (cl) -- node[rel, left=1pt, pos=0.32]{RELATED\_TO} (ev);
+\node[font=\ffive, text=timC, anchor=south] at (tx.north) {2025-06-12};
+\draw[flow] (sent.east |- ev) -- node[font=\ffive, text=gC, above]{MERGE} (ev.west);
+\node[draw=lC, fill=bgF, line width=0.4pt, rounded corners=1.5pt, anchor=north west, inner sep=2.5pt, font=\ffive\ttfamily, align=left] (cq) at (15.85,6.35)
+  {\textcolor{gC}{// CQ1 economic events}\\MATCH (e:Event)\\\ \ -[:INVOLVES]->(c)\\WHERE e.type IN \$econ\\RETURN e.type,\\\ \ count(*)};
 
 % ── claim adjudication ─────────────────────────────────────────────────────
-% source prior from the article store
-\node[draw=black!70, line width=0.4pt, rounded corners=1pt, inner sep=2pt, font=\fsix, align=center] (pri) at (1.45,2.05)
-  {source prior\\[-0.5pt]{\ffive\color{gC}domain $\to$ publisher}};
-\draw[flow] (sql.south) |- (pri.east) node[pos=0.25, coordinate]{};
-% the two claims
-\node[draw=black!70, line width=0.4pt, rounded corners=1pt, text width=2.75cm, inner sep=2pt, font=\ffive, anchor=west, align=left] (c1) at (3.5,2.35)
-  {$c_1$ \textcolor{gC}{Mar 2025}\enspace``\dots are \textbf{negotiating} an energy deal''};
-\node[draw=black!70, line width=0.4pt, rounded corners=1pt, text width=2.75cm, inner sep=2pt, font=\ffive, anchor=west, align=left] (c2) at (3.5,1.45)
-  {$c_2$ \textcolor{gC}{Jun 2025}\enspace``\dots \textbf{signed} an energy deal''};
-\draw[flow] (4.9,3.95) -- (4.9,2.68);
-\node[note, anchor=west] at (4.98,3.3) {claims $c=(s,\tau,I,p,d)$};
-% bi-encoder and cross-encoder
-\node[enc] (bi) at (7.35,2.35) {MiniLM\\[-1pt]bi-encoder};
-\node[enc] (ce) at (7.35,1.15) {DeBERTa-v3\\[-1pt]cross-enc.};
-\draw[flow] (c1.east) -- ([yshift=2pt]bi.west); \draw[flow] (c2.east) -- ++(0.15,0) |- ([yshift=-3pt]bi.west);
-\node[note, anchor=west] at (bi.east) {$\cos{=}0.81\geq\tau_m$};
-\node[font=\ffive\ttfamily, text=gC] at (7.35,0.6) {[CLS] $c_1$ [SEP] $c_2$};
-\draw[flow] (bi.south) -- (ce.north);
-% decision chain
-\node[dec] (d1) at (9.95,1.15) {$d\geq\tau_n$?};
-\node[dec] (d2) at (12.15,1.15) {$\mathcal{R}\subseteq\mathrm{SEQ}$?};
-\node[dec] (d3) at (14.35,1.15) {legal in $E_\tau$?};
-\draw[flow] (ce.east) -- node[note, above]{$d{=}0.93$} (d1.west);
-\draw[flow] (d1.east) -- node[note, above]{yes} (d2.west);
-\draw[flow] (d2.east) -- node[note, above]{yes} (d3.west);
-\node[outn, text=gC] (o1) at (9.95,0.45) {consistent};
-\node[outn, text=dC] (o2) at (12.15,0.45) {contradiction};
-\node[outn, text=dC] (o3) at (14.35,0.45) {contradiction};
-\draw[flow, draw=gC] (d1.south) -- node[note, right]{no} (o1.north);
-\draw[flow, draw=gC] (d2.south) -- node[note, right]{no} (o2.north);
-\draw[flow, draw=gC] (d3.south) -- node[note, right]{no} (o3.north);
-\node[outn, font=\fsix\bfseries, text=tC] (evo) at (15.75,1.15) {evolution};
-\draw[flow] (d3.east) -- node[note, above]{yes} (evo.west);
-% inset: Allen timeline over the second decision
-\draw[hair, draw=gC] (11.2,2.35) -- (13.1,2.35);
-\foreach \x/\m in {11.4/M,11.75/A,12.1/M,12.45/J,12.8/J}{\draw[hair,draw=gC] (\x,2.32) -- (\x,2.38);}
-\fill[tC] (11.4,2.35) circle (1.5pt); \fill[tC] (12.45,2.35) circle (1.5pt);
-\node[font=\ffive, text=tC, above=1pt] at (11.4,2.35) {$c_1$};
-\node[font=\ffive, text=tC, above=1pt] at (12.45,2.35) {$c_2$};
-\node[font=\ffive, text=gC, below=0.5pt] at (11.4,2.32) {Mar}; \node[font=\ffive, text=gC, below=0.5pt] at (12.45,2.32) {Jun};
-\draw[hair, ->, draw=tC] (11.5,2.62) -- node[font=\ffive, text=tC, above=-1pt]{before} (12.35,2.62);
-\draw[hair, dotted, draw=lC] (12.15,2.2) -- (d2.north);
-% inset: lifecycle state machine over the third decision
-\foreach \s/\x [count=\k] in {P/13.35,N/13.9,S/14.45,R/15.0}{\node[circle, draw=gC, line width=0.4pt, minimum size=3.4mm, inner sep=0pt, font=\ffive] (q\k) at (\x,2.4) {\s};}
-\draw[hair, ->, draw=gC] (q1) -- (q2); \draw[hair, ->, draw=gC] (q3) -- (q4);
-\draw[line width=0.8pt, ->, draw=dC] (q2) -- (q3);
-\draw[line width=0.6pt, draw=dC] (q2) circle (1.9mm) (q3) circle (1.9mm);
-\node[font=\ffive, text=gC, align=center] at (14.2,2.83) {proposed$\to$negotiating$\to$signed$\to$ratified};
-\draw[hair, dotted, draw=lC] (14.35,2.2) -- (d3.north);
+\node[box=black!60, align=center, font=\fsix, inner sep=2.5pt] (pri) at (1.5,1.55) {\textbf{source prior}\\[-0.5pt]{\ffive\color{gC}domain $\to$ publisher}};
+\draw[flow] (sql.south) |- (pri.east);
+% claims
+\node[box=clmC, fill=clmF, text width=2.8cm, inner sep=2.2pt, font=\ffive, align=left, anchor=north west] (c1) at (3.05,2.55)
+  {\textbf{\color{clmC}$c_1$}\enspace\textcolor{gC}{Mar 2025}\\``\dots are \textbf{negotiating} an energy deal''};
+\node[box=clmC, fill=clmF, text width=2.8cm, inner sep=2.2pt, font=\ffive, align=left, anchor=north west] (c2) at (3.05,1.48)
+  {\textbf{\color{clmC}$c_2$}\enspace\textcolor{gC}{Jun 2025}\\``\dots \textbf{signed} an energy deal''};
+\node[draw=clmC, dashed, line width=0.4pt, rounded corners=2.5pt, fit=(c1)(c2), inner sep=2.5pt] (claims) {};
+\draw[flow] (sent.south -| claims.north) -- node[font=\ffive, text=clmC, right=1pt]{claims $c=(s,\tau,I,p,d)$} (claims.north);
+% models and decisions on one baseline
+\def\yb{1.35}
+\node[enc] (bi) at (7.0,\yb) {MiniLM\\[-1pt]bi-encoder};
+\node[enc] (ce) at (8.95,\yb) {DeBERTa-v3\\[-1pt]NLI};
+\node[dec] (d1) at (10.6,\yb) {$d\geq\tau_n$};
+\node[dec] (d2) at (12.2,\yb) {$\mathcal{R}\subseteq\mathrm{SEQ}$};
+\node[dec] (d3) at (13.85,\yb) {legal?};
+\node[pill=tim] (evo) at (15.2,\yb) {evolution};
+\draw[flow] (claims.east |- bi) -- (bi.west);
+\draw[flow] (bi.east) -- (ce.west);
+\node[font=\ffive, text=modC] at (7.0,0.8) {$\cos(c_1,c_2)\geq\tau_m$};
+\draw[flow] (ce.east) -- node[font=\ffive, text=modC, above=0.5pt]{$d$} (d1.west);
+\draw[flow] (d1.east) -- node[font=\ffive, above=0.5pt]{yes} (d2.west);
+\draw[flow] (d2.east) -- node[font=\ffive, above=0.5pt]{yes} (d3.west);
+\draw[flow] (d3.east) -- node[font=\ffive, above=0.5pt]{yes} (evo.west);
+\node[draw=gC, fill=bgF, line width=0.5pt, rounded corners=4pt, inner xsep=3pt, inner ysep=1.2pt, font=\fsix\bfseries, text=gC] (o1) at (10.6,0.35) {consistent};
+\node[pill=bad] (o2) at (12.2,0.35) {contradiction};
+\node[pill=bad] (o3) at (13.85,0.35) {contradiction};
+\foreach \d/\o in {d1/o1,d2/o2,d3/o3}{\draw[soft] (\d.south) -- node[font=\ffive, right=0.5pt]{no} (\o.north);}
+\node[font=\ffive\ttfamily, text=modC] at (8.95,0.8) {[CLS] $c_1$ [SEP] $c_2$};
+% inset over d2: the two dates and their Allen relation
+\begin{scope}[shift={(12.2,2.35)}]
+  \draw[hair, draw=gC] (-0.75,0) -- (0.75,0);
+  \fill[timC] (-0.55,0) circle (1.6pt); \fill[timC] (0.4,0) circle (1.6pt);
+  \node[font=\ffive, text=gC, below=1pt] at (-0.55,0) {Mar}; \node[font=\ffive, text=gC, below=1pt] at (0.4,0) {Jun};
+  \draw[line width=0.45pt, ->, draw=timC] (-0.45,0.17) -- node[font=\ffive\bfseries, text=timC, above=-0.5pt]{before} (0.3,0.17);
+\end{scope}
+\draw[hair, draw=decC] (d2.north) -- (12.2,2.05);
+% inset over d3: lifecycle state machine
+\begin{scope}[shift={(13.85,2.35)}]
+  \foreach \s/\x [count=\k] in {P/-0.72,N/-0.24,S/0.24,R/0.72}{
+    \node[circle, draw=gC, fill=white, line width=0.4pt, minimum size=3.5mm, inner sep=0pt, font=\ffive] (q\k) at (\x,0) {\s};}
+  \draw[hair, ->, draw=gC] (q1) -- (q2); \draw[hair, ->, draw=gC] (q3) -- (q4);
+  \node[circle, draw=clmC, fill=clmF, line width=0.6pt, minimum size=3.5mm, inner sep=0pt, font=\ffive\bfseries] at (q2) {N};
+  \node[circle, draw=clmC, fill=clmF, line width=0.6pt, minimum size=3.5mm, inner sep=0pt, font=\ffive\bfseries] at (q3) {S};
+  \draw[line width=0.8pt, ->, draw=clmC] (q2) -- (q3);
+\end{scope}
+\draw[hair, draw=decC] (d3.north) -- (13.85,2.17);
 % verdict
-\node[draw=black!70, line width=0.4pt, rounded corners=1pt, inner sep=2.2pt, font=\fsix, align=left, anchor=west] (ver) at (16.45,1.15)
-  {\textbf{group label}\\[-0.5pt]
-   {\ffive\color{gC}corroborated}\\[-1.5pt]
-   {\ffive\color{dC}\textbf{weakly supported}}\\[-1.5pt]
-   {\ffive\color{gC}contradictory}\\[-1.5pt]
-   {\ffive\color{gC}unresolved}};
+\node[box=clmC, align=left, inner sep=2.5pt, font=\ffive, anchor=west] (ver) at (16.15,\yb)
+  {\textbf{\fsix verdict}\\[0.5pt]
+   \textcolor{gC}{corroborated}\\[-0.5pt]
+   {\setlength{\fboxsep}{0.8pt}\colorbox{clmF}{\textbf{\color{clmC}weakly supported}}}\\[-0.5pt]
+   \textcolor{gC}{contradictory}\\[-0.5pt]
+   \textcolor{gC}{unresolved}};
 \draw[flow] (evo.east) -- (ver.west);
-\draw[flow, draw=gC] (pri.south) -- (1.45,0.02) -| (17.25,0.3) -- (ver.south);
-\node[note, anchor=north] at (5.2,0.0) {support count, publisher diversity, source prior};
-\draw[flow, draw=dC] (ver.north) |- (cl.east);
+\draw[soft] (pri.south) -- (1.5,-0.12) -| node[font=\ffive, text=gC, pos=0.12, above]{support count, publisher diversity, prior} (ver.south);
+\draw[flow, draw=clmC] (ver.north) |- (cl.east);
 \end{tikzpicture}%
   }
   \caption{System architecture, with one example followed through the
-  pipeline. \emph{Acquisition}: multilingual articles pass a filtering
-  sequence (URL deduplication; full-text scraping, discarding bodies shorter
-  than 500 characters; language identification with a country-domain prior;
-  NLLB-200 translation; content deduplication; China--Romania relevance) into
-  SQLite, which keeps the original text. \emph{Extraction}: entities, event
-  triggers with their arguments, and TIMEX3 expressions are tagged; every
+  pipeline. Colours mark types consistently: blue entity, orange event, green
+  time, purple claim, indigo learned model.
+  \emph{Acquisition}: multilingual articles pass a filtering sequence (URL
+  deduplication; full-text scraping, discarding bodies shorter than 500
+  characters; language identification with a country-domain prior; NLLB-200
+  translation; content deduplication; China--Romania relevance) into SQLite,
+  which keeps the original text. \emph{Extraction}: entities, the event
+  trigger with its arguments, and the TIMEX3 expression are tagged; each
   event mention becomes a claim $c=(s,\tau,I,p,d)$ (sentence, event type,
   interval, publication time, source domain). \emph{Temporal KG}: the event,
   its participants, time and source article are merged into Neo4j (grey:
   the rest of the graph) and queried in Cypher. \emph{Claim adjudication}:
   two claims about the same agreement are grouped by a MiniLM bi-encoder
-  ($\tau_m=0.75$) and scored by an NLI cross-encoder ($\tau_n=0.5$); since
-  their dates stand in the sequential relation \emph{before} and
-  \emph{negotiating}$\to$\emph{signed} is a legal lifecycle transition, the
-  disagreement is classified as evolution, and the group, with two reports
-  and no contradiction, is labelled \emph{weakly supported} in the graph.
-  Scores are illustrative.}
+  ($\tau_m=0.75$) and scored by an NLI cross-encoder ($\tau_n=0.5$). Their
+  dates stand in the sequential relation \emph{before} and
+  negotiating$\to$signed is a legal lifecycle transition, so the
+  disagreement is evolution; the group, with two reports and no
+  contradiction, is labelled \emph{weakly supported} on its Claim node.}
   \label{fig:architecture}
 \end{figure*}
 

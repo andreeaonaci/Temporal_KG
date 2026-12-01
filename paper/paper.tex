@@ -27,6 +27,12 @@
     every axis plot/.append style={line width=0.4pt},
   },
 }
+\definecolor{entC}{HTML}{2F6DB5}\definecolor{entF}{HTML}{DDE9F8}
+\definecolor{evtC}{HTML}{D27A22}\definecolor{evtF}{HTML}{FCE8D2}
+\definecolor{timC}{HTML}{2E8B57}\definecolor{timF}{HTML}{DCF0E3}
+\definecolor{clmC}{HTML}{7A55A8}\definecolor{clmF}{HTML}{EDE5F6}
+\definecolor{badC}{HTML}{C0392B}\definecolor{badF}{HTML}{F9DFDC}
+\definecolor{gC}{HTML}{6B6B6B}\definecolor{lC}{HTML}{C9C9C9}
 \newcommand{\SEQ}{\mathrm{SEQ}}
 \newcommand{\COIN}{\mathrm{COIN}}
 
@@ -303,29 +309,36 @@ configuration.
 \node[font=\ffive\bfseries, text=timC, anchor=north, inner sep=0.5pt] (tl) at ($([yshift=-1pt]w9.south west)!0.5!([yshift=-1pt]w11.south east)$) {2025-06-12};
 \node[font=\ffive, text=gC, anchor=north west, inner sep=0pt] (tools) at (4.45,4.62) {spaCy \textperiodcentered{} DeepKE \textperiodcentered{} trigger lexicon (11 types) \textperiodcentered{} HeidelTime TIMEX3};
 \begin{scope}[on background layer]
-  \node[box=lC, fit=(w1)(w11)(tools)(tl), inner xsep=4pt, inner ysep=5pt, yshift=1.5pt] (sent) {};
+  \coordinate (arctop) at ($(w4.north)+(0,0.42)$);
+  \node[box=lC, fit=(w1)(w11)(tools)(tl)(arctop), inner xsep=4pt, inner ysep=3pt] (sent) {};
   \foreach \w/\c in {w1/entF, w3/entF, w4/evtF}{\fill[\c, rounded corners=1pt] ([xshift=-0.5pt,yshift=-0.5pt]\w.south west) rectangle ([xshift=0.5pt,yshift=0.5pt]\w.north east);}
   \fill[timF, rounded corners=1pt] ([xshift=-0.5pt,yshift=-0.5pt]w9.south west) rectangle ([xshift=0.5pt,yshift=0.5pt]w11.north east);
 \end{scope}
 \draw[flow] (sql.east) -- (3.98,3.52) |- (sent.west);
 
-% ── temporal KG ────────────────────────────────────────────────────────────
-\node[draw=evtC, fill=evtF, line width=0.6pt, rounded corners=6pt, inner xsep=3pt, inner ysep=2pt, font=\ffive\bfseries, text=evtC] (ev) at (12.95,5.0) {TradeAgreement};
-\node[kg=ent] (ro) at (11.35,5.85) {RO};
-\node[kg=ent] (cn) at (11.35,4.15) {CN};
-\node[kg=tim] (tx) at (14.5,5.85) {Time};
-\node[draw=gC, fill=bgF, line width=0.55pt, rounded corners=1.5pt, inner xsep=2.5pt, inner ysep=2pt, font=\ffive\bfseries, text=black!75] (ar) at (14.5,4.15) {Article};
-\node[kg=clm] (cl) at (12.95,3.5) {Claim};
-\node[ctx] (x1) at (12.2,6.3) {}; \node[ctx] (x2) at (10.95,3.4) {}; \node[ctx] (x3) at (14.05,3.3) {}; \node[ctx] (x4) at (15.3,5.0) {};
-\draw[hair, draw=lC] (x1) -- (ro) (x1) -- (tx) (x2) -- (cn) (x3) -- (ar) (x3) -- (cn) (x4) -- (tx) (x4) -- (ar);
-\draw[line width=0.5pt, ->, draw=entC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.45]{INVOLVES} (ro);
-\draw[line width=0.5pt, ->, draw=entC] (ev) -- node[rel, sloped, below=0.4pt, pos=0.45]{INVOLVES} (cn);
-\draw[line width=0.5pt, ->, draw=timC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.55]{HAS\_TIME} (tx);
-\draw[line width=0.5pt, ->, draw=gC] (ev) -- node[rel, sloped, above=0.4pt, pos=0.6]{REPORTED\_IN} (ar);
-\draw[line width=0.5pt, ->, draw=clmC] (cl) -- node[rel, left=1pt, pos=0.32]{RELATED\_TO} (ev);
+% ── temporal KG: labels sit beside their edges, never on them ──────────────
+\node[draw=evtC, fill=evtF, line width=0.6pt, rounded corners=2.5pt, inner xsep=4pt, inner ysep=2.5pt, font=\ffive\bfseries, text=evtC] (ev) at (13.0,4.95) {TradeAgreement};
+\node[kg=ent] (ro) at (11.4,5.95) {RO};
+\node[kg=ent] (cn) at (11.4,3.95) {CN};
+\node[kg=tim] (tx) at (14.65,5.95) {Time};
+\node[draw=gC, fill=bgF, line width=0.55pt, rounded corners=1.5pt, inner xsep=3pt, inner ysep=2pt, font=\ffive\bfseries, text=black!75] (ar) at (14.65,3.95) {Article};
+\node[kg=clm] (cl) at (13.0,3.4) {Claim};
+% the rest of the graph, kept on the outside
+\node[ctx] (x1) at (13.0,6.4) {}; \node[ctx] (x2) at (15.6,4.95) {}; \node[ctx] (x3) at (10.95,3.3) {};
+\draw[hair, draw=lC] (x1) -- (ro) (x1) -- (tx) (x2) -- (tx) (x2) -- (ar) (x3) -- (cn);
+\draw[line width=0.5pt, ->, draw=entC] (ev) -- (ro);
+\draw[line width=0.5pt, ->, draw=entC] (ev) -- (cn);
+\draw[line width=0.5pt, ->, draw=timC] (ev) -- (tx);
+\draw[line width=0.5pt, ->, draw=gC] (ev) -- (ar);
+\draw[line width=0.5pt, ->, draw=clmC] (cl) -- (ev);
+\node[rel, anchor=north east] at (12.05,5.4) {INVOLVES};
+\node[rel, anchor=south east] at (12.05,4.5) {INVOLVES};
+\node[rel, anchor=north west] at (13.95,5.4) {HAS\_TIME};
+\node[rel, anchor=south west] at (13.95,4.55) {REPORTED\_IN};
+\node[rel, anchor=east] at (12.92,3.95) {RELATED\_TO};
 \node[font=\ffive, text=timC, anchor=south] at (tx.north) {2025-06-12};
-\draw[flow] (sent.east |- ev) -- node[font=\ffive, text=gC, above]{MERGE} (ev.west);
-\node[draw=lC, fill=bgF, line width=0.4pt, rounded corners=1.5pt, anchor=north west, inner sep=2.5pt, font=\ffive\ttfamily, align=left] (cq) at (15.85,6.35)
+\draw[flow] (sent.east |- ev) -- (ev.west);
+\node[draw=lC, fill=bgF, line width=0.4pt, rounded corners=1.5pt, anchor=north west, inner sep=2.5pt, font=\ffive\ttfamily, align=left] (cq) at (15.9,6.35)
   {\textcolor{gC}{// CQ1 economic events}\\MATCH (e:Event)\\\ \ -[:INVOLVES]->(c)\\WHERE e.type IN \$econ\\RETURN e.type,\\\ \ count(*)};
 
 % ── claim adjudication ─────────────────────────────────────────────────────
@@ -348,7 +361,7 @@ configuration.
 \node[pill=tim] (evo) at (15.2,\yb) {evolution};
 \draw[flow] (claims.east |- bi) -- (bi.west);
 \draw[flow] (bi.east) -- (ce.west);
-\node[font=\ffive, text=modC] at (7.25,0.8) {$\cos(c_1,c_2)\geq\tau_m$};
+\node[font=\ffive, text=modC, anchor=south] at ([yshift=1pt]bi.north) {$\cos\geq\tau_m$};
 \draw[flow] (ce.east) -- node[font=\ffive, text=modC, above=0.5pt]{$d$} (d1.west);
 \draw[flow] (d1.east) -- node[font=\ffive, above=0.5pt]{yes} (d2.west);
 \draw[flow] (d2.east) -- node[font=\ffive, above=0.5pt]{yes} (d3.west);
@@ -357,7 +370,7 @@ configuration.
 \node[pill=bad] (o2) at (12.2,0.35) {contradiction};
 \node[pill=bad] (o3) at (13.85,0.35) {contradiction};
 \foreach \d/\o in {d1/o1,d2/o2,d3/o3}{\draw[soft] (\d.south) -- node[font=\ffive, right=0.5pt]{no} (\o.north);}
-\node[font=\ffive\ttfamily, text=modC] at (8.95,0.8) {[CLS] $c_1$ [SEP] $c_2$};
+\node[font=\ffive\ttfamily, text=modC, anchor=south] at ([yshift=1pt]ce.north) {[CLS]\,$c_1$\,[SEP]\,$c_2$};
 % inset over d2: the two dates and their Allen relation
 \begin{scope}[shift={(12.2,2.35)}]
   \draw[hair, draw=gC] (-0.75,0) -- (0.75,0);
@@ -365,7 +378,6 @@ configuration.
   \node[font=\ffive, text=gC, below=1pt] at (-0.55,0) {Mar}; \node[font=\ffive, text=gC, below=1pt] at (0.4,0) {Jun};
   \draw[line width=0.45pt, ->, draw=timC] (-0.45,0.17) -- node[font=\ffive\bfseries, text=timC, above=-0.5pt]{before} (0.3,0.17);
 \end{scope}
-\draw[hair, draw=decC] (d2.north) -- (12.2,2.05);
 % inset over d3: lifecycle state machine
 \begin{scope}[shift={(13.85,2.35)}]
   \foreach \s/\x [count=\k] in {P/-0.72,N/-0.24,S/0.24,R/0.72}{
@@ -375,7 +387,6 @@ configuration.
   \node[circle, draw=clmC, fill=clmF, line width=0.6pt, minimum size=3.5mm, inner sep=0pt, font=\ffive\bfseries] at (q3) {S};
   \draw[line width=0.8pt, ->, draw=clmC] (q2) -- (q3);
 \end{scope}
-\draw[hair, draw=decC] (d3.north) -- (13.85,2.17);
 % verdict
 \node[box=clmC, align=left, inner sep=2.5pt, font=\ffive, anchor=west] (ver) at (16.15,\yb)
   {\textbf{\fsix verdict}\\[0.5pt]
@@ -593,6 +604,33 @@ is not a contradiction. A pair is labelled
 with $\tau_n=0.5$. Because $\mathcal{R}(a,b)=\mathcal{A}$ when an interval is
 missing, a pair without temporal evidence is conservatively kept as a
 contradiction.
+Fig.~\ref{fig:allen} shows the partition of the relations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \r/\as/\ae/\bs/\be/\col [count=\i] in {
+  before/0/0.9/1.5/2.7/timC, meets/0/1.2/1.2/2.6/timC,
+  overlaps/0/1.6/1.0/2.6/evtC, starts/0/1.0/0/2.4/evtC, during/0.8/1.8/0/2.6/evtC,
+  finishes/1.5/2.6/0/2.6/evtC, equals/0/2.2/0/2.2/evtC}{
+  \pgfmathsetmacro\y{-0.46*\i}
+  \node[anchor=east, text=\col] at (1.75,\y) {\emph{\r}};
+  \fill[\col] (2.0+\as,\y+0.06) rectangle (2.0+\ae,\y+0.15);
+  \fill[\col!35] (2.0+\bs,\y-0.13) rectangle (2.0+\be,\y-0.04);
+}
+\draw[timC, line width=0.6pt] (4.85,-0.3) -- ++(0.08,0) |- (4.85,-1.08);
+\node[anchor=west, text=timC, align=left, font=\scriptsize] at (5.0,-0.69) {$\mathrm{SEQ}$: at most a shared\\boundary $\Rightarrow$ \textbf{evolution}};
+\draw[evtC, line width=0.6pt] (4.85,-1.22) -- ++(0.08,0) |- (4.85,-3.38);
+\node[anchor=west, text=evtC, align=left, font=\scriptsize] at (5.0,-2.3) {$\mathrm{COIN}$: the intervals\\coincide $\Rightarrow$\\\textbf{contradiction}};
+\end{tikzpicture}
+\caption{The temporal gate. Seven of Allen's 13 interval relations between
+the dates of two claims $a$ (dark bar) and $b$ (light bar); the other six are their inverses
+(\emph{after}, \emph{met-by}, \dots). If NLI finds two claims incompatible
+and their relation is sequential, they describe different stages of one
+process; otherwise they describe the same time and contradict each other.}
+\label{fig:allen}
+\end{figure}
+
 
 \paragraph*{Lifecycle verification}
 The gate accepts \emph{any} sequential disagreement as evolution, including
@@ -750,7 +788,7 @@ translation.
   point meta=explicit symbolic,
   xlabel={Articles},
 ]
-\addplot[fill=black!55, draw=black!80] coordinates {
+\addplot[fill=entC!75, draw=entC] coordinates {
   (19996,Candidates) [19,996]
   (18002,Stored) [18,002]
   (8438,Full text) [8,438 (46.9\%)]
@@ -773,7 +811,7 @@ articles. Co-occurrence, however, is a weak signal for this corpus. Only 693
 relevant articles (34\%, 95\% CI 32--37\%) name both countries in the same
 sentence, and in a manual audit of 40 randomly sampled relevant articles only
 3 (8\%, 95\% CI 3--20\%) are about China--Romania relations
-(Table~\ref{tab:audit}). The others are mostly lists of countries and
+(Fig.~\ref{fig:audit}). The others are mostly lists of countries and
 stories about one country that mention the other in passing. The audit
 also exposed three error sources: (i)~the short alias \texttt{ro} matches
 unrelated tokens (for instance the Korean name Ro) and is the only Romania
@@ -782,25 +820,23 @@ chess, Olympic or tournament vocabulary that the sports filter does not cover;
 and (iii)~NLLB-200 often produces fluent but unrelated translations of Chinese
 pages, while Russian output in the same sample was faithful.
 
-\begin{table}[t]
-\caption{Audit of 40 Random ``Relevant'' Articles (Corpus B)}
-\label{tab:audit}
+\begin{figure}[t]
 \centering
-\footnotesize
-\begin{tabular}{@{}lr@{}}
-\toprule
-\textbf{Category} & \textbf{Articles} \\
-\midrule
-About China--Romania relations                 & 3 \\
-Lists of countries (rankings, reports)         & 13 \\
-One-country story, other mentioned in passing  & 14 \\
-Calendars, almanacs, currency tables           & 4 \\
-Sports or chess missed by the filter           & 3 \\
-US politics                                    & 2 \\
-Alias false positive (\texttt{ro})             & 1 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar, scale only axis, width=4.3cm, height=2.9cm, bar width=5.5pt,
+  xmin=0, xmax=16.5, xtick={0,5,10,15},
+  symbolic y coords={Alias false positive,US politics,Sports or chess missed,About China--Romania relations,Calendars and currency tables,Lists of countries,One-country story},
+  ytick={Alias false positive,US politics,Sports or chess missed,About China--Romania relations,Calendars and currency tables,Lists of countries,One-country story},
+  yticklabel style={font=\scriptsize}, enlarge y limits=0.1,
+  nodes near coords, nodes near coords style={font=\scriptsize}, xlabel={Articles (of 40)}]
+\addplot[fill=lC, draw=gC, bar shift=0pt] coordinates {(1,Alias false positive) (2,US politics) (3,Sports or chess missed) (4,Calendars and currency tables) (13,Lists of countries) (14,One-country story)};
+\addplot[fill=entC, draw=entC, bar shift=0pt] coordinates {(3,About China--Romania relations)};
+\end{axis}
+\end{tikzpicture}
+\caption{Manual audit of 40 random ``relevant'' Corpus~B articles: only 3
+are about the bilateral relationship (8\%, 95\% CI 3--20\%).}
+\label{fig:audit}
+\end{figure}
 
 \paragraph*{Coverage over time}
 Relevant articles are spread over the whole year (Fig.~\ref{fig:monthly}),
@@ -823,10 +859,10 @@ framework and 39 for Huawei or 5G.
   legend columns=2, legend style={at={(0.5,1.02)}, anchor=south},
   legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);},
 ]
-\addplot[fill=black!25, draw=black!70] coordinates {
+\addplot[fill=entF, draw=entC] coordinates {
   (J1,171) (F,165) (M1,110) (A1,129) (M2,219) (J2,151)
   (J3,182) (A2,106) (S,201) (O,148) (N,205) (D,223)};
-\addplot[fill=black!70, draw=black!90] coordinates {
+\addplot[fill=entC, draw=entC] coordinates {
   (J1,53) (F,46) (M1,30) (A1,30) (M2,91) (J2,62)
   (J3,67) (A2,37) (S,78) (O,59) (N,64) (D,76)};
 \legend{Both countries in article, Both in one sentence}
@@ -919,7 +955,7 @@ pairs were unrelated sentences, could not reveal: near-identical headlines
 that differ only in the site name appended to them (scored 0.996), and
 press-release sentences built from the same template but reporting different
 meetings (scored above 0.995). The model reads ``same template, different
-details'' as contradiction. The similarity pre-filter does not help, because
+details'' as contradiction. Fig.~\ref{fig:nlifp} breaks the 81 false alarms down. The similarity pre-filter does not help, because
 such pairs are similar by construction.
 
 The temporal gate limits the damage when the two sentences carry different
@@ -930,6 +966,30 @@ headlines. Some of the 16 groups labelled contradictory in Corpus~A
 they have not yet been verified individually. We could not mine a real pool
 for contradiction versus evolution: only one claim group in Corpus~A has
 more than one date window, and it is off topic.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\def\u{0.098}% cm per pair
+\fill[lC!60] (0,0) rectangle (12*\u,0.42);
+\fill[evtF] (12*\u,0) rectangle (49*\u,0.42);
+\fill[clmF] (49*\u,0) rectangle (81*\u,0.42);
+\draw[gC, line width=0.4pt] (0,0) rectangle (81*\u,0.42) (12*\u,0) -- (12*\u,0.42) (49*\u,0) -- (49*\u,0.42);
+\node at (6*\u,0.21) {\textbf{12}}; \node[text=evtC] at (30.5*\u,0.21) {\textbf{37}}; \node[text=clmC] at (65*\u,0.21) {\textbf{32}};
+\node[anchor=north, align=center, text=gC] at (6*\u,-0.06) {duplicate\\headline};
+\node[anchor=north, align=center, text=evtC] at (30.5*\u,-0.06) {same template,\\different event};
+\node[anchor=north, align=center, text=clmC] at (65*\u,-0.06) {no conflicting\\argument};
+\node[anchor=south west, inner sep=0pt] at (0,0.52) {81 pairs flagged by NLI\quad
+  \textcolor{badC}{\textbf{0}} are contradictions\quad median $d=0.96$};
+\end{tikzpicture}
+\caption{Why raw NLI fails on the mined pool: the 81 false alarms, grouped by
+comparing what the two sentences assert (numbers, negations, dates,
+participants). Duplicates differ only in the appended site name; ``different
+event'' pairs share a press-release template but report other meetings or
+dates.}
+\label{fig:nlifp}
+\end{figure}
 
 \paragraph*{Judge reliability}
 On a third pool of 203 mined pairs (``do these sentences state the same
@@ -942,7 +1002,7 @@ random noise. The disputed pairs lie slightly closer to the grouping threshold
 \subsection{Competency Questions (Corpus A)}
 \label{sec:res-cq}
 
-Table~\ref{tab:cq} summarises the five competency questions. Each event
+Fig.~\ref{fig:cq} summarises the competency questions. Each event
 query requires China and Romania to be \emph{participants of the event
 itself}. An article-level approximation, which accepts any event in an
 article that mentions both countries, overcounts by a factor of 3.9 to 9.3,
@@ -951,25 +1011,42 @@ its trigger) often do not include the country even when the article names
 it. This gap measures how loose article-level co-occurrence is as a proxy
 for an event being bilateral.
 
-\begin{table}[t]
-\caption{Competency Questions on Corpus A}
-\label{tab:cq}
+\begin{figure}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{4.75cm}rrr@{}}
-\toprule
-\textbf{Question} & \textbf{Event} & \textbf{Article} & \textbf{Ratio} \\
- & \textbf{level} & \textbf{level} & \\
-\midrule
-CQ1 Economic events, 2020--2026       & 88  & 355   & 4.0$\times$ \\
-CQ2 Romanian institutions linked to\newline\hspace*{1.5em}Chinese companies & 3 & 28 & 9.3$\times$ \\
-CQ3 Bilateral events, all periods     & 297 & 1,146 & 3.9$\times$ \\
-CQ4 Claim groups                      & 898 & --    & -- \\
-CQ5 Research collaborations           & 45  & --    & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar=0.6pt, scale only axis, width=5.3cm, height=2.1cm, bar width=5pt,
+  xmode=log, xmin=1, xmax=4000, log basis x=10, xtick={1,10,100,1000}, xticklabels={1,10,100,1000},
+  symbolic y coords={CQ3 bilateral events, CQ2 institutions, CQ1 economic events},
+  ytick=data, yticklabel style={font=\scriptsize}, enlarge y limits=0.3,
+  nodes near coords, nodes near coords style={font=\scriptsize}, point meta=rawx,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);}, xlabel={Count (log scale)}]
+\addplot[fill=lC, draw=gC] coordinates {(1146,CQ3 bilateral events) (28,CQ2 institutions) (355,CQ1 economic events)};
+\addplot[fill=evtC, draw=evtC] coordinates {(297,CQ3 bilateral events) (3,CQ2 institutions) (88,CQ1 economic events)};
+\legend{article level, event level}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\def\u{0.0062}
+\fill[lC!60] (0,0) rectangle (851*\u,0.36);
+\fill[clmF] (851*\u,0) rectangle (874*\u,0.36);
+\fill[badF] (874*\u,0) rectangle (890*\u,0.36);
+\fill[timF] (890*\u,0) rectangle (898*\u,0.36);
+\draw[gC, line width=0.4pt] (0,0) rectangle (898*\u,0.36);
+\node at (425*\u,0.18) {unresolved (single source) \textbf{851}};
+\node[anchor=west, text=clmC] at (898*\u+0.08,0.33) {weakly supported \textbf{23}};
+\node[anchor=west, text=badC] at (898*\u+0.08,0.08) {contradictory \textbf{16}};
+\node[anchor=west, text=timC] at (898*\u+0.08,-0.17) {corroborated \textbf{8}};
+\node[anchor=south west, inner sep=0pt] at (0,0.44) {CQ4: verification labels of the 898 claim groups};
+\end{tikzpicture}
+\caption{Competency questions on Corpus~A. Top: requiring China and Romania to
+be participants of the event itself (orange) instead of co-occurring in the
+article (grey) reduces the counts by a factor of 3.9 to 9.3. Bottom: most
+claim groups rest on a single report so far.}
+\label{fig:cq}
+\end{figure}
 
 \paragraph*{CQ1 and CQ3}
 The 88 economic events of 2020--2026 are CompanyActivity (27),
@@ -993,7 +1070,7 @@ rarest.
   nodes near coords, nodes near coords style={font=\scriptsize},
   xlabel={Events},
 ]
-\addplot[fill=black!55, draw=black!80] coordinates {
+\addplot[fill=evtC!80, draw=evtC] coordinates {
   (2,SanctionOrRestriction) (10,TradeAgreement) (12,SecurityStatement)
   (14,TechnologyCooperation) (27,DiplomaticMeeting) (31,EducationCooperation)
   (33,InfrastructureProject) (37,CompanyActivity) (37,InvestmentProject)

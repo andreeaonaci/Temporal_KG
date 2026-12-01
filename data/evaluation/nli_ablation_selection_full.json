@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "9a0ae62227b35cd0365a6c2d",
+    "record_key": "b562f47f6135ee8d58692db7",
+    "sentence_a": "\"Belt and Road Theme Exhibition\" was successfully held in Romania _ Free Trade Zone _ Southern Net",
+    "sentence_b": "\"Belt and Road Theme Exhibition\" was successfully held in Romania _ International News _ News _ Qilu.com",
+    "nli_score": 0.9956615567207336,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "cb201302b42d0e2bcec096de",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+    "nli_score": 0.9955114126205444,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "24b37472bc763c6fcf17a131",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "nli_score": 0.9954315423965454,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "bdbe56394a5561a7e846f14f",
+    "record_key": "5ca34972fcb67cc4dd608292",
+    "sentence_a": "Sales activity is carried out through the company Makita Romania, which last year had a turnover of almost RON 200 million (EUR 40 million).",
+    "sentence_b": "The company is active in Romania with a large factory (Makita EU) in Brănești, and last year it achieved a turnover of almost RON 3 billion (EUR 600 million).",
+    "nli_score": 0.9949153661727905,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e668ad80478109fecff9767d",
+    "record_key": "4ce8468bbc2e127a5f70e96d",
+    "sentence_a": "Hanban held the first local Chinese language teacher training in Romania - International - People's Daily Online",
+    "sentence_b": "Hanban held the first local Chinese language teacher training in Romania - Xinhuanet",
+    "nli_score": 0.9940392971038818,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "9e32ddb01b8b9f7b9f182cfa",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania _ Current Affairs Channel _ Guangming.com",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ News Center _ Tianjian.com",
+    "nli_score": 0.9939295053482056,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "36c11204942ab2f52199b9e7",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9938753247261047,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "5f2cca47b6bf09da090b4132",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.99207603931427,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e485586be38afdacc6d57de8",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+    "sentence_b": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "nli_score": 0.9912746548652649,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "01b381d5aa75d4858fb84804",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+    "sentence_b": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\nBeijing, September 2nd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "nli_score": 0.990944504737854,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "27269b38b68521dc83225326",
+    "record_key": "0a51cec9706d2414d8145377",
+    "sentence_a": "Henan Art Troupe performance opens in Bucharest China Culture Week - Guangxi News Network",
+    "sentence_b": "Henan Art Troupe performance opens in Bucharest China Culture Week - News - Beiguo.com",
+    "nli_score": 0.9907982349395752,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "d59438dabe65373fb7dd87b4",
+    "record_key": "6379f8fb2ccae9913953405b",
+    "sentence_a": "He said that China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "nli_score": 0.9906139373779297,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8b807886e6f6947db9c086c2",
+    "record_key": "b8e3e07c8263a117dcde0617",
+    "sentence_a": "He said that China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "nli_score": 0.9906139373779297,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "2f2c5615fb4ca0cec13489f5",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9899078607559204,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "5887bbf917ba7d15b3cc80cd",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9891091585159302,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "2b45ad553d1908513fabf02a",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "nli_score": 0.9887943863868713,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8f4c00bfb22f96de1dcef5ec",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\nBeijing, September 2nd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "nli_score": 0.9885787963867188,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "5e2c2faf846504b72bb81d19",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\nBeijing, September 2nd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+    "nli_score": 0.9884799122810364,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "ed446d0eb365a6624fa7a08c",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9861236810684204,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "7d16ac1e6631a69e84bcf247",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "- Informat.ro\n<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaTlVYU4wVUNXUTJtTjhDYklZcHpsSUxscmt6Y3FjaTV3U0s4UEg1WFI5NjYxbjZxRjBNbkJPYU9SNm5YaENqZi0yN1BZZTV5T1VEakJaNEpBTm5EZ3doRUVsdHJRdko2NWFFNEdRVGlMMUlqb1hhaEJLN1NwMmhQNF9wbm45N1U0aXdfeWIzLUhDNHFPTjRRcGllbkNBYUgzeGdj?oc=5\" target=\"_blank\">Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">In",
+    "sentence_b": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "nli_score": 0.9857895970344543,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "bb73b4bd88dd1dc88711e364",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania --- Party Building Network",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ Current Affairs Channel _ Guangming.com",
+    "nli_score": 0.9854816198348999,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8e01f91e1e1a91152af7afb2",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania --- Party Building Network",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ News Center _ Tianjian.com",
+    "nli_score": 0.9852303862571716,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "00b051b68122976eb9d29dbf",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania _ News Center _ Tianjian.com",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ News Channel _ China.com",
+    "nli_score": 0.9838035106658936,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "716c20bd9e65dfa0dfca9f5b",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "- Informat.ro\n<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaTlVYU4wVUNXUTJtTjhDYklZcHpsSUxscmt6Y3FjaTV3U0s4UEg1WFI5NjYxbjZxRjBNbkJPYU9SNm5YaENqZi0yN1BZZTV5T1VEakJaNEpBTm5EZ3doRUVsdHJRdko2NWFFNEdRVGlMMUlqb1hhaEJLN1NwMmhQNF9wbm45N1U0aXdfeWIzLUhDNHFPTjRRcGllbkNBYUgzeGdj?oc=5\" target=\"_blank\">Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">In",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "nli_score": 0.9829472899436951,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f6a5d3a2a29ea225c458d2af",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "nli_score": 0.9818453788757324,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e12d9601c777b36d237e151b",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n               ",
+    "sentence_b": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+    "nli_score": 0.9810357093811035,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "9c3b6dca3d76380ea5343411",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "nli_score": 0.9796718955039978,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8217e28760f1853a87fb69d0",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9791933298110962,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "c869d640ae34ce01d07ed7f1",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9791933298110962,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "76bb4d24324b55efcf871554",
+    "record_key": "4562f5c45057da55f263406c",
+    "sentence_a": "Waldevar Holding is building two co-located energy projects for China’s Sany Group in southern Romania at Dobrești, Dolj County, with a capacity of 95 MWp of solar energy, 220 MWh of battery storage, and the high-voltage infrastructure necessary for grid connection.",
+    "sentence_b": "Waldevar is a European renewable energy group, headquartered in Bucharest, Romania, providing integrated turnkey solutions in the fields of energy production, transmission and distribution.",
+    "nli_score": 0.9771690964698792,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "ca6fa326de0089b297f03777",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "IDCPC Delegation Visits Romania - idcpc.org.cn\nIDCPC Delegation Visits Romania\n            \n            \n                \n                    2025.12.03\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegati",
+    "sentence_b": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "nli_score": 0.9760851860046387,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "0ee6df2fb1b5830246b8ef7f",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania --- Party Building Network",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ News Channel _ China.com",
+    "nli_score": 0.975827693939209,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "4bdd27fc18230ebdac49b73e",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania _ Current Affairs Channel _ Guangming.com",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ News Channel _ China.com",
+    "nli_score": 0.9746015667915344,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "969ccf05a055a5797e8f462f",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.9744908213615417,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "ed6c3af025b60031f4959af5",
+    "record_key": "4423e57e1f58652de6061f3f",
+    "sentence_a": "Photo exhibition of Romanian doctors who fought against Japan and aided China opens in Romania",
+    "sentence_b": "Photo exhibition of Romanian doctors who fought against Japan and aided China will be held in Brest",
+    "nli_score": 0.9718741178512573,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "3840e462e9037c86fdf6c339",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior Chinese Communist Party official visits Romania and the Czech Republic - Arabic.",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister _ French .",
+    "nli_score": 0.9714734554290771,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e39971447e4f37f192f2019d",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "IDCPC Delegation Visits Romania - idcpc.org.cn\nIDCPC Delegation Visits Romania\n            \n            \n                \n                    2025.12.03\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegati",
+    "nli_score": 0.9710018038749695,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8dcc84d343dca19a171388a2",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "nli_score": 0.968526303768158,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f1afab4b1dad0d22baadf416",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+    "nli_score": 0.9670672416687012,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "a3d4f8fd24482d7a53722d23",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.9638441205024719,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "6fb284d8653fe2bceff51022",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "Senior CPC Official Meets Romanian Prime Minister -- Beijing Review",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister _ French .",
+    "nli_score": 0.9613173604011536,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e5182acbe39a84ca7f13edeb",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "sentence_b": "Air China to launch new route to Romania and Croatia - China Daily\nAir China to launch new route to Romania and Croatia\nAir China will launch a passenger service connecting Beijing with Bucharest, Romania, and Zagreb, Croatia, on Sept 4, expanding its network in Central and Eastern Europe, the airline said on Tuesday.",
+    "nli_score": 0.9609363079071045,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "0bb7db3d585cf7594aa4ef4d",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "nli_score": 0.9582712650299072,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "e4b1c3f664acbadc0f22fe16",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "IDCPC Delegation Visits Romania - idcpc.org.cn\nIDCPC Delegation Visits Romania\n            \n            \n                \n                    2025.12.03\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegati",
+    "sentence_b": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n               ",
+    "nli_score": 0.9576413631439209,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "9b240bb87e06cbcdfbed0dc5",
+    "record_key": "6379f8fb2ccae9913953405b",
+    "sentence_a": "He said that China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests.",
+    "sentence_b": "Maria Fernanda Lay said Timor-Leste firmly adheres to the one-China policy, and the National Parliament of Timor-Leste stands ready to make positive contributions to promoting practical cooperation between the two countries.",
+    "nli_score": 0.9537904262542725,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "efd8aac80ad79f25fc7ba8f3",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.9437383413314819,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8de391ab83bcd52f5f2613a9",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "sentence_b": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "nli_score": 0.9398485422134399,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "622c62af43739ee4c267ac4a",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9357962012290955,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "7949c215720110e8837656c2",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "IDCPC Delegation Visits Romania - idcpc.org.cn\nIDCPC Delegation Visits Romania\n            \n            \n                \n                    2025.12.03\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegati",
+    "sentence_b": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\nBeijing, September 2nd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "nli_score": 0.9257808923721313,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "410b053c48e6c98015d8b42b",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "Chinese Ambassador to Romania Chen Feng said the exhibition would help Romanians gain a deeper understanding of China's cultural diversity and further strengthen bilateral cultural exchanges, as ethnic costumes embody both identity and art, and reflect generations of craftsmanship and aesthetic heritage.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.909188449382782,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "8b3eeb4ae8378ed4eda89c45",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                            \n  \n  \n  \n    \n      \n        \n        Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                     \n                    \n                    \n                            \n                                \n  \n  \n    \n    Chinese stock markets dropped on Monday, as AI and tech stocks continued",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "nli_score": 0.9075142741203308,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "bbeb82b12e7cbec393ae40a3",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9017158150672913,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "778c8f96be9d17639dc82ce6",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.9017158150672913,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "5731722b89ece77c1943c715",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.8972467184066772,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f2a81a4bf3f23cf2baf777fb",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "nli_score": 0.8961510062217712,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f52071aef298f0f6fd0c07e0",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.8892856240272522,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "dac04aaae93f181eee66e8fa",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.8892856240272522,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "cc5df0d3d7952bb19e8bfbbf",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "nli_score": 0.8845691680908203,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "83e35f93b61fecedec2d4417",
+    "record_key": "2fddb7a99f184bc63c6c537d",
+    "sentence_a": "Foreign Policy Through the Courts,” Foreign Affairs, Council on Foreign Relations, October 5, 2021, https://www.",
+    "sentence_b": "The Pitfalls of Conducting U.S. Foreign Policy Through the Courts,” Foreign Affairs, Council on Foreign Relations, October 5, 2021, https://www.worldcat.org/title/foreign-affairs/oclc/1569702 [↩]",
+    "nli_score": 0.8768117427825928,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "73af8ad91e471c8ac9caee49",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "sentence_b": "Bucharest connected to Beijing through direct flights starting in September - Romania Insider\nBucharest connected to Beijing through direct flights starting in September\nRomanians will be able to travel directly to the People’s Republic of China starting on September 4, after the official inauguration of the air route between Beijing and Bucharest, operated by Air China, according to an official press release published on Tuesday, August 11.",
+    "nli_score": 0.876376211643219,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "d6f7ad4b7f029f7e69ae535c",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.8688566088676453,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "c920d65a76a0943e50cfc57e",
+    "record_key": "4423e57e1f58652de6061f3f",
+    "sentence_a": "(International) Photo exhibition of Romanian doctors who fought against Japan and aided China opens in Romania",
+    "sentence_b": "Photo exhibition of Romanian doctors who fought against Japan and aided China will be held in Brest",
+    "nli_score": 0.8656967878341675,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "dc06e2df07282c018a71b04c",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "- Informat.ro\n<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaTlVYU4wVUNXUTJtTjhDYklZcHpsSUxscmt6Y3FjaTV3U0s4UEg1WFI5NjYxbjZxRjBNbkJPYU9SNm5YaENqZi0yN1BZZTV5T1VEakJaNEpBTm5EZ3doRUVsdHJRdko2NWFFNEdRVGlMMUlqb1hhaEJLN1NwMmhQNF9wbm45N1U0aXdfeWIzLUhDNHFPTjRRcGllbkNBYUgzeGdj?oc=5\" target=\"_blank\">Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">In",
+    "sentence_b": "Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                            \n  \n  \n  \n    \n      \n        \n        Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                     \n                    \n                    \n                            \n                                \n  \n  \n    \n    Chinese stock markets dropped on Monday, as AI and tech stocks continued",
+    "nli_score": 0.852798342704773,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f1f617a5f849b1510bc1131b",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese Ambassador to Romania Chen Feng said the exhibition would help Romanians gain a deeper understanding of China's cultural diversity and further strengthen bilateral cultural exchanges, as ethnic costumes embody both identity and art, and reflect generations of craftsmanship and aesthetic heritage.",
+    "nli_score": 0.8437011241912842,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "555655631700e99e8c599537",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.832901656627655,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "b3f5b4bf674279e82109d6e1",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.832901656627655,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "566cfadc96de81058f20d7b5",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.8052058815956116,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "f9dcf5b38abce0ca961613f4",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior Chinese Communist Party official visits Romania and the Czech Republic - Arabic.",
+    "sentence_b": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "nli_score": 0.7923176884651184,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "5ed764a9a092b7be707206c6",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior Chinese Communist Party official visits Romania and the Czech Republic - Arabic.",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister",
+    "nli_score": 0.7826820611953735,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "672975057dcc797f85f32923",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "nli_score": 0.779438853263855,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "beba2829f733538b8d555a65",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "sentence_b": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+    "nli_score": 0.7357762455940247,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "7e8b5c05830b3aa0f35b0217",
+    "record_key": "6379f8fb2ccae9913953405b",
+    "sentence_a": "China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests, Zhao said.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "nli_score": 0.7318858504295349,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "4023283a441273f3e9b618ae",
+    "record_key": "b8e3e07c8263a117dcde0617",
+    "sentence_a": "China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests, Zhao said.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "nli_score": 0.7318858504295349,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "aaeca4e22d25cef0904aaf15",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "Senior Chinese Communist Party official meets Romanian Prime Minister",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister _ French .",
+    "nli_score": 0.726260244846344,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "055d03f01d53f130d7f92e7e",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "sentence_b": "Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                            \n  \n  \n  \n    \n      \n        \n        Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                     \n                    \n                    \n                            \n                                \n  \n  \n    \n    Chinese stock markets dropped on Monday, as AI and tech stocks continued",
+    "nli_score": 0.7200876474380493,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "9de02627ee74ed8ca2cca5e1",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.6885943412780762,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "a5e09fdda123351325ec2d58",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n               ",
+    "sentence_b": "Sun Haiyan Meets with a Delegation of the Bulgarian Socialist Party\nBeijing, September 3rd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today on the afternoon with a delegation of the Bulgarian Socialist Party led by Atanas Zafirov, the leader of the Bulgarian Socialist Party and Deputy Prime Minister of Bulgaria.",
+    "nli_score": 0.6851630806922913,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "4d7972a4492a156e07506c1c",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.6094542145729065,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "1a4fc7655fc65ba38490e44b",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.6094542145729065,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "a9d0f94662c2054eca72f0a4",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.5751322507858276,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "4cdbe11c7bf96af12628daad",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese Ambassador to Romania Chen Feng said the exhibition would help Romanians gain a deeper understanding of China's cultural diversity and further strengthen bilateral cultural exchanges, as ethnic costumes embody both identity and art, and reflect generations of craftsmanship and aesthetic heritage.",
+    "nli_score": 0.539678692817688,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "d2995bc1bdb47ee0381d2860",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "nli_score": 0.5387879014015198,
+    "predicted_contradiction": true
+  },
+  {
+    "id": "68d1628e3148840c8ec9012e",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "Titled \"Splendid Attire -- Chinese Ethnic Costumes,\" the event is organized by the Confucius Institute at the University of Bucharest.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.4980168640613556,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "367031bb6511aef59df3d688",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "nli_score": 0.49311521649360657,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "189e8cf67f7b7f495d0207c1",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.4922097623348236,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "0c72165b2d75f088ff586415",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.4922097623348236,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "1972e95760168d057fcc6871",
+    "record_key": "5d34e1d5cd9e46642648e153",
+    "sentence_a": "After signing an MoU with Romania regarding 5G technology, the United States followed up two weeks later with a similar (or even identical) MoU with Poland.",
+    "sentence_b": "In 2019, Romania became the first country to sign a memorandum of understanding (MOU) with the United States on foreign investment in 5G.",
+    "nli_score": 0.4810348451137543,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "29b09694d84665663ab48e18",
+    "record_key": "4fbd92de13584d876043d7d1",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nA staff member talks with a visitor at the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+    "sentence_b": "■\nA staff member talks with visitors at the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+    "nli_score": 0.4775082468986511,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "4768380f6ad5220b66b05fb3",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "nli_score": 0.47626814246177673,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "0b8a71165fee439176c4fb68",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "nli_score": 0.47036683559417725,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "19aef62b359af0a353764f28",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+    "sentence_b": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n               ",
+    "nli_score": 0.4683714807033539,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "7d6ed38232e48fd11c34889b",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "nli_score": 0.4211309850215912,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "e6b9f7147a7ebfcbfea4edf5",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Titled \"Splendid Attire -- Chinese Ethnic Costumes,\" the event is organized by the Confucius Institute at the University of Bucharest.",
+    "nli_score": 0.40762975811958313,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "face5a42e3a8fa25e0edd37f",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "sentence_b": "Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                            \n  \n  \n  \n    \n      \n        \n        Air China to launch new route to Romania, Croatia\n      \n    \n    \n  \n  \n  \n  \n  \n  \n                        \n                     \n                    \n                    \n                            \n                                \n  \n  \n    \n    Chinese stock markets dropped on Monday, as AI and tech stocks continued",
+    "nli_score": 0.3870079219341278,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "d14cb7809c60213be9bf5f09",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.37483420968055725,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "569689cd568c4e8f821fcc4f",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.37483420968055725,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "6b1c6d787cb9093192109ab1",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "- Informat.ro\n<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaTlVYU4wVUNXUTJtTjhDYklZcHpsSUxscmt6Y3FjaTV3U0s4UEg1WFI5NjYxbjZxRjBNbkJPYU9SNm5YaENqZi0yN1BZZTV5T1VEakJaNEpBTm5EZ3doRUVsdHJRdko2NWFFNEdRVGlMMUlqb1hhaEJLN1NwMmhQNF9wbm45N1U0aXdfeWIzLUhDNHFPTjRRcGllbkNBYUgzeGdj?oc=5\" target=\"_blank\">Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">In",
+    "sentence_b": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "nli_score": 0.3523567020893097,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "2d8c136fe99537878cdc2c63",
+    "record_key": "6379f8fb2ccae9913953405b",
+    "sentence_a": "China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests, Zhao said.",
+    "sentence_b": "Maria Fernanda Lay said Timor-Leste firmly adheres to the one-China policy, and the National Parliament of Timor-Leste stands ready to make positive contributions to promoting practical cooperation between the two countries.",
+    "nli_score": 0.3474154472351074,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "ec537e8e512dc36e421d6c81",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nPeople visit an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.3019133508205414,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "45b14bcccb30e62e1dba1622",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "nli_score": 0.299655944108963,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "282970d63138b023796ff27f",
+    "record_key": "53a561e40370946b3ba475a8",
+    "sentence_a": "Agerpres\n<a href=\"https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaDVNcmQ2c1JjcGktNUZfZHdvUmpiNXRXTGxEdy1ieEVwcTE5ZWJOVEdKbWNDalNlNVVXMWpYNWNtVkZKUW8wUklYTkQ0V0t0cDAwQWZhNllSZGRIZ2YybWtWQlNVWDRHVmdMZk5xRmNteV9NV003eXFTc3Z4bFctR1VJZWlsbWlVQnJyd0Q5MEVVYmNiNWxnV05sNzF4cW5LUUZ5cGJCZUVtUUZZMFJzTER4YVdqeTgzUzNwZWNSUlUwaVFET2NHVHdHbnN4ZVlacEM4ZjBMOA?oc=5\" target=\"_blank\">Number of Romanian tourists to China almost 80 pct up after visa-free policy move (ambassador)</a>&nbsp;&nbsp;<font color=\"#6f6f",
+    "sentence_b": "Number of Romanian tourists to China almost 80 pct up after visa-free policy move (ambassador) -",
+    "nli_score": 0.29479172825813293,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "a128fee527c0b7462de7b4d5",
+    "record_key": "90ea95821fb2a2a4343beb07",
+    "sentence_a": "“Marii prieteni ai Chinei din guvernul Dăncilă,” G4Media, September 6, 2019, https://www.",
+    "sentence_b": "“Marii prieteni ai Chinei din guvernul Dăncilă,” G4Media, September 6, 2019, https://www.g4media.ro/marii-prieteni-ai-chinei-in-guvernul-dancila.html",
+    "nli_score": 0.29431188106536865,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "106e1981ee97bad81e42af07",
+    "record_key": "33f175bc7907d98dc6a98f28",
+    "sentence_a": "Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+    "sentence_b": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n               ",
+    "nli_score": 0.29188793897628784,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "2204cc4ddb1f551ab63c5193",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.28114134073257446,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "3903984229d10717499308a9",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.28114134073257446,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "2a2c156f1492daaf042d55f7",
+    "record_key": "37ab33c4a50d949133a38f5e",
+    "sentence_a": "Academic cooperation between the University of Egypt and research centers in Romania and China",
+    "sentence_b": "Sada El Balad: Academic cooperation between the University of Egypt and research centers in Romania and China",
+    "nli_score": 0.2703172564506531,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "743d15355aae996e55258583",
+    "record_key": "6b58e7f2d6558a625f911d2c",
+    "sentence_a": "Academic cooperation between the University of Egypt and research centers in Romania and China",
+    "sentence_b": "Sada El Balad: Academic cooperation between the University of Egypt and research centers in Romania and China",
+    "nli_score": 0.2703172564506531,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "a7606d4a33b889817b174072",
+    "record_key": "385ca1f14993c8e8c711aec6",
+    "sentence_a": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Titled \"Splendid Attire -- Chinese Ethnic Costumes,\" the event is organized by the Confucius Institute at the University of Bucharest.",
+    "nli_score": 0.2536731958389282,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "70150fd8573cf37836fad36f",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.24661147594451904,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "c4a22a4998088eb39033e887",
+    "record_key": "2e9a3cf787a375895bff0be3",
+    "sentence_a": "He said, China is willing to work with Europe to advocate the correct historical view of World War II, resolutely safeguard the fruits of the victory in World War II, and advance the reform of the global governance system.",
+    "sentence_b": "Ma said that China is willing to work with Europe to advocate the correct historical view of World War II, resolutely safeguard the fruits of the victory in World War II, and advance the reform of the global governance system.",
+    "nli_score": 0.24116185307502747,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "0e85c01fac2e58177b6f78a9",
+    "record_key": "1155104204aa3d4548680deb",
+    "sentence_a": "Chinese Experimental Peking Opera to Debut at Romanian Comedy Festival",
+    "sentence_b": "Combining tradition and modernity, Peking Opera \"Sanchakou\" is the finale of the Romanian Comedy Festival",
+    "nli_score": 0.2153416872024536,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "c88bdaf27e5f775bf62a5bd8",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "nli_score": 0.21117369830608368,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "dc247d26a1dc310233653a54",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "China - Romania banned Huawei's 5G network",
+    "nli_score": 0.18064187467098236,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "b16c34fa4badd58dfd6e4abf",
+    "record_key": "2a4ed717207088f130aeb8b0",
+    "sentence_a": "He said that the current world landscape is undergoing complex changes, with the resurgence of unilateralism undermining the foundation of multilateralism and posing severe challenges to the vast number of developing countries.",
+    "sentence_b": "Wang Yi stated that the current world landscape is undergoing complex changes, with the resurgence of unilateralism undermining the foundation of multilateralism and posing severe challenges to the vast number of developing countries.",
+    "nli_score": 0.1775737851858139,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "033a08a6876403aa7fbb0535",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "nli_score": 0.17095962166786194,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "261af7289c6baf85261ae0ed",
+    "record_key": "185b50630e89ddd3e82f0387",
+    "sentence_a": "Huawei’s 5G technology initiatives have also played a significant role in advancing Romania’s telecommunications infrastructure.",
+    "sentence_b": "Romania Rejects Partnering With China's Huawei On 5G, Prime Minister Says - Radio Free Europe/Radio Liberty\nBUCHAREST -- Romanian Prime Minister Ludovic Orban says Chinese tech giant Huawei “does not meet [security] conditions” to be part of building 5G networks in the country.",
+    "nli_score": 0.16616211831569672,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "6fc077b091b0c5d5ff9334a9",
+    "record_key": "4c4190f84f4914c0d21b1faf",
+    "sentence_a": "Huawei’s 5G technology initiatives have also played a significant role in advancing Romania’s telecommunications infrastructure.",
+    "sentence_b": "Romania Rejects Partnering With China's Huawei On 5G, Prime Minister Says - Radio Free Europe/Radio Liberty\nBUCHAREST -- Romanian Prime Minister Ludovic Orban says Chinese tech giant Huawei “does not meet [security] conditions” to be part of building 5G networks in the country.",
+    "nli_score": 0.16616211831569672,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "bcd3ca159d0a8542bfbb3c03",
+    "record_key": "0d15ad69b1a6a08c63ad13a4",
+    "sentence_a": "Liu Yunshan pays official goodwill visit to Romania _",
+    "sentence_b": "Liu Yunshan pays official goodwill visit to Romania _ Current Affairs Channel _ Guangming.com",
+    "nli_score": 0.16409634053707123,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "1668d7e424a1e3aba4eb475f",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nPeople visit an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.16275975108146667,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "9a497ca981ad89810ddf36e0",
+    "record_key": "38371e58815c2da55e5fb327",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nPeople visit an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "nli_score": 0.1625264585018158,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "5a69dd21e47f7ec268e51c17",
+    "record_key": "34e5c817aad9ad5ed41d4868",
+    "sentence_a": "The three-day fair, co-hosted by the Chinese Cultural Center in Bucharest and ANAT, features 17 booths from the cultural and tourism sectors.",
+    "sentence_b": "The three-day fair, co-hosted by the Chinese Cultural Center in Bucharest and Romania's National Association of Travel Agencies, features 17 booths from the cultural and tourism sectors.",
+    "nli_score": 0.15356749296188354,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "bd6b8981e7e7747294707d2e",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China Launches Direct Beijing-Bucharest Flights - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMikwFBVV95cUxQamhYVTA3SzgwbDRYVWMxelp3UU5FanRDYzF3eXAzVW83cXlhVmpfVy1fSkxWcEttLXdDaU83VWxPTjBNYVliNG1VMUN6SGVMWXJBNGlOaDA1amFhUG9OSnhkeVBxem1rMUpZQzhRbTFCTzZRYW53WGRyUVNFc2N4eHFUN19fWEFBbGJJQnF1X0d5T0HSAZgBQVVfeXFMTUF6NTh1UXNwQTltWGpuVXBEak9tNVFjXzY2dU15NmgxWWJTMTQ0V3dvblhsZkV2bVJlSVNCSDdYak1UTEJEQ004NW5xUlYxOXctbEpQazJyNDRJMHNjOHhRTDA0Sm13ZDJTUGNkcklNQzVqcXVyYUo5cWktLWpsNHFz",
+    "sentence_b": "Air China to launch Beijing-Bucharest-Zagreb flights Sept 4 | Southeast Europe Products News - SeeNews\nJuly 2 (SeeNews) - Chinese flag carrier Air China will launch regular flights from Beijing via the Romanian capital Bucharest to the Croatian capital Zagreb as of September 4, its flight schedule showed.",
+    "nli_score": 0.14739276468753815,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "b4267319fc080fa3a8c36468",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.0005516564706340432,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "96a85e188369847cdcf0a762",
+    "record_key": "022d5834372291be44c1b91e",
+    "sentence_a": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for humanity and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "sentence_b": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for mankind and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "nli_score": 0.0005457554943859577,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "29a1ebd1310c2f371c7238d5",
+    "record_key": "18be6e195af812d98b7e6aba",
+    "sentence_a": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for humanity and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "sentence_b": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for mankind and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "nli_score": 0.0005457554943859577,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "5da1c5964f5925592209d1d7",
+    "record_key": "224195d8dd0548e7f57bbd2b",
+    "sentence_a": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for humanity and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "sentence_b": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for mankind and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+    "nli_score": 0.0005457554943859577,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "36bb661835b0dc56b24b05ce",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "Senior CPC Official Meets Romanian Prime Minister -- Beijing Review",
+    "sentence_b": "Senior CPC official meets with Romanian PM",
+    "nli_score": 0.0005329906125552952,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "b6c1c26a6318f58addb0574f",
+    "record_key": "7e74033ea5d689618dc6c089",
+    "sentence_a": "Romania approves China takeover of main oil company",
+    "sentence_b": "Romania approves China takeover of main oil company _ china .",
+    "nli_score": 0.0005211089155636728,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "0f884eb36d6df35afcbd4330",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "Communist Party of China official meets Romanian prime minister",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister",
+    "nli_score": 0.00048804719699546695,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "a9dd7e19a3f49cfe3b8ae141",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "nli_score": 0.00045905023580417037,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "b919b88e3e1b7f415f21818c",
+    "record_key": "262c045d0e216fb81b6e4a53",
+    "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "nli_score": 0.0004428128886502236,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "460dbe2e87a1fa91354fc352",
+    "record_key": "2546a33e6ae401e2756b3df0",
+    "sentence_a": "Air China to launch new route to Romania and Croatia - China Daily\nAir China to launch new route to Romania and Croatia\nAir China will launch a passenger service connecting Beijing with Bucharest, Romania, and Zagreb, Croatia, on Sept 4, expanding its network in Central and Eastern Europe, the airline said on Tuesday.",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - bastillepost.com\nAir China will launch a new route connecting Beijing with Romania's capital Bucharest and Croatia's main city Zagreb, starting Sept 4, the airline announced Tuesday.",
+    "nli_score": 0.00042374079930596054,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "3febbb5695bf867a4c33055a",
+    "record_key": "2a0813f2ddc4eeeb371af34b",
+    "sentence_a": "Air China to launch new route to Romania and Croatia - China Daily\nAir China to launch new route to Romania and Croatia\nAir China will launch a passenger service connecting Beijing with Bucharest, Romania, and Zagreb, Croatia, on Sept 4, expanding its network in Central and Eastern Europe, the airline said on Tuesday.",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - bastillepost.com\nAir China will launch a new route connecting Beijing with Romania's capital Bucharest and Croatia's main city Zagreb, starting Sept 4, the airline announced Tuesday.",
+    "nli_score": 0.00042374079930596054,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "150074c58581a08c4dda6c69",
+    "record_key": "746e9a01aeb447ef3dbcdbad",
+    "sentence_a": "On September 3, Foreign Minister Wang Yi met with his Hungarian counterpart, Péter Szijjártó.",
+    "sentence_b": "Wang Yi Meets with Hungarian Foreign Minister Péter Szijjártó\nSeptember 3 (MFA) –",
+    "nli_score": 0.00040120110497809947,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "40dd8b7beb1a37750752e778",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "sentence_b": "Senior CPC Official Meets Romanian Prime Minister -- Beijing Review",
+    "nli_score": 0.0003989976248703897,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "a6799a41d3a2b3879b4e694f",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "Communist Party of China official meets Romanian prime minister",
+    "sentence_b": "Senior CPC official meets with Romanian PM",
+    "nli_score": 0.00039862823905423284,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "492044744f5d231c3a4174a0",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister",
+    "nli_score": 0.0003808446926996112,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "11df711feef9317609670bfd",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "sentence_b": "Senior CPC official meets with Romanian PM",
+    "nli_score": 0.00036499183624982834,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "fed9c32f5ca231fa805f4573",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "sentence_b": "Senior CPC official meets Romanian prime minister",
+    "nli_score": 0.00034434327972121537,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "04f0ba0d6305db168516c8b5",
+    "record_key": "093d4c878db8618e3760ffff",
+    "sentence_a": "Zafirov highly commended China’s peaceful foreign policy and the great achievements of Chinese modernization, expressing readiness to enhance inter-party exchanges, strengthen mutual learning, and promote Bulgaria-China cooperation as well as the development of Europe-China relations.",
+    "sentence_b": "Zafirov sincerely commended China’s peaceful foreign policy and was impressed by China’s achievements in modernization.",
+    "nli_score": 0.0002774773456621915,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "07b090a1922ace9f7e9b4d57",
+    "record_key": "093d4c878db8618e3760ffff",
+    "sentence_a": "Zafirov highly commended China’s peaceful foreign policy and the great achievements of Chinese modernization, expressing readiness to enhance inter-party exchanges, strengthen mutual learning, and promote Bulgaria-China cooperation as well as the development of Europe-China relations.",
+    "sentence_b": "Zafirov sincerely commended China’s peaceful foreign policy and was impressed by China’s achievements in modernisation.",
+    "nli_score": 0.0002731724234763533,
+    "predicted_contradiction": false
+  },
+  {
+    "id": "eda785cdc134c1512b5ba6d0",
+    "record_key": "260422209ba447814a3cc95a",
+    "sentence_a": "A senior official of the Chinese Communist Party meets with the Romanian Prime Minister",
+    "sentence_b": "Communist Party of China official meets Romanian prime minister",
+    "nli_score": 0.0002731399144977331,
+    "predicted_contradiction": false
+  }
+]

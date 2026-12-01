@@ -1,0 +1,817 @@
+{
+  "annotator": "llm_judge_A",
+  "items": [
+    {
+      "id": "efbaff05c2f9fba1e07fbd85",
+      "same_claim": true
+    },
+    {
+      "id": "146882aad4a3ec80e807ccb3",
+      "same_claim": true
+    },
+    {
+      "id": "8e28d60ca009f66c26e4a61f",
+      "same_claim": true
+    },
+    {
+      "id": "5427572e286138801b4e9c89",
+      "same_claim": true
+    },
+    {
+      "id": "29cbab3619e0123841e7e92e",
+      "same_claim": true
+    },
+    {
+      "id": "88f7185874019a155a5aba9a",
+      "same_claim": false
+    },
+    {
+      "id": "7b3c75b517f19e89e5f04295",
+      "same_claim": true
+    },
+    {
+      "id": "32c04f7798556aa82d59ca71",
+      "same_claim": true
+    },
+    {
+      "id": "6beae6fd29ef202b96705981",
+      "same_claim": true
+    },
+    {
+      "id": "757bda76d15c13122d25d1f4",
+      "same_claim": true
+    },
+    {
+      "id": "f3edd33dbebd2d2ad96ecefd",
+      "same_claim": true
+    },
+    {
+      "id": "fe9cf8a022e65b5eaf3224e1",
+      "same_claim": true
+    },
+    {
+      "id": "675c347d5c9259929c57a765",
+      "same_claim": true
+    },
+    {
+      "id": "4ff481773d5df03702d52b05",
+      "same_claim": true
+    },
+    {
+      "id": "50cfc0e575f860732cf42b83",
+      "same_claim": true
+    },
+    {
+      "id": "7e441a11ef584f0b9f1a9786",
+      "same_claim": true
+    },
+    {
+      "id": "1fcf9b323e8c401b606feda0",
+      "same_claim": true
+    },
+    {
+      "id": "d0b9f9d1db8cb1c74c5d2fc4",
+      "same_claim": true
+    },
+    {
+      "id": "78950e38134a4871228791ed",
+      "same_claim": true
+    },
+    {
+      "id": "f29e01f33b6f2fddac9796b6",
+      "same_claim": true
+    },
+    {
+      "id": "fcab155a9b2338c3a1a52ef8",
+      "same_claim": true
+    },
+    {
+      "id": "f54c55c883e8ac4127395da4",
+      "same_claim": true
+    },
+    {
+      "id": "bfa9a3da5815f3c2991aca5b",
+      "same_claim": true
+    },
+    {
+      "id": "f2d22652b91723ad0fdd2422",
+      "same_claim": true
+    },
+    {
+      "id": "b5bf07d2e89f4d40295f7df5",
+      "same_claim": true
+    },
+    {
+      "id": "f0f519a7e282327be4f5a91d",
+      "same_claim": true
+    },
+    {
+      "id": "1bcfafbd27b17bceb7241582",
+      "same_claim": true
+    },
+    {
+      "id": "a29ab2e5134e3e5d9cde453e",
+      "same_claim": true
+    },
+    {
+      "id": "9dc45cd1d0341f8ea86672c1",
+      "same_claim": true
+    },
+    {
+      "id": "db4a1d36facab76ae7f4a05d",
+      "same_claim": false
+    },
+    {
+      "id": "d4f5757ca1ede6bd6df25560",
+      "same_claim": false
+    },
+    {
+      "id": "30daba7e633c9c70cafb17bf",
+      "same_claim": true
+    },
+    {
+      "id": "61f728b3e0e5d62461a0bcf5",
+      "same_claim": false
+    },
+    {
+      "id": "498143f09bdbc64b1f7f31f6",
+      "same_claim": false
+    },
+    {
+      "id": "b6e721ec39be4b8ef75c5f52",
+      "same_claim": true
+    },
+    {
+      "id": "d64a263bfd4e93dfe360211b",
+      "same_claim": true
+    },
+    {
+      "id": "38d5f201e5ffb35a3f569dc4",
+      "same_claim": true
+    },
+    {
+      "id": "693edede0de0ecd527b1217a",
+      "same_claim": true
+    },
+    {
+      "id": "beee5b842d327e027df469c7",
+      "same_claim": true
+    },
+    {
+      "id": "68ace5e025f0cd217a263392",
+      "same_claim": true
+    },
+    {
+      "id": "b17691c3a455ec9d7d399440",
+      "same_claim": true
+    },
+    {
+      "id": "68b3664af0ebb78295d2a40b",
+      "same_claim": true
+    },
+    {
+      "id": "7a0053985af3271d89cc690f",
+      "same_claim": true
+    },
+    {
+      "id": "3db44fd6fabb1f32537721a6",
+      "same_claim": true
+    },
+    {
+      "id": "bf0d52f14ecdb657f992e312",
+      "same_claim": true
+    },
+    {
+      "id": "3d24568cb8b7f067acb08493",
+      "same_claim": true
+    },
+    {
+      "id": "446b0efe26a68ea244dac270",
+      "same_claim": true
+    },
+    {
+      "id": "0e56fe6d5f21bc86ebf28327",
+      "same_claim": true
+    },
+    {
+      "id": "dd4c12bd9e73895d6835a460",
+      "same_claim": true
+    },
+    {
+      "id": "af0f0057f0f5b2c063dbf234",
+      "same_claim": true
+    },
+    {
+      "id": "98436001f215faa6bb5255b3",
+      "same_claim": true
+    },
+    {
+      "id": "a437202a45957a0659506588",
+      "same_claim": true
+    },
+    {
+      "id": "39e1e171f8e8a586439c6ffe",
+      "same_claim": true
+    },
+    {
+      "id": "eb8b708dbbfe20c723a5b771",
+      "same_claim": true
+    },
+    {
+      "id": "0facce396c75d97220a71d66",
+      "same_claim": true
+    },
+    {
+      "id": "7531ec08fb20a351269d9b41",
+      "same_claim": true
+    },
+    {
+      "id": "dba0cb83241cd8dac1ffdd07",
+      "same_claim": true
+    },
+    {
+      "id": "6e93499aa2b427dc9ffc4793",
+      "same_claim": true
+    },
+    {
+      "id": "eb9db0d5f18ef46851a52676",
+      "same_claim": true
+    },
+    {
+      "id": "e48aa10c90bab219b9c9583c",
+      "same_claim": true
+    },
+    {
+      "id": "89a90e0f0b547dacecf61a8b",
+      "same_claim": true
+    },
+    {
+      "id": "82a359c9a2fb80468babcb12",
+      "same_claim": true
+    },
+    {
+      "id": "80cbb32219d1b9a6b5b087d9",
+      "same_claim": true
+    },
+    {
+      "id": "dec06b39d631757f108bb1b6",
+      "same_claim": true
+    },
+    {
+      "id": "2acccb2c1eeba08972f8995c",
+      "same_claim": true
+    },
+    {
+      "id": "957551b96485c0f698f53eb8",
+      "same_claim": true
+    },
+    {
+      "id": "21cd3aafc7bfb29b6706fd0a",
+      "same_claim": true
+    },
+    {
+      "id": "d54f696c06912600fccc899f",
+      "same_claim": true
+    },
+    {
+      "id": "f2fb2137fd6c4b01c1713138",
+      "same_claim": true
+    },
+    {
+      "id": "729f9a8a1aaf3a7c60361fdf",
+      "same_claim": true
+    },
+    {
+      "id": "e02566e509eb647570b2afa6",
+      "same_claim": true
+    },
+    {
+      "id": "3a48ff6cf65a3edfaead063b",
+      "same_claim": true
+    },
+    {
+      "id": "3c4a77300b4a9d9754ac16a0",
+      "same_claim": true
+    },
+    {
+      "id": "8972fb04c15fac7fdb151427",
+      "same_claim": true
+    },
+    {
+      "id": "c65b7698408591cef9e4e78c",
+      "same_claim": true
+    },
+    {
+      "id": "6edc22669a62f76daa24941e",
+      "same_claim": true
+    },
+    {
+      "id": "43ea59946763b98e76a555fe",
+      "same_claim": true
+    },
+    {
+      "id": "dd43d8dd5491856337438c37",
+      "same_claim": true
+    },
+    {
+      "id": "6620b2451629d5890ac8931b",
+      "same_claim": false
+    },
+    {
+      "id": "c81796a27813659ff7ec94f8",
+      "same_claim": true
+    },
+    {
+      "id": "4d60a757ad3fe269cb2a983a",
+      "same_claim": true
+    },
+    {
+      "id": "1ca72523990d2290538e0bfa",
+      "same_claim": true
+    },
+    {
+      "id": "6a68d97ac8cc8271a5c0a662",
+      "same_claim": true
+    },
+    {
+      "id": "8a7ad948b4433b3658170620",
+      "same_claim": true
+    },
+    {
+      "id": "f0be04e4914f8800c022f02e",
+      "same_claim": true
+    },
+    {
+      "id": "cbd172e2684d04ea144fcd9a",
+      "same_claim": false
+    },
+    {
+      "id": "1516870d672142602d4c5354",
+      "same_claim": true
+    },
+    {
+      "id": "c2c0b6f5cdebe24d9f550374",
+      "same_claim": true
+    },
+    {
+      "id": "70ba89aa15044c73ad219c94",
+      "same_claim": true
+    },
+    {
+      "id": "c13c543917660414fb8d6f12",
+      "same_claim": true
+    },
+    {
+      "id": "e4cb69971a274341c8f1d525",
+      "same_claim": true
+    },
+    {
+      "id": "8f136b9c5f3bf9ff83e17bca",
+      "same_claim": false
+    },
+    {
+      "id": "1d3037e3724749f893b905ce",
+      "same_claim": true
+    },
+    {
+      "id": "9ba6e7d79c9b1b1e5f69d234",
+      "same_claim": true
+    },
+    {
+      "id": "1882bd591c2a391f7a56f754",
+      "same_claim": true
+    },
+    {
+      "id": "2f7da985ec49bf3ee6e52d48",
+      "same_claim": true
+    },
+    {
+      "id": "c8f4fa2d82bb2418f01fd60b",
+      "same_claim": true
+    },
+    {
+      "id": "b2da79101dd5a3efb8c2b92c",
+      "same_claim": true
+    },
+    {
+      "id": "afe3e6279a4902cb3665b0c3",
+      "same_claim": true
+    },
+    {
+      "id": "9af84d4a488b76c0808248d0",
+      "same_claim": false
+    },
+    {
+      "id": "67b2a84054b3dc4d254e6c2c",
+      "same_claim": true
+    },
+    {
+      "id": "a541a56251c20e619ece3aae",
+      "same_claim": true
+    },
+    {
+      "id": "85eafb18d6c941781cc9d123",
+      "same_claim": false
+    },
+    {
+      "id": "f8f8eae6f7c5d104bb24f76c",
+      "same_claim": true
+    },
+    {
+      "id": "68079e269b532e2dbaec7b06",
+      "same_claim": false
+    },
+    {
+      "id": "e22ea4a96a3d6cd7595bef99",
+      "same_claim": false
+    },
+    {
+      "id": "f810414c40bdd9ee8ba9cd24",
+      "same_claim": true
+    },
+    {
+      "id": "d696646aacaf37e39d625595",
+      "same_claim": true
+    },
+    {
+      "id": "c87d0716f060044375fd0e65",
+      "same_claim": true
+    },
+    {
+      "id": "34f92b6683b30dfae28da1bf",
+      "same_claim": true
+    },
+    {
+      "id": "6e891769311665f50c41032e",
+      "same_claim": true
+    },
+    {
+      "id": "525b09c63e87df63b7c8f426",
+      "same_claim": true
+    },
+    {
+      "id": "c0b299435881c8f5e1318cb7",
+      "same_claim": true
+    },
+    {
+      "id": "edaf97da89399fe251bb2c55",
+      "same_claim": true
+    },
+    {
+      "id": "206d982bc4e5ccfa2ae3f87d",
+      "same_claim": true
+    },
+    {
+      "id": "e85a3639f5d0c85d06456e88",
+      "same_claim": true
+    },
+    {
+      "id": "074fba6f67a14119aa5eee48",
+      "same_claim": false
+    },
+    {
+      "id": "0f0d973d3b8d0ba10bf9274c",
+      "same_claim": true
+    },
+    {
+      "id": "ec432a7129183afa5fed6180",
+      "same_claim": false
+    },
+    {
+      "id": "8c9cf313f8960e33c32e61b4",
+      "same_claim": false
+    },
+    {
+      "id": "1e46c0c62719fdfedb18b60f",
+      "same_claim": false
+    },
+    {
+      "id": "681529e37d7e9d52c9489d2b",
+      "same_claim": false
+    },
+    {
+      "id": "7c1e91a533210dcf4167b3b9",
+      "same_claim": false
+    },
+    {
+      "id": "9708cf3e82d049de28c9d4c0",
+      "same_claim": false
+    },
+    {
+      "id": "6935469ee9a4febadc70c926",
+      "same_claim": false
+    },
+    {
+      "id": "0d1a23dc52d6ec34ee7aea35",
+      "same_claim": true
+    },
+    {
+      "id": "32c231cf59941cc67fa97d62",
+      "same_claim": true
+    },
+    {
+      "id": "ebd887de28b413691ac6fa22",
+      "same_claim": true
+    },
+    {
+      "id": "da167b314142107683666b3f",
+      "same_claim": true
+    },
+    {
+      "id": "e714fe2fc5e89335d5c65d1d",
+      "same_claim": true
+    },
+    {
+      "id": "bda17afdd08f0daf2bed82f7",
+      "same_claim": true
+    },
+    {
+      "id": "476050ff8e97b6af74f5ffca",
+      "same_claim": false
+    },
+    {
+      "id": "f408fd9adefb7dd8aca81351",
+      "same_claim": false
+    },
+    {
+      "id": "ba4e44dae3000d9ada2b07e8",
+      "same_claim": false
+    },
+    {
+      "id": "51eef5243f64c5f89900c093",
+      "same_claim": false
+    },
+    {
+      "id": "920a6fc9a64c2b10d115e721",
+      "same_claim": false
+    },
+    {
+      "id": "60fdcdddf8d834746d2c3e68",
+      "same_claim": false
+    },
+    {
+      "id": "6499573361ab834273c94664",
+      "same_claim": true
+    },
+    {
+      "id": "3b58793cbe609377bfdf07f7",
+      "same_claim": true
+    },
+    {
+      "id": "dfa7099153fdb92e34541979",
+      "same_claim": true
+    },
+    {
+      "id": "4a7c44e008f16cbe18834e06",
+      "same_claim": true
+    },
+    {
+      "id": "8f291981a8ab5378fb6d42f2",
+      "same_claim": true
+    },
+    {
+      "id": "fb385a0a9fdfbd85205c1598",
+      "same_claim": true
+    },
+    {
+      "id": "ef05f7aedfe7d58721e993f6",
+      "same_claim": true
+    },
+    {
+      "id": "8ba7dfa4d2093c389ec5269e",
+      "same_claim": true
+    },
+    {
+      "id": "adf1300cd44e1e32e497fa1c",
+      "same_claim": true
+    },
+    {
+      "id": "342797ce2bec17eb828875ad",
+      "same_claim": true
+    },
+    {
+      "id": "0ac87cc3c4de63489d472084",
+      "same_claim": true
+    },
+    {
+      "id": "87b306fcf8fdf015388147b6",
+      "same_claim": true
+    },
+    {
+      "id": "1f0a9e6484c6b2bb2d03077e",
+      "same_claim": true
+    },
+    {
+      "id": "f8021e2b79873ca69eb7b03f",
+      "same_claim": true
+    },
+    {
+      "id": "850ad14a648233d47c6df4cd",
+      "same_claim": false
+    },
+    {
+      "id": "71ae85237e9c4a2cad4ba759",
+      "same_claim": true
+    },
+    {
+      "id": "b115aa621f0c1d9a9005de91",
+      "same_claim": true
+    },
+    {
+      "id": "06d0a5c08f610f23b1838314",
+      "same_claim": false
+    },
+    {
+      "id": "a9f44ad474a10274090858df",
+      "same_claim": false
+    },
+    {
+      "id": "d330a2a5aec10e7c41701f04",
+      "same_claim": true
+    },
+    {
+      "id": "94f1f87cfe9f8c29071ae724",
+      "same_claim": true
+    },
+    {
+      "id": "90f1b860644af92ff197c24b",
+      "same_claim": false
+    },
+    {
+      "id": "0a9e00dde288e668413df816",
+      "same_claim": false
+    },
+    {
+      "id": "c79c802cd27a7b9e12f096c5",
+      "same_claim": true
+    },
+    {
+      "id": "885bf13e798e06b615410760",
+      "same_claim": false
+    },
+    {
+      "id": "1721d585104c4637a2936ea0",
+      "same_claim": false
+    },
+    {
+      "id": "5c3d9aea685410d33365c589",
+      "same_claim": false
+    },
+    {
+      "id": "bd95971e581f74aefa46a90a",
+      "same_claim": false
+    },
+    {
+      "id": "9955a0518c37536c54dedbaa",
+      "same_claim": false
+    },
+    {
+      "id": "430ab0844c8b6b1b02dbfb15",
+      "same_claim": false
+    },
+    {
+      "id": "81aa43959bf749d20b8c4d9a",
+      "same_claim": false
+    },
+    {
+      "id": "74d228fc48d8924002041871",
+      "same_claim": false
+    },
+    {
+      "id": "dc61230f56faf6d3117541e8",
+      "same_claim": true
+    },
+    {
+      "id": "40e03019e4c0fcbdfd8c9978",
+      "same_claim": false
+    },
+    {
+      "id": "7dbbf2d1ef15adbfc0ba3a92",
+      "same_claim": false
+    },
+    {
+      "id": "6117318bc7177efdacc04ea6",
+      "same_claim": false
+    },
+    {
+      "id": "f797838e6705ce0b487d5d0b",
+      "same_claim": false
+    },
+    {
+      "id": "0ce239a25dd85468683d89c4",
+      "same_claim": true
+    },
+    {
+      "id": "4619142329af80609d6f63d6",
+      "same_claim": true
+    },
+    {
+      "id": "f049c2e7c8cdf38ff66c4d86",
+      "same_claim": true
+    },
+    {
+      "id": "185bb8e13f1991a99eca6dc9",
+      "same_claim": true
+    },
+    {
+      "id": "daca19fef8832f26e6c041a4",
+      "same_claim": true
+    },
+    {
+      "id": "d810ff546ba515e9f8650f4e",
+      "same_claim": true
+    },
+    {
+      "id": "387a5483fb8749ab6eb31600",
+      "same_claim": true
+    },
+    {
+      "id": "7806d5073b8e092ce29698fa",
+      "same_claim": false
+    },
+    {
+      "id": "e78dfe72f3ae26572588e1e2",
+      "same_claim": false
+    },
+    {
+      "id": "02588962f145fb263bb0ece5",
+      "same_claim": true
+    },
+    {
+      "id": "f81f60f0892cfdaec58efb2b",
+      "same_claim": false
+    },
+    {
+      "id": "57ae60dc8555c56964f5f9a3",
+      "same_claim": false
+    },
+    {
+      "id": "13ed8710ff0b442361c06e37",
+      "same_claim": true
+    },
+    {
+      "id": "80814d00bd141d981c0c93de",
+      "same_claim": true
+    },
+    {
+      "id": "cb1269b4537128ea12d0bf48",
+      "same_claim": true
+    },
+    {
+      "id": "4239b323627bcf4668d95be8",
+      "same_claim": true
+    },
+    {
+      "id": "8d358ab0f3cf54003577d337",
+      "same_claim": true
+    },
+    {
+      "id": "44707719b5485e7dcb6ff161",
+      "same_claim": true
+    },
+    {
+      "id": "e57122639ed2dece7d97c95a",
+      "same_claim": true
+    },
+    {
+      "id": "adc6363c1c62be110c3a15fa",
+      "same_claim": true
+    },
+    {
+      "id": "9d9d33d87f176b7da110b078",
+      "same_claim": false
+    },
+    {
+      "id": "7f519d0ccfed1da2013c340d",
+      "same_claim": true
+    },
+    {
+      "id": "d860468570cfd397a5b7ab62",
+      "same_claim": true
+    },
+    {
+      "id": "a8bfce7f682def9ab61af8a8",
+      "same_claim": true
+    },
+    {
+      "id": "2577405a1768345fa08f2dde",
+      "same_claim": true
+    },
+    {
+      "id": "f6571ba9a0016cab3b3b198c",
+      "same_claim": true
+    },
+    {
+      "id": "d9814c23cffd644034cfc290",
+      "same_claim": true
+    },
+    {
+      "id": "b7bf03386a3938f3d37958c1",
+      "same_claim": true
+    },
+    {
+      "id": "c2b62af69a31973a08b7ca84",
+      "same_claim": true
+    }
+  ]
+}

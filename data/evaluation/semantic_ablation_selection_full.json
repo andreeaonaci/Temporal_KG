@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "4b887bb572af6a0f70a9f423",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.9958190011653164,
+    "predicted_merge": true
+  },
+  {
+    "id": "adb8ff6f478a41a0f1224d38",
+    "event_type": "DiplomaticMeeting",
+    "sentence_a": "Communist Party of China official meets Romanian prime minister",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister",
+    "similarity": 0.9627938160387887,
+    "predicted_merge": true
+  },
+  {
+    "id": "c8241fef02cc000c2b13974c",
+    "event_type": "EducationCooperation",
+    "sentence_a": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "■\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.9502175161893662,
+    "predicted_merge": true
+  },
+  {
+    "id": "0851c9a830f1f399a69ae536",
+    "event_type": "EducationCooperation",
+    "sentence_a": "Hanban held the first local Chinese language teacher training in Romania - International - People's Daily Online",
+    "sentence_b": "Hanban of China held the first local Chinese language teacher training in Romania",
+    "similarity": 0.936659011278365,
+    "predicted_merge": true
+  },
+  {
+    "id": "d908c45fad2147447e731f22",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.9362437713516266,
+    "predicted_merge": true
+  },
+  {
+    "id": "3e2a63b6d5bd7e8f3741d5fa",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.9339575014459691,
+    "predicted_merge": true
+  },
+  {
+    "id": "627c669fd16e94be34719d98",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.9336907364283005,
+    "predicted_merge": true
+  },
+  {
+    "id": "f48e7a0a28ec94e7c12901ff",
+    "event_type": "EducationCooperation",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.9333865440442889,
+    "predicted_merge": true
+  },
+  {
+    "id": "624a23d072949be73662d492",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.9322928505542489,
+    "predicted_merge": true
+  },
+  {
+    "id": "510dd2d6c1ed38288998a14f",
+    "event_type": "PolicyStatement",
+    "sentence_a": "Romania Expands Dairy Export Market with New Deal in China - Dairy News Today\nRomania Expands Dairy Export Market with New Deal in China\nRomania's agriculture minister, Florin Barbu, has announced a new memorandum with China, allowing the export of Romanian agri-food products such as dairy and chicken meat.",
+    "sentence_b": "Romania to export a third of its dairy products to China, minister says - Romania Insider\nRomania to export a third of its dairy products to China, minister says\nRomanian agriculture minister Florin Barbu announced the signing of a memorandum with China regarding the exporting of agri-food products.",
+    "similarity": 0.8993214403735863,
+    "predicted_merge": true
+  },
+  {
+    "id": "1e42fc657e7704e79e853708",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "similarity": 0.8925415909224981,
+    "predicted_merge": true
+  },
+  {
+    "id": "28ebe46576cb4d5c6e9ae137",
+    "event_type": "SecurityStatement",
+    "sentence_a": "China’s foreign ministry on July 12 reiterated the country’s sovereignty claims, blaming intensified military deployments by outside powers, including the US, for tensions in the South China Sea.",
+    "sentence_b": "In response, China's Ministry of Foreign Affairs reiterated the country's sovereignty claims, stating that tensions in the South China Sea are the result of increased military deployments by foreign powers, including the United States.",
+    "similarity": 0.890072403441223,
+    "predicted_merge": true
+  },
+  {
+    "id": "2c79da4cabd86559e8b3a213",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.8894495097742803,
+    "predicted_merge": true
+  },
+  {
+    "id": "b0ffdf4cdbf6c65f10a5b784",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.8825219763910088,
+    "predicted_merge": true
+  },
+  {
+    "id": "6023a9a5dd631784ae67e7e4",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "similarity": 0.8672213716274432,
+    "predicted_merge": true
+  },
+  {
+    "id": "0f327b743bc392f3fbb46211",
+    "event_type": "CulturalExchange",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.8562350668209209,
+    "predicted_merge": true
+  },
+  {
+    "id": "21307864f5b01684f4f3e90c",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.8541244965519471,
+    "predicted_merge": true
+  },
+  {
+    "id": "d577b43681830a281a5d57fd",
+    "event_type": "CulturalExchange",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nPeople visit an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.8434919256584634,
+    "predicted_merge": true
+  },
+  {
+    "id": "83d7587705ff4cc90fdd1ee7",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.8429007313956232,
+    "predicted_merge": true
+  },
+  {
+    "id": "7131baabc5b75e7db8c3cb27",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "similarity": 0.8388468248154718,
+    "predicted_merge": true
+  },
+  {
+    "id": "71f26de940acb18f275e617a",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "similarity": 0.8368084510710532,
+    "predicted_merge": true
+  },
+  {
+    "id": "5ee79f5de1e89b725686f55b",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.8344243428758499,
+    "predicted_merge": true
+  },
+  {
+    "id": "99a4bed92ed040a2ca3fa4f5",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.8220221554042059,
+    "predicted_merge": true
+  },
+  {
+    "id": "a0ebcaaedf829de3752cc1db",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.8173073868010724,
+    "predicted_merge": true
+  },
+  {
+    "id": "1bdc16de86767d3563851411",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.8162023674985779,
+    "predicted_merge": true
+  },
+  {
+    "id": "305205edf357f5cba96fbcee",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.8118696776679286,
+    "predicted_merge": true
+  },
+  {
+    "id": "5b3a27f08d28e0b0db39ff9d",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.8109643464628948,
+    "predicted_merge": true
+  },
+  {
+    "id": "881393e8835085b27e20221d",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "similarity": 0.8028970327850383,
+    "predicted_merge": true
+  },
+  {
+    "id": "2578f62df4ae1beab0a4f3e0",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.7985202314374437,
+    "predicted_merge": true
+  },
+  {
+    "id": "320fd4e74341e4345391c406",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.7982203445507967,
+    "predicted_merge": true
+  },
+  {
+    "id": "0517f4a172da1f07a245c3d6",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "similarity": 0.7982030424555809,
+    "predicted_merge": true
+  },
+  {
+    "id": "bbaf26a5f48bfe50c3cdb13c",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.7959437108024898,
+    "predicted_merge": true
+  },
+  {
+    "id": "68017c24a81aeb0b8aed4cb6",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.7946738333576251,
+    "predicted_merge": true
+  },
+  {
+    "id": "083aa09342d69bcbede7f74b",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "similarity": 0.7934530222328346,
+    "predicted_merge": true
+  },
+  {
+    "id": "5ca329ce3a14cda560e7d7f8",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.7927809587236953,
+    "predicted_merge": true
+  },
+  {
+    "id": "1b2e6cc7b8b25982be91df2b",
+    "event_type": "EducationCooperation",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.790605721615529,
+    "predicted_merge": true
+  },
+  {
+    "id": "0a39bed61603f6fd2741f329",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.7866005946807784,
+    "predicted_merge": true
+  },
+  {
+    "id": "70cdd81203da44e3bbc6b4d4",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.7846052548202028,
+    "predicted_merge": true
+  },
+  {
+    "id": "fc668300116b99686728759a",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.783348261631471,
+    "predicted_merge": true
+  },
+  {
+    "id": "aeb052db4cb18d3d916c61c6",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.7804795841863936,
+    "predicted_merge": true
+  },
+  {
+    "id": "f33f72a3c1e1f02590e7c7ed",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.7768233645176807,
+    "predicted_merge": true
+  },
+  {
+    "id": "8fcde23297d4f99f705ee2d8",
+    "event_type": "TradeAgreement",
+    "sentence_a": "Romania refreshes its agri-food trade relations with China - Agroberichten Buitenland\nDuring a recent visit to China, Romanian Minister of Agriculture and Rural Development, Florin Barbu, signed a Memorandum of Understanding regarding agricultural cooperation between Romania and China, a document that is intended to freshen up bilateral cooperation and open up new agri-food export opportunities for Romania to external markets.",
+    "sentence_b": "Romania to export a third of its dairy products to China, minister says - Romania Insider\nRomania to export a third of its dairy products to China, minister says\nRomanian agriculture minister Florin Barbu announced the signing of a memorandum with China regarding the exporting of agri-food products.",
+    "similarity": 0.7738656058320678,
+    "predicted_merge": true
+  },
+  {
+    "id": "e85a08645aca02c5ae507033",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.7718392371663099,
+    "predicted_merge": true
+  },
+  {
+    "id": "2c1187290fa6b6e92ed167b1",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - bastillepost.com\nAir China will launch a new route connecting Beijing with Romania's capital Bucharest and Croatia's main city Zagreb, starting Sept 4, the airline announced Tuesday.",
+    "similarity": 0.7712442107100838,
+    "predicted_merge": true
+  },
+  {
+    "id": "12e587a3f93f285949aa41f1",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Air China to launch new route to Romania and Croatia - China Daily\nAir China to launch new route to Romania and Croatia\nAir China will launch a passenger service connecting Beijing with Bucharest, Romania, and Zagreb, Croatia, on Sept 4, expanding its network in Central and Eastern Europe, the airline said on Tuesday.",
+    "sentence_b": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "similarity": 0.7707562269104867,
+    "predicted_merge": true
+  },
+  {
+    "id": "dbe0fa9d054442f77deb6693",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.7706229683303614,
+    "predicted_merge": true
+  },
+  {
+    "id": "fc7ad39b117cd052115c8d1a",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "similarity": 0.7681660304579496,
+    "predicted_merge": true
+  },
+  {
+    "id": "a719a485cf1951a4d63a6b03",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.7676603470760657,
+    "predicted_merge": true
+  },
+  {
+    "id": "eb838bf4b2781e2b4e62a811",
+    "event_type": "DiplomaticMeeting",
+    "sentence_a": "A senior Chinese Communist Party official visits Romania and the Czech Republic - Arabic.",
+    "sentence_b": "Senior Chinese Communist Party official meets Romanian Prime Minister _ French .",
+    "similarity": 0.7667962908607092,
+    "predicted_merge": true
+  },
+  {
+    "id": "6cb9947a65c95577b0299554",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "similarity": 0.7616857383852946,
+    "predicted_merge": true
+  },
+  {
+    "id": "32be5363344071ff2045394f",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.7596908355486881,
+    "predicted_merge": true
+  },
+  {
+    "id": "12ce4ab811b5526ee2996167",
+    "event_type": "CulturalExchange",
+    "sentence_a": "The two sides also exchanged views on international and regional issues of common concern.",
+    "sentence_b": "The two sides also exchanged views on issues such as the Ukraine crisis, the situation in the Middle East, and climate change.",
+    "similarity": 0.7585709955137184,
+    "predicted_merge": true
+  },
+  {
+    "id": "b7ba21bb072bde91d3e7c88c",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.7567295344133271,
+    "predicted_merge": true
+  },
+  {
+    "id": "676792bbd10b2eb65b77e645",
+    "event_type": "SecurityStatement",
+    "sentence_a": "China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests, Zhao said.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "similarity": 0.7532457779279138,
+    "predicted_merge": true
+  },
+  {
+    "id": "22afb0028baac3a416c46e53",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "Foreign media: The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.7459737905975867,
+    "predicted_merge": false
+  },
+  {
+    "id": "285c508ec7dace7f4213d380",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "similarity": 0.7397667241483283,
+    "predicted_merge": false
+  },
+  {
+    "id": "1a1b74a988e6f00cc3d7e2fa",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "China - Romania banned Huawei's 5G network",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "similarity": 0.7396754594821024,
+    "predicted_merge": false
+  },
+  {
+    "id": "702d2579ad5d5831763b52b3",
+    "event_type": "EducationCooperation",
+    "sentence_a": "A KBYEX representative stated that the company has long focused on youth development and sustainable social progress, viewing cultural exchange and financial education as key drivers of high-quality growth.",
+    "sentence_b": "As a platform dedicated to technology investment and innovation, KBYEX continues to integrate cutting-edge technology with social responsibility, actively supporting education, culture, and talent development initiatives.",
+    "similarity": 0.7382250773199209,
+    "predicted_merge": false
+  },
+  {
+    "id": "696548244c290f62e525130a",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "Sweden maintains ban on Huawei, Romania’s new law prohibits Huawei from participating in 5G construction",
+    "similarity": 0.7254515136057773,
+    "predicted_merge": false
+  },
+  {
+    "id": "1550a9a7b9f751f31f0d4865",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "China - Romania banned Huawei's 5G network",
+    "similarity": 0.7218746089004718,
+    "predicted_merge": false
+  },
+  {
+    "id": "15ae69af10ad5daeb76d656e",
+    "event_type": "DiplomaticMeeting",
+    "sentence_a": "On September 3, 2025, Member of the Political Bureau of the CPC Central Committee and Foreign Minister Wang Yi met in Beijing with Hungarian Foreign Minister Péter Szijjártó, who is in China for the commemoration of the 80th anniversary of the victory of the Chinese People’s War of Resistance Against Japanese Aggression and the World Anti-Fascist War.",
+    "sentence_b": "Wang Yi Meets with Hungarian Foreign Minister Péter Szijjártó\nSeptember 3 (MFA) –",
+    "similarity": 0.7145694512054961,
+    "predicted_merge": false
+  },
+  {
+    "id": "8ac6b3dd8a1af3f38a705464",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+    "sentence_b": "Without explicitly mentioning Huawei, Romania agreed to restrict the access of any 5G foreign supplier whose ownership is not transparent and is under the control of a foreign government.",
+    "similarity": 0.7114744379678719,
+    "predicted_merge": false
+  },
+  {
+    "id": "d999bb06c35c28012af3a2e2",
+    "event_type": "CulturalExchange",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nUniversity of Bucharest Vice-Rector Mugur Zlotea speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "A woman visits an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.7090881736756638,
+    "predicted_merge": false
+  },
+  {
+    "id": "296b98d0e49dd973f52eea5b",
+    "event_type": "CulturalExchange",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "similarity": 0.6986064161542211,
+    "predicted_merge": false
+  },
+  {
+    "id": "c7843f47dcc7fda2feb8edd0",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "New impetus in Romanian-Chinese agri-food relations\nAccording to a press release from the Ministry of Agriculture and Rural Development, the document establishes a solid framework for bilateral cooperation in key areas such as food security, investment in agriculture, agri-food processing, research and innovation, as well as the exchange of modern technologies.",
+    "sentence_b": "The memorandum also includes cooperation in areas of major interest for Romanian agriculture, such as the wine industry, the development of processing capacities, technology transfer and professional training, as well as the attraction of reciprocal investments.",
+    "similarity": 0.6965429014306348,
+    "predicted_merge": false
+  },
+  {
+    "id": "3c33684b13a23a31ce3424f0",
+    "event_type": "TradeAgreement",
+    "sentence_a": "China and Romania Sign Trade Deal\nChina and Romania signed a bilateral agreement in Beijing.",
+    "sentence_b": "Romania signs joint statement led by US rejecting China’s claims in South China Sea - Romania Insider\nRomania signs joint statement led by US rejecting China’s claims in South China Sea\nRomania and 14 other countries, including the United States, Japan, and the Philippines, signed a joint statement published on Saturday, July 11, rejecting China’s sovereignty claims over the South China Sea.",
+    "similarity": 0.6962870022274061,
+    "predicted_merge": false
+  },
+  {
+    "id": "78799dbc19a6c14d241e3c80",
+    "event_type": "TradeAgreement",
+    "sentence_a": "President Alexandru Nicolae Bociu, part of the same delegation to China, signed three sanitary-veterinary protocols with representatives of the General Administration of Customs of the People's Republic of China, regulating inspection and quarantine conditions for heat-treated poultry meat, dairy products exported from Romania and wild aquatic products destined for the Chinese market.",
+    "sentence_b": "Today, export protocols between Romania and China were signed for heat-treated poultry meat, dairy products and aquatic products.",
+    "similarity": 0.694175538191359,
+    "predicted_merge": false
+  },
+  {
+    "id": "4104ba4ea460bf2c0bb60260",
+    "event_type": "CulturalExchange",
+    "sentence_a": "China Tourism Fair in Bucharest boosts cultural, travel ties - Xinhua\nChinese Ambassador to Romania Chen Feng speaks at the opening ceremony of the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+    "sentence_b": "Chinese Ambassador to Romania Chen Feng said the exhibition would help Romanians gain a deeper understanding of China's cultural diversity and further strengthen bilateral cultural exchanges, as ethnic costumes embody both identity and art, and reflect generations of craftsmanship and aesthetic heritage.",
+    "similarity": 0.6936836610561008,
+    "predicted_merge": false
+  },
+  {
+    "id": "d6ab2c277dd8b0c9f732542f",
+    "event_type": "TradeAgreement",
+    "sentence_a": "In July 2024, protocols were signed to facilitate the export of Romanian dairy and wild aquatic products to China, opening new markets for Romanian farmers and producers.",
+    "sentence_b": "Romania to export a third of its dairy products to China, minister says - Romania Insider\nRomania to export a third of its dairy products to China, minister says\nRomanian agriculture minister Florin Barbu announced the signing of a memorandum with China regarding the exporting of agri-food products.",
+    "similarity": 0.6875189477404361,
+    "predicted_merge": false
+  },
+  {
+    "id": "93f589ba2f25063f25fbe5a6",
+    "event_type": "CompanyActivity",
+    "sentence_a": "- A proposed joint venture between Feldioara Uranium Concentrate Processing Plant and Critical Metals Corp. would process 50% of rare earths from Greenland's Tanbreez deposit, potentially positioning Romania as a key EU supplier for microprocessors, aerospace, and defense industries.\n- While Romania's strategic intent aligns with EU industrial policy to close the processing gap, execution depends on securing financing, environmental permits, binding offtake contracts, and mastering complex rare ",
+    "sentence_b": "According to the news entry, Feldioara Uranium Concentrate Processing Plant (FPCU), a subsidiary of Nuclearelectrica [BSE:SNN (opens in a new tab)], operator of Romania’s only nuclear power plant, Cernavoda, would ink a deal (joint venture) with US-based rare earth miner Critical Metals Corp.",
+    "similarity": 0.6868091327191231,
+    "predicted_merge": false
+  },
+  {
+    "id": "10421d7767dec653c9b10866",
+    "event_type": "TradeAgreement",
+    "sentence_a": "Romania Expands Dairy Export Market with New Deal in China - Dairy News Today\nRomania Expands Dairy Export Market with New Deal in China\nRomania's agriculture minister, Florin Barbu, has announced a new memorandum with China, allowing the export of Romanian agri-food products such as dairy and chicken meat.",
+    "sentence_b": "Today, export protocols between Romania and China were signed for heat-treated poultry meat, dairy products and aquatic products.",
+    "similarity": 0.685243394032247,
+    "predicted_merge": false
+  },
+  {
+    "id": "01884e331b52e432b4abc176",
+    "event_type": "TradeAgreement",
+    "sentence_a": "Romania to export a third of its dairy products to China, minister says - Romania Insider\nRomania to export a third of its dairy products to China, minister says\nRomanian agriculture minister Florin Barbu announced the signing of a memorandum with China regarding the exporting of agri-food products.",
+    "sentence_b": "Today, export protocols between Romania and China were signed for heat-treated poultry meat, dairy products and aquatic products.",
+    "similarity": 0.6795441589229981,
+    "predicted_merge": false
+  },
+  {
+    "id": "99a826e7833b30382379d042",
+    "event_type": "EducationCooperation",
+    "sentence_a": "Chinese ethnic costumes on exhibit in Romania - Xinhua\nA student from the University of Bucharest performs during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "University of Bucharest Vice-Rector Mugur Zlotea said the exhibition builds bridges through language and art, with the costumes representing the history, memory and creativity of China's ethnic groups.",
+    "similarity": 0.6726323200871221,
+    "predicted_merge": false
+  },
+  {
+    "id": "3cc4e541528a286a9fee9905",
+    "event_type": "InvestmentProject",
+    "sentence_a": "Chinese delegation seeks investment opportunities in Romania",
+    "sentence_b": "In this article, we explore the trade and investment interactions between China and Romania and examine the future prospects.",
+    "similarity": 0.6725492504548016,
+    "predicted_merge": false
+  },
+  {
+    "id": "360da30ff02aee17d954d50d",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "In Romania, they want to ban China and Huawei from accessing the 5G network",
+    "sentence_b": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+    "similarity": 0.672043352892198,
+    "predicted_merge": false
+  },
+  {
+    "id": "ddfa58617f49a9fb814f1e15",
+    "event_type": "CulturalExchange",
+    "sentence_a": "The first, \"extraordinary skills\", uses images of cultural relics to display various acrobatic forms such as body-balancing skills, juggling, circus acts, and illusionary magic, highlighting the extraordinary acrobatic skills of ancient Chinese acrobats.",
+    "sentence_b": "Through a rich and varied presentation of acrobatic forms represented by Wuqiao acrobatics, as well as their inheritance and evolution over time, the exhibition reflects the resilient, agile and optimistic spirit of the Chinese people.",
+    "similarity": 0.6718299271705788,
+    "predicted_merge": false
+  },
+  {
+    "id": "f8e3069783a76a204e24c74a",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "- Romanian renewable energy company Waldevar Energy said on Tuesday that it has started construction of a co-located 95 MWp photovoltaic (PV) plant and 220 MWh battery energy storage system (BESS) in the southern commune of Dobresti, Dolj county, for Chinese construction equipment manufacturer SANY Group.",
+    "sentence_b": "Waldevar is a European renewable energy group, headquartered in Bucharest, Romania, providing integrated turnkey solutions in the fields of energy production, transmission and distribution.",
+    "similarity": 0.6546363272279433,
+    "predicted_merge": false
+  },
+  {
+    "id": "1cdf8a7f04eb2dd1f0e6e490",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "Moreover, because the Chinese investment in Cernavodă also requires state aid, as Romania will subsidize the price of energy, the EU will probably investigate it, as it did with the Paks II Nuclear Power Plant in Hungary.",
+    "sentence_b": "The project will contribute to Romania's energy security by increasing the share of electricity produced locally from renewable sources.",
+    "similarity": 0.6512989514066818,
+    "predicted_merge": false
+  },
+  {
+    "id": "5cc27a2e9b93ee195b0d0bd9",
+    "event_type": "CulturalExchange",
+    "sentence_a": "Joint exhibition of Yangshao Culture and Romanian Cucutni Culture held in Beijing _ News Center _ Dahe.com",
+    "sentence_b": "To deepen cultural and people-to-people exchanges between China and Romania, and promote mutual learning among civilizations, Mastery of Yan and Zhao Acrobatics: Hebei Acrobatic Culture Photo Exhibition opened at the China Cultural Center in Bucharest on Aug 6.",
+    "similarity": 0.6414436558214943,
+    "predicted_merge": false
+  },
+  {
+    "id": "057032a4570ecf2ec77fa8f3",
+    "event_type": "EducationCooperation",
+    "sentence_a": "Academic cooperation between the University of Egypt and research centers in Romania and China",
+    "sentence_b": "The Confucius Institute at the University of Romania invites China and Romania to hold talks and promote cooperation",
+    "similarity": 0.6403441186676841,
+    "predicted_merge": false
+  },
+  {
+    "id": "44de91c36a4981ead80b8720",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+    "sentence_b": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+    "similarity": 0.6383345126193403,
+    "predicted_merge": false
+  },
+  {
+    "id": "46a41e12249123896584bc9e",
+    "event_type": "SecurityStatement",
+    "sentence_a": "Adrian Trifan, a senator who serves as the deputy chairman of the Communications, Information Technology, and Artificial Intelligence Committee, says that he wants the cameras removed from parliament and wants to know why Hikvision and Dahua equipment is being used so prevalently at national-security sites.",
+    "sentence_b": "He adds that Hikvision and Dahua's history of vulnerabilities could warrant additional scrutiny, pointing to a Hikvision security glitch in 2021 that is believed to have affected more than 100 million cameras globally.",
+    "similarity": 0.6360309725582431,
+    "predicted_merge": false
+  },
+  {
+    "id": "d19ed4a860fdb47e814a3b50",
+    "event_type": "EducationCooperation",
+    "sentence_a": "KBYEX Supports Russia–China Student Cultural Exchange in Romania, Advancing Youth Culture and Financial Education - Macau Business\nKBYEX Supports Russia–China Student Cultural Exchange in Romania, Advancing Youth Culture and Financial Education\nBy Plentisoft\n—",
+    "sentence_b": "This Russia–China student exchange in Romania not only offered participants valuable international experience, but also explored new pathways for combining cultural dialogue with fintech education.",
+    "similarity": 0.6355271321406538,
+    "predicted_merge": false
+  },
+  {
+    "id": "6b8f41d15872e048b8719a66",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+    "sentence_b": "Romania’s president signs law banning China and Huawei from participating in 5G development | www.wenxuecity.com",
+    "similarity": 0.635020334430746,
+    "predicted_merge": false
+  },
+  {
+    "id": "9f351f7c5523e11e03727d5b",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "There is no specific prohibition in Romania against purchasing Hikvision or Dahua equipment, although politicians like Catalin Tenita, a Romanian parliament member and critic of the use of the companies by Romanian security services, says a legal basis for a ban already exists but has not been fully enforced.",
+    "sentence_b": "While the Romanian Defense Ministry insists that keeping the equipment disconnected from the Internet will prevent any security risks, a similar situation was enough to help launch the ban against Hikvision in the United States.",
+    "similarity": 0.632000272016306,
+    "predicted_merge": false
+  },
+  {
+    "id": "e2c13e559ac2323d19a1a227",
+    "event_type": "CulturalExchange",
+    "sentence_a": "People visit photo exhibition themed on southwest China's Xizang in Romania - People's Daily Online\n<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1tUGFQc0MxU2czaVlZMnNDdGVqVV9iWVNwakxjbHpWb3RtbzZwMVo4dUNnRHc1eDNHZ09KMTk1Rnp0NmZDajdhQV9Jd05VVzBtQXF5YWxhSVhPblRkRXpsUDczSS0?oc=5\" target=\"_blank\">People visit photo exhibition themed on southwest China's Xizang in Romania</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">People's Daily Online</font>",
+    "sentence_b": "Photo exhibition of Romanian doctors who fought against Japan and aided China opens in Romania",
+    "similarity": 0.6319491942583146,
+    "predicted_merge": false
+  },
+  {
+    "id": "98f0a3f45364055dbf290159",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "Despite the heavy use of AI in generating posts across the groups, the CAG apparently has devout Romanian members.",
+    "sentence_b": "RFE/RL was not able to verify that all these members and posts were genuine, however, and many of the images and videos posted appear to be generated by Artificial Intelligence (AI), where they combined the CAG's teachings with Orthodox religious themes related to Romania.",
+    "similarity": 0.6314513599820706,
+    "predicted_merge": false
+  },
+  {
+    "id": "a1687191fcadefc5d0a5f49a",
+    "event_type": "SecurityStatement",
+    "sentence_a": "\"\n\"We do not provide specific details on security infrastructure, but NATO continues to count on allies to ensure that products used at military sites do not pose a potential risk to security,\" the official said.",
+    "sentence_b": "\"\nIn response to questions about concerns over the use of Hikvision and Dahua equipment at the Romanian base, a NATO official told RFE/RL that the military alliance followed \"robust measures to ensure the security of our staff and facilities throughout the Euro-Atlantic area.",
+    "similarity": 0.631329248298986,
+    "predicted_merge": false
+  },
+  {
+    "id": "9d5249394474021c4f500c96",
+    "event_type": "InvestmentProject",
+    "sentence_a": "As Romania continues to struggle to stamp out fraud, and therefore to benefit from tightly controlled EU funds, Chinese investment, free of political strings, can seem attractive.4 But it comes with serious economic obligations, and in a country with weak institutions, it can actually hurt the economy, as seen in parts of Africa and in the Balkans.5 An influx of unsupervised investment is likely to come back to bite when it is time for the state to fulfill its financial obligations to China.",
+    "sentence_b": "Romania has implemented stricter foreign investment screening, which may complicate new Chinese projects.",
+    "similarity": 0.6310355618130042,
+    "predicted_merge": false
+  },
+  {
+    "id": "70e4ad0b748914889e000345",
+    "event_type": "CulturalExchange",
+    "sentence_a": "Acrobatic heritage bridges China and Romania - China Daily\nShare - WeChat\n            \n            \n          \n          To deepen cultural and people-to-people exchanges between China and Romania, and promote mutual learning among civilizations, Mastery of Yan and Zhao Acrobatics: Hebei Acrobatic Culture Photo Exhibition opened at the China Cultural Center in Bucharest on Aug 6.",
+    "sentence_b": "University of Bucharest Vice-Rector Mugur Zlotea said the exhibition builds bridges through language and art, with the costumes representing the history, memory and creativity of China's ethnic groups.",
+    "similarity": 0.6278395831777638,
+    "predicted_merge": false
+  },
+  {
+    "id": "3b641fe682daf8e2820af43c",
+    "event_type": "CompanyActivity",
+    "sentence_a": "- Informat.ro\n<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPaTlVYU4wVUNXUTJtTjhDYklZcHpsSUxscmt6Y3FjaTV3U0s4UEg1WFI5NjYxbjZxRjBNbkJPYU9SNm5YaENqZi0yN1BZZTV5T1VEakJaNEpBTm5EZ3doRUVsdHJRdko2NWFFNEdRVGlMMUlqb1hhaEJLN1NwMmhQNF9wbm45N1U0aXdfeWIzLUhDNHFPTjRRcGllbkNBYUgzeGdj?oc=5\" target=\"_blank\">Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">In",
+    "sentence_b": "Air China is considering launching direct flights between Bucharest and Beijing, facilitating business travel and attracting Chinese tourists to Romania.",
+    "similarity": 0.6232166386508872,
+    "predicted_merge": false
+  },
+  {
+    "id": "d591f440ffd47e2cb0a2d152",
+    "event_type": "CulturalExchange",
+    "sentence_a": "Romania holds cultural activities to celebrate the 68th anniversary of the founding of New China _",
+    "sentence_b": "To deepen cultural and people-to-people exchanges between China and Romania, and promote mutual learning among civilizations, Mastery of Yan and Zhao Acrobatics: Hebei Acrobatic Culture Photo Exhibition opened at the China Cultural Center in Bucharest on Aug 6.",
+    "similarity": 0.6198516381498828,
+    "predicted_merge": false
+  },
+  {
+    "id": "9ada6011c904665b8386dee0",
+    "event_type": "InvestmentProject",
+    "sentence_a": "China is willing to work with friendly people from all walks of life in Romania to carry forward the traditional friendship between the two countries, promote the steady and long-term development of the China-Romania comprehensive friendly cooperative partnership in the new era, jointly safeguard the fruits of the victory in World War II, and promote the building of a more just and reasonable global governance system.",
+    "sentence_b": "Chinese delegation seeks investment opportunities in Romania",
+    "similarity": 0.6160052748238735,
+    "predicted_merge": false
+  },
+  {
+    "id": "6fc78db0d58bb675ae0ed7db",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "As president of the Romania-China Friendship Group in the Parliament of Romania, I know Sino-Romanian relations are not limited to diplomatic protocols; they also form a bridge of mutual trust, allowing the two sides to collaborate on various issues regardless of the geopolitical context.",
+    "sentence_b": "The spirit of mutual respect, equality, and win-win cooperation embodied in China-Hungary friendship sets an example for China and Europe to deepen mutual trust and expand cooperation.",
+    "similarity": 0.6127592399675563,
+    "predicted_merge": false
+  },
+  {
+    "id": "cadca3983e42b909ab32d778",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+    "sentence_b": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+    "similarity": 0.611792941092878,
+    "predicted_merge": false
+  },
+  {
+    "id": "a8a86474de43865de46d26d9",
+    "event_type": "SanctionOrRestriction",
+    "sentence_a": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+    "sentence_b": "The Romanian government approves a US-backed bill that will ban Huawei from participating in 5G development",
+    "similarity": 0.6113182285983683,
+    "predicted_merge": false
+  },
+  {
+    "id": "46926d194168d3e69ac181ac",
+    "event_type": "SecurityStatement",
+    "sentence_a": "\"Hikvision cameras comply with the laws and regulations applicable in Romania and the EU and are subject to strict security requirements,\" a Hikvision spokesperson told RFE/RL.",
+    "sentence_b": "The cameras were made by Hikvision, a partly state-owned Chinese company with alleged links to the country's military whose equipment has been blacklisted by the United States and Britain due to data and security vulnerabilities.",
+    "similarity": 0.6112273021719412,
+    "predicted_merge": false
+  },
+  {
+    "id": "b13315533f9b4b35b7f680de",
+    "event_type": "DiplomaticMeeting",
+    "sentence_a": "China now routinely objects to visits by foreign politicians to Taiwan for meetings or summits, including those led by IPAC.",
+    "sentence_b": "“What they said was that every time they tried to raise some other matter in the meeting, all the ambassador wanted to talk about was that they were free to visit Taiwan Island if they wanted, but they should not meet with senior politicians while they were there, and they certainly shouldn’t invite them over here (to European soil),” Pulford says.",
+    "similarity": 0.6092183566482716,
+    "predicted_merge": false
+  },
+  {
+    "id": "428956894855375c3c7f8dfb",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "The exhibition aims to use acrobatic art as a bridge to deepen exchanges between the two countries and open a new chapter in cultural exchanges and mutual learning as they jointly advance the Belt and Road Initiative.",
+    "sentence_b": "University of Bucharest Vice-Rector Mugur Zlotea said the exhibition builds bridges through language and art, with the costumes representing the history, memory and creativity of China's ethnic groups.",
+    "similarity": 0.6081550398790248,
+    "predicted_merge": false
+  },
+  {
+    "id": "0ac7de90bc0fdb5e96853127",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Henan Art Troupe performance opens in Bucharest China Culture Week |",
+    "sentence_b": "To deepen cultural and people-to-people exchanges between China and Romania, and promote mutual learning among civilizations, Mastery of Yan and Zhao Acrobatics: Hebei Acrobatic Culture Photo Exhibition opened at the China Cultural Center in Bucharest on Aug 6.",
+    "similarity": 0.6075556310750707,
+    "predicted_merge": false
+  },
+  {
+    "id": "1bd6c565f6596832fe9b5617",
+    "event_type": "CulturalExchange",
+    "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nPeople visit an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+    "sentence_b": "Joint exhibition of Yangshao Culture and Romanian Cucutni Culture held in Beijing _ News Center _ Dahe.com",
+    "similarity": 0.605609238723944,
+    "predicted_merge": false
+  },
+  {
+    "id": "54d1b759b0b315f7395a8dfe",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Air China to launch new route to Romania, Croatia - CGTN Radio\n<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOTjZtQno2OEFURDZRclg3V2pPemg3THc2VkJmaFZ0QWRzVGd3dVZITVVGVHBKbjZmV3BJWlRoMmdXOER6amlyUTJhOGVJb0JOZXhhTUZIUWhuWlZ6NXhkS2dJRUlJZWhjaEJsck5HVnBwOGZyZFQ0WW1xczJ6dW5PNlNQYXByWXVmNkxrMVRrVWNSVTktcklVR3VB?oc=5\" target=\"_blank\">Air China to launch new route to Romania, Croatia</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CGTN Radio</font>",
+    "sentence_b": "The new round-trip air route operated by Air China, connecting Beijing (PEK) - Bucharest (OTP) - Zagreb (ZAG), marks a new stage in the development of connectivity and cooperation between the two countries, said the Embassy of Romania in the People’s Republic of China.",
+    "similarity": 0.6049908965852674,
+    "predicted_merge": false
+  },
+  {
+    "id": "176f5bc201ed9658eb78fff5",
+    "event_type": "EducationCooperation",
+    "sentence_a": "A KBYEX representative stated that the company has long focused on youth development and sustainable social progress, viewing cultural exchange and financial education as key drivers of high-quality growth.",
+    "sentence_b": "KBYEX Supports Russia–China Student Cultural Exchange in Romania, Advancing Youth Culture and Financial Education - Macau Business\nKBYEX Supports Russia–China Student Cultural Exchange in Romania, Advancing Youth Culture and Financial Education\nBy Plentisoft\n—",
+    "similarity": 0.6039893961638644,
+    "predicted_merge": false
+  },
+  {
+    "id": "a29b5ca5b3f8fbb11fe264a8",
+    "event_type": "SecurityStatement",
+    "sentence_a": "\"Hikvision cameras comply with the laws and regulations applicable in Romania and the EU and are subject to strict security requirements,\" a Hikvision spokesperson told RFE/RL.",
+    "sentence_b": "While there's no evidence the cameras at Deveselu have resulted in any breaches, a monthslong investigation by RFE/RL's Romanian Service shows that surveillance equipment made by Hikvision and Dahua -- another company that is partly owned by the Chinese government -- is used by at least 28 military facilities in the country.",
+    "similarity": 0.6034246321979944,
+    "predicted_merge": false
+  },
+  {
+    "id": "6865d9fd46b89ecfe337cd81",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Although Romanian energy group Electrica SA, in which the state holds a 49.8% stake, had initially expressed interest, the assets were ultimately acquired by Austrian company Enery.",
+    "sentence_b": "The 2025 Asian Women’s Junior Handball Championship winners pulled away even further after the restart, using a 5:0 unanswered run to open a 23:12 lead and move into double digits.",
+    "similarity": -0.03273368983351016,
+    "predicted_merge": false
+  },
+  {
+    "id": "30d31a34a6b231add9c8aae8",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "\"One of the reasons they are growing is because they are presenting a message that is attractive to people that already have a strong background in Christianity,\" Holly Folk, a professor at Western Washington University who has researched the CAG up close since 2016, told RFE/RL.",
+    "sentence_b": "The alliance has not issued any formal ban on the use of third-country equipment, but NATO Secretary-General Jens Stoltenberg warned in September 2023 against the use of Chinese technology in critical infrastructure.",
+    "similarity": -0.03478443135002107,
+    "predicted_merge": false
+  },
+  {
+    "id": "d28fb3d3040f5fd4a87f5f65",
+    "event_type": "CompanyActivity",
+    "sentence_a": "He greatly appreciated the company's corporate culture and management, believing that DHS's successful management has opened the door for the locals to understand China better.",
+    "sentence_b": "The project is operated by Necaluxan Solthree, Astronergy’s Romanian subsidiary under its Dutch division, and is located in Slătioara commune, Vâlcea county.",
+    "similarity": -0.035707008607148365,
+    "predicted_merge": false
+  },
+  {
+    "id": "afa7e7e7105983ee29179026",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "Adrian Trifan, a senator who serves as the deputy chairman of the Communications, Information Technology, and Artificial Intelligence Committee, says that he wants the cameras removed from parliament and wants to know why Hikvision and Dahua equipment is being used so prevalently at national-security sites.",
+    "sentence_b": "The STAR Composite Index, which tracks the performance of stocks on China's sci-tech innovation board, closed 3.10 percent lower on Monday at 1,896.16 points.",
+    "similarity": -0.036053828267431434,
+    "predicted_merge": false
+  },
+  {
+    "id": "f47e8683feb5bab10ae9d6b8",
+    "event_type": "CompanyActivity",
+    "sentence_a": "In the meantime, the United States has added CGN onto its entity list, which means that no American company will be allowed to sell technology to it.",
+    "sentence_b": "Romania opened the scoring eight minutes into the first period on a power play, before Hou assisted Wang Jing, who leveled the score with a deft finish.",
+    "similarity": -0.03634574910296709,
+    "predicted_merge": false
+  },
+  {
+    "id": "8cc0fe15fba04ff91d5317f7",
+    "event_type": "InvestmentProject",
+    "sentence_a": "Critical Metals Corp. (CRML) shares rose more than 5% in premarket trading on Tuesday, after the miner announced a joint venture with Romania’s state-owned Fabrica De Prelucreare A Concentratelor De Uraniu S.R.L. (FPCU) aimed at building a fully integrated rare earth supply chain.",
+    "sentence_b": "The project involves the construction of a 55 MW photovoltaic park in Băcia commune, Hunedoara county.",
+    "similarity": -0.040560186617204265,
+    "predicted_merge": false
+  },
+  {
+    "id": "f4bd873741006e6394c43bb9",
+    "event_type": "SecurityStatement",
+    "sentence_a": "After winning an entertaining and hard-fought match, defending champions Spain maintained their perfect record at Romania 2026 and clinched a semi-final spot.",
+    "sentence_b": "In Japan, it attacked the government’s ties with the U.S. military, while in Taiwan, it accused political and military leaders of corruption.",
+    "similarity": -0.04088093867653872,
+    "predicted_merge": false
+  },
+  {
+    "id": "219dc6c22037013c73288a61",
+    "event_type": "InvestmentProject",
+    "sentence_a": "The project is operated by Necaluxan Solthree, Astronergy’s Romanian subsidiary under its Dutch division, and is located in Slătioara commune, Vâlcea county.",
+    "sentence_b": "With CGN building reactors 3 and 4, the American and Chinese offers seem to complement each other.",
+    "similarity": -0.0452705811942529,
+    "predicted_merge": false
+  },
+  {
+    "id": "eb2d2f97b634a5928dfdc738",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "The STAR Composite Index, which tracks the performance of stocks on China's sci-tech innovation board, closed 3.10 percent lower on Monday at 1,896.16 points.",
+    "sentence_b": "The memorandum also includes cooperation in areas of major interest for Romanian agriculture, such as the wine industry, the development of processing capacities, technology transfer and professional training, as well as the attraction of reciprocal investments.",
+    "similarity": -0.04653646289910121,
+    "predicted_merge": false
+  },
+  {
+    "id": "d30e10de66080469bb020ca4",
+    "event_type": "CompanyActivity",
+    "sentence_a": "After signing the protocols, Romanian authorities will open a platform at the food safety and veterinary authority ANSVSA, which will be announced to all processing companies in Romania.",
+    "sentence_b": "Japan joined Norway at the top of the table, with their clash on the second day opening the door to the main round for the winners.",
+    "similarity": -0.046753835854266845,
+    "predicted_merge": false
+  },
+  {
+    "id": "93cb60a5e3eab22bdeef45ae",
+    "event_type": "SecurityStatement",
+    "sentence_a": "\"All video-surveillance systems installed in military units, including the hardware part -- including video cameras and network and storage equipment, as well as the software applications through which they are operated -- go through strict testing, evaluation, and approval procedures,\" a ministry spokesperson told RFE/RL.",
+    "sentence_b": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+    "similarity": -0.04823515778621405,
+    "predicted_merge": false
+  },
+  {
+    "id": "115734b6533ca88534809265",
+    "event_type": "CulturalExchange",
+    "sentence_a": "A KBYEX representative stated that the company has long focused on youth development and sustainable social progress, viewing cultural exchange and financial education as key drivers of high-quality growth.",
+    "sentence_b": "Overseas Chinese living in Romania gathered at the Chinese Embassy to celebrate the National Day",
+    "similarity": -0.04892193785720878,
+    "predicted_merge": false
+  },
+  {
+    "id": "f30383570bafcc01a028a39d",
+    "event_type": "PolicyStatement",
+    "sentence_a": "Healy, the expert from IPVM, said that while keeping cameras on a closed network may provide extra security, \"the extensive list of vulnerabilities\" documented in Hikvision and Dahua makes them more susceptible to hacks by organized crime groups, nonstate actors, and groups associated with rival governments.",
+    "sentence_b": "The statement marked the tenth anniversary of the Philippines’s victory over China at the Permanent Court of Arbitration.",
+    "similarity": -0.05056105851039142,
+    "predicted_merge": false
+  },
+  {
+    "id": "b4ea9afe34daf6da1bd0bbec",
+    "event_type": "DiplomaticMeeting",
+    "sentence_a": "On September 2, Sun had met with Adrian Nastase, former Prime Minister of Romania and former President of the Social Democratic Party of Romania.",
+    "sentence_b": "President Xi Jinping proposed the Global Governance Initiative (GGI), at the Shanghai Cooperation Organisation Plus meeting on September 1, in response to the new changes in the international situation, aiming to address global challenges more effectively.",
+    "similarity": -0.055601491722874014,
+    "predicted_merge": false
+  },
+  {
+    "id": "0b90c1d3eed6c8e20eb42395",
+    "event_type": "PolicyStatement",
+    "sentence_a": "By 3:20pm yesterday, Pingtung County’s By Wu Liang-yi\n \n  - \n                            \n                                Taiwan to add more NT$500 prizes to cloud invoice lottery 2026-08-22The Ministry of Finance (MOF) announced yesterday that it will add more NT$500 (US$15.71) prizes to its bimonthly cloud invoice lottery this year, starting with the July-August draw on Sept. 25.",
+    "sentence_b": "She first stumbled upon Baile Herculane eight years ago, purely by chance, she said.",
+    "similarity": -0.06005704335993904,
+    "predicted_merge": false
+  },
+  {
+    "id": "4740908d21d71981622a6b96",
+    "event_type": "PolicyStatement",
+    "sentence_a": "Critical Metals Corp. (CRML) shares rose more than 5% in premarket trading on Tuesday, after the miner announced a joint venture with Romania’s state-owned Fabrica De Prelucreare A Concentratelor De Uraniu S.R.L. (FPCU) aimed at building a fully integrated rare earth supply chain.",
+    "sentence_b": "In November last year, several African lawmakers were not able to attend the Taiwanese vice-president’s address at the European parliament, Pulford says.",
+    "similarity": -0.0668442042386452,
+    "predicted_merge": false
+  },
+  {
+    "id": "e252d70afd5d26564f15b0bb",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "In one of her last acts as prime minister, Viorica Dăncilă, the leader of the Social Democratic Party, signed an MoU with U.S. Secretary of Energy Rick Perry regarding civil nuclear cooperation.",
+    "sentence_b": "In recent years, China has constructed ports and other infrastructure to back up its claim over the maritime territory.",
+    "similarity": -0.06816760385239827,
+    "predicted_merge": false
+  },
+  {
+    "id": "745bd4d61d52cac7dd9d7fc5",
+    "event_type": "PolicyStatement",
+    "sentence_a": "He notes that cameras disconnected from the Internet can still be accessed, as shown in an FBI report released in January that said it had shut down a China-backed hacking group called Volt Typhoon.",
+    "sentence_b": "The official also announced that Romania is preparing to expand exports to other product categories.",
+    "similarity": -0.07306428448152089,
+    "predicted_merge": false
+  },
+  {
+    "id": "3d3719f5fec67ca96694bd58",
+    "event_type": "SecurityStatement",
+    "sentence_a": "Marian Ghenescu, a video-systems specialist and security-systems engineer at Softrust Vision Analytics, a Romanian company specializing in the security of video-surveillance systems, told RFE/RL that keeping networks offline and regularly conducting cybersecurity maintenance can limit any possible vulnerabilities.",
+    "sentence_b": "Though Taiwan has its own democratically-elected government, China claims sovereignty over the island and has threatened to “reunite” it with the mainland by force if necessary.",
+    "similarity": -0.07491223396870109,
+    "predicted_merge": false
+  },
+  {
+    "id": "62818406192679984c0f354f",
+    "event_type": "PolicyStatement",
+    "sentence_a": "Romanian Foreign Minister Luminița Odobescu said that Romania could not be represented by politicians who had been given the honour of being photographed with Putin.",
+    "sentence_b": "The partnership is aimed \"to provide smooth and highly available online services, maintain the highest standards of customer data protection, and rapidly scale infrastructure to meet seasonal demand and business growth,\" the companies said in a joint press release.",
+    "similarity": -0.07506877465682182,
+    "predicted_merge": false
+  },
+  {
+    "id": "28d83955e17beb8116727077",
+    "event_type": "TechnologyCooperation",
+    "sentence_a": "Chinese stock markets start week lower on AI volatility: analyst",
+    "sentence_b": "The memorandum also includes cooperation in areas of major interest for Romanian agriculture, such as the wine industry, the development of processing capacities, technology transfer and professional training, as well as the attraction of reciprocal investments.",
+    "similarity": -0.07723980146260452,
+    "predicted_merge": false
+  },
+  {
+    "id": "de96530048d072419ad6ba0d",
+    "event_type": "SecurityStatement",
+    "sentence_a": "As Hikvision first came under intense public scrutiny in the United States in early 2018, a military base in Missouri removed cameras on a closed network made by the company as a preventive measure.",
+    "sentence_b": "He said that China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests.",
+    "similarity": -0.08782780634319177,
+    "predicted_merge": false
+  },
+  {
+    "id": "c9b02d734e5096203238f8b7",
+    "event_type": "CompanyActivity",
+    "sentence_a": "- Romanian renewable energy company Waldevar Energy said on Tuesday that it has started construction of a co-located 95 MWp photovoltaic (PV) plant and 220 MWh battery energy storage system (BESS) in the southern commune of Dobresti, Dolj county, for Chinese construction equipment manufacturer SANY Group.",
+    "sentence_b": "Air China, China's national flag carrier, currently serves 27 destinations in Europe and operates nearly 260 flights between China and Europe each week, according to the airline.",
+    "similarity": -0.08868889225910344,
+    "predicted_merge": false
+  },
+  {
+    "id": "339e8cd05b53fed2ec0a12bd",
+    "event_type": "InfrastructureProject",
+    "sentence_a": "In a report released this week, the U.S. tech giant claimed it removed the networks before they could build meaningful audiences on its platforms, including Facebook and Instagram.",
+    "sentence_b": "The exhibition aims to use acrobatic art as a bridge to deepen exchanges between the two countries and open a new chapter in cultural exchanges and mutual learning as they jointly advance the Belt and Road Initiative.",
+    "similarity": -0.09001612936961209,
+    "predicted_merge": false
+  },
+  {
+    "id": "4033130a64a48c83f552162f",
+    "event_type": "PolicyStatement",
+    "sentence_a": "A KBYEX representative stated that the company has long focused on youth development and sustainable social progress, viewing cultural exchange and financial education as key drivers of high-quality growth.",
+    "sentence_b": "In November last year, several African lawmakers were not able to attend the Taiwanese vice-president’s address at the European parliament, Pulford says.",
+    "similarity": -0.09594633151982866,
+    "predicted_merge": false
+  },
+  {
+    "id": "5a5f7aa513cd927354d41dcb",
+    "event_type": "CompanyActivity",
+    "sentence_a": "Egypt did not score from open play until the fourth minute after converting two early penalties, while China matched them goal for goal through the opening 15 minutes.",
+    "sentence_b": "With over 3.5 GW of projects delivered and under construction, over 2,000 specialists and a fleet of over 400 specialized equipment, the company offers end-to-end capabilities.",
+    "similarity": -0.09907020418991995,
+    "predicted_merge": false
+  },
+  {
+    "id": "2ef0e1a107e822f9106f8ce0",
+    "event_type": "PolicyStatement",
+    "sentence_a": "- A proposed joint venture between Feldioara Uranium Concentrate Processing Plant and Critical Metals Corp. would process 50% of rare earths from Greenland's Tanbreez deposit, potentially positioning Romania as a key EU supplier for microprocessors, aerospace, and defense industries.\n- While Romania's strategic intent aligns with EU industrial policy to close the processing gap, execution depends on securing financing, environmental permits, binding offtake contracts, and mastering complex rare ",
+    "sentence_b": "“From my point of view, I’m not a rebel,” he said.",
+    "similarity": -0.09959733818948138,
+    "predicted_merge": false
+  },
+  {
+    "id": "67c18eaf0cf24f72cf4dd837",
+    "event_type": "PolicyStatement",
+    "sentence_a": "Makita to relocate production operations from China to Romania - Romania Insider\nMakita to relocate production operations from China to Romania\nJapanese group Makita announced that it will reduce production of power tools in China for the US market due to the unpredictability of US tariffs and move this production to factories in Romania and Thailand, according to Nikkei Asia, as reported by Economica.net.",
+    "sentence_b": "She first stumbled upon Baile Herculane eight years ago, purely by chance, she said.",
+    "similarity": -0.09991852944342526,
+    "predicted_merge": false
+  },
+  {
+    "id": "affd07264265370bf402da63",
+    "event_type": "PolicyStatement",
+    "sentence_a": "\"\n\"We do not provide specific details on security infrastructure, but NATO continues to count on allies to ensure that products used at military sites do not pose a potential risk to security,\" the official said.",
+    "sentence_b": "Tainan had experienced continuous rain since Friday night, with Yongkang District (永康) recording more than 132mm of rainfall in three hours and Rende District (仁德) nearly 100mm over the same period, the CWA said.",
+    "similarity": -0.12252302541446652,
+    "predicted_merge": false
+  },
+  {
+    "id": "31f1bca17957845b1fa1115c",
+    "event_type": "CulturalExchange",
+    "sentence_a": "The two sides also exchanged views on issues such as the Ukraine crisis, the situation in the Middle East, and climate change.",
+    "sentence_b": "Zhejiang Shaoxing Yue Opera \"Butterfly Lovers\" debuted at Sibiu International Theater Festival in Romania _",
+    "similarity": -0.12453029556221568,
+    "predicted_merge": false
+  }
+]

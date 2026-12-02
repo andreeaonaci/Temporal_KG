@@ -1,0 +1,302 @@
+[
+ {
+  "id": "ed9315b76e1338e5f653347c",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "88ab66f48a60399aea7ff9d0",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "cc7434a5388ec834439dd1cd",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "473a7cdfc724724ca092a220",
+  "event_type": "TradeAgreement",
+  "predicted_state": "signed"
+ },
+ {
+  "id": "58b92ac1153e52eaa1dcea2d",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "imposed"
+ },
+ {
+  "id": "7d10f0a8527974a82d31bedd",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "planned"
+ },
+ {
+  "id": "15064e6b21c37c56e9b0ad40",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "f0ce33998c34adf052eed087",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "b26b147a39bb17cf1c868463",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "none"
+ },
+ {
+  "id": "1632f6dd663bf053d5c9439a",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "under_construction"
+ },
+ {
+  "id": "dc24746674bc30a55f4c683c",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "fef4ac180a32d1f1b66624e7",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "imposed"
+ },
+ {
+  "id": "8b1c652af6754273a6d5e61c",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "ac4e0d98c0fc35f018fa0d6d",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "ec42beef989db43b5275c3c0",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "abae028e75981b2bf52f154f",
+  "event_type": "TradeAgreement",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "db09e0d33f5ef01aef7a84f8",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "fdac38d8fe0a48e4dd2f5152",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "9f0568f7e6e893de75a90445",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "scheduled"
+ },
+ {
+  "id": "6d2e1f81c16308046dc8863b",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "4c2fb902dd7e21d244cd5c3c",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "fef3db25d74e6653977785a4",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "38291128e65e0a41da12132e",
+  "event_type": "TradeAgreement",
+  "predicted_state": "signed"
+ },
+ {
+  "id": "ce3a0f05cf17ad150a5cda90",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "5fd51cfb7b57a0f0f95fc0aa",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "none"
+ },
+ {
+  "id": "d0dd6ada3aef87fca632d3cb",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "80d87e7ef6b47e1621f65bd1",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "7e8d68ce09c045e4aaa5d9a9",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "none"
+ },
+ {
+  "id": "cd230e19996fe1848ef1b52e",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "none"
+ },
+ {
+  "id": "f0dbe3749e1c6102653ba183",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "imposed"
+ },
+ {
+  "id": "5280acb856bf45ce31a7025f",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "8f4ea994b0f07087183aaae9",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "planned"
+ },
+ {
+  "id": "ebb8eae9d24118d0fdde6c1f",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "ddcea9a16641799d060f3f71",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "00d5eef4d922cd6be6e1c440",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "ea128c6043e72f4939b0b26b",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "e7814eace0f7524204301181",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "54269f02bcf9dc095c3f3cf3",
+  "event_type": "TradeAgreement",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "8888eefbfaacdc0d845da9ae",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "1a72a4cab0d42fcb9e7bc902",
+  "event_type": "InvestmentProject",
+  "predicted_state": "announced"
+ },
+ {
+  "id": "1203933841df6217fe11eb0c",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "04f599e485eb7a8077af8a7c",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "5ebf43037d7dfc5695c15000",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "db76b9224e57b2a6cfa9effe",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "held"
+ },
+ {
+  "id": "95326cae270423e6f1cabb33",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "5e282d9a2e387a89b5561f8e",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "35e19da6b8e3318fb7349236",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "8a4a40ae1a9d890874e51ec3",
+  "event_type": "DiplomaticMeeting",
+  "predicted_state": "none"
+ },
+ {
+  "id": "92d6e3a459ba1f14171d3b97",
+  "event_type": "TradeAgreement",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "9fdd3c13dcc7d9218d0d19d6",
+  "event_type": "TradeAgreement",
+  "predicted_state": "none"
+ },
+ {
+  "id": "6a00283173de3863c2c27cd9",
+  "event_type": "InvestmentProject",
+  "predicted_state": "announced"
+ },
+ {
+  "id": "33b4dc4fe7e0ca9ab5fa0a8f",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "none"
+ },
+ {
+  "id": "17138481725e1eb676e641f8",
+  "event_type": "TradeAgreement",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "270c042d6e740f4e2bd65cba",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "816fe558209de23bcb231148",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "planned"
+ },
+ {
+  "id": "2002170d381b70d9f246e73e",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "e925fd0481f12906ce244c24",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "a32454f2ba50055bbf74db26",
+  "event_type": "SanctionOrRestriction",
+  "predicted_state": "proposed"
+ },
+ {
+  "id": "f31df16129831064e0c73429",
+  "event_type": "InfrastructureProject",
+  "predicted_state": "none"
+ },
+ {
+  "id": "dfefc43b0d374e1c24c493f6",
+  "event_type": "InvestmentProject",
+  "predicted_state": "none"
+ }
+]

@@ -1,0 +1,688 @@
+[
+ {
+  "id": "ed9315b76e1338e5f653347c",
+  "sentence_a": "During the address, Teniță referred to his recent participation in the inaugural meeting of the Formosa Club, a platform for cross-party legislators from Europe and Canada working to bolster relations with Taiwan, and emphasized “the urgent need to strengthen our cooperation with Taiwan […] through the establishment of trade, investment, and sectoral agreements, to enhance the resilience of our supply chains and our democracies.”",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "88ab66f48a60399aea7ff9d0",
+  "sentence_a": "The tournament continues tomorrow when Estonia takes on the Netherlands, Korea meets Spain, and Romania faces China.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "cc7434a5388ec834439dd1cd",
+  "sentence_a": "The series is curated by CCTV+, the official Chinese television broadcaster abroad, and articles are signed as Radio China International.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "473a7cdfc724724ca092a220",
+  "sentence_a": "In July 2024, protocols were signed to facilitate the export of Romanian dairy and wild aquatic products to China, opening new markets for Romanian farmers and producers.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "58b92ac1153e52eaa1dcea2d",
+  "sentence_a": "China - Romania banned Huawei's 5G network",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "7d10f0a8527974a82d31bedd",
+  "sentence_a": "\"By combining Tencent Cloud's global cloud infrastructure and AI capabilities with eMAG's market insights and leadership, the collaboration aims to provide millions of consumers and merchants with the best-in-class services, enhanced security, and new growth opportunities.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "15064e6b21c37c56e9b0ad40",
+  "sentence_a": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "f0ce33998c34adf052eed087",
+  "sentence_a": "On September 3, Foreign Minister Wang Yi met with his Hungarian counterpart, Péter Szijjártó.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "b26b147a39bb17cf1c868463",
+  "sentence_a": "and I think the taxpayer should pay for my flight if the government wanna talk to me so badly,” he wrote.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "1632f6dd663bf053d5c9439a",
+  "sentence_a": "- Romanian renewable energy company Waldevar Energy said on Tuesday that it has started construction of a co-located 95 MWp photovoltaic (PV) plant and 220 MWh battery energy storage system (BESS) in the southern commune of Dobresti, Dolj county, for Chinese construction equipment manufacturer SANY Group.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "dc24746674bc30a55f4c683c",
+  "sentence_a": "U.S. President Donald Trump and Romanian President Klaus Iohannis in August 2019 signed a memorandum in Washington stating that vetting a company to build 5G networks must include “whether it is under the control of another state.”\nOrban, who is the leader of the center-right National Liberal Party (PNL), told RFE/RL that legislation will respect the memorandum with the United States.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "fef4ac180a32d1f1b66624e7",
+  "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "8b1c652af6754273a6d5e61c",
+  "sentence_a": "Beyond these hypotheticals, China uses its Confucius Institutes in Romania to build a small group of elites who are familiar with its language and culture but who are essentially apolitical and show little concern for human rights and democracy6 in China.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "ac4e0d98c0fc35f018fa0d6d",
+  "sentence_a": "A Singapore-registered subsidiary of the group has signed a memorandum of understanding with a local partner for the development.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "ec42beef989db43b5275c3c0",
+  "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "abae028e75981b2bf52f154f",
+  "sentence_a": "The memorandum also includes cooperation in areas of major interest for Romanian agriculture, such as the wine industry, the development of processing capacities, technology transfer and professional training, as well as the attraction of reciprocal investments.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "db09e0d33f5ef01aef7a84f8",
+  "sentence_a": "As Romania continues to struggle to stamp out fraud, and therefore to benefit from tightly controlled EU funds, Chinese investment, free of political strings, can seem attractive.4 But it comes with serious economic obligations, and in a country with weak institutions, it can actually hurt the economy, as seen in parts of Africa and in the Balkans.5 An influx of unsupervised investment is likely to come back to bite when it is time for the state to fulfill its financial obligations to China.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "fdac38d8fe0a48e4dd2f5152",
+  "sentence_a": "At the conference held in the European parliament building, Bi-khim urged European MPs to boost trade and security ties with Taiwan.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "9f0568f7e6e893de75a90445",
+  "sentence_a": "China Meets Romania Officials\nChina met Romanian officials during trade talks.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "6d2e1f81c16308046dc8863b",
+  "sentence_a": "Chinese delegation seeks investment opportunities in Romania",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "4c2fb902dd7e21d244cd5c3c",
+  "sentence_a": "The post also mentions that he had a talk with deputy minister Sun Haiyan \"regarding sensitive issues of international politics, including the war in Ukraine and the relationship between China, Russia, and India.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "fef3db25d74e6653977785a4",
+  "sentence_a": "China calls for restraint after Romania drone incident - news.cgtn.com\nBy continuing to browse our site you agree to our use of cookies, revised Privacy Policy and Terms of Use.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "38291128e65e0a41da12132e",
+  "sentence_a": "“Today, together with my counterpart from the People’s Republic of China, I signed a Memorandum of Understanding on cooperation in the field of agriculture, a document based on which we will facilitate the export of agri-food products by our farmers.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "ce3a0f05cf17ad150a5cda90",
+  "sentence_a": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "5fd51cfb7b57a0f0f95fc0aa",
+  "sentence_a": "Taiwan’s only formal diplomatic ties in Europe are with the Vatican, but countries from Britain and France to Lithuania and Poland have disregarded Beijing’s complaints to allow visits by acting or former senior Taiwan officials.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "d0dd6ada3aef87fca632d3cb",
+  "sentence_a": "Electricity lines between Ukraine, Moldova, Romania fail, with mass outages - South China Morning Post\nElectricity lines between Ukraine, Moldova, Romania fail, causing mass outages\nThe incident, in sub-zero temperatures, prompted a complete shutdown of Kyiv’s metro network and knocked out its water supplies\nUkraine’s power grid experienced mass outages on Saturday after a “technical malfunction” caused electrical lines between Moldova, Romania and Ukraine to fail, Ukraine’s energy minister said.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "80d87e7ef6b47e1621f65bd1",
+  "sentence_a": "Romanian PM Tudose, Chinese ambassador Xu discuss infrastructure cooperation prospects",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "7e8d68ce09c045e4aaa5d9a9",
+  "sentence_a": "The cameras were made by Hikvision, a partly state-owned Chinese company with alleged links to the country's military whose equipment has been blacklisted by the United States and Britain due to data and security vulnerabilities.",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "cd230e19996fe1848ef1b52e",
+  "sentence_a": "The Chinese Embassy in Bucharest condemns Nancy Pelosi's visit to Taiwan",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "f0dbe3749e1c6102653ba183",
+  "sentence_a": "After it was banned and classified as a cult by Beijing in 1995, Zhao reportedly fled to the United States where he received asylum in 2000.",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "5280acb856bf45ce31a7025f",
+  "sentence_a": "For Romania, this translates into clear opportunities which my country should seize — while the two sides should build upon their 75-year-old partnership by pursuing joint projects in green energy, environmental protection and education sectors.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "8f4ea994b0f07087183aaae9",
+  "sentence_a": "Rare Earth Exchanges\nHighlights\n- Romania's energy minister unveiled plans to build domestic refining capacity for rare metals, including a €300 million copper refinery in Hunedoara, magnesium extraction in Bihor, and battery-grade graphite operations in Gorj.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "ebb8eae9d24118d0fdde6c1f",
+  "sentence_a": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "ddcea9a16641799d060f3f71",
+  "sentence_a": "Both sides should steadfastly work together to build a China-Brazil community with a shared future for a more just world and a more sustainable planet, setting an example of the strength through unity among major countries of the Global South.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "00d5eef4d922cd6be6e1c440",
+  "sentence_a": "Sun met with Simona Bucura-Oprescu, Deputy to the Social Democratic Party of Romania (PSD) and President of the PSD Women's Organization; Hajdu Gábor, Deputy to the Democratic Alliance of Hungarians in Romania and Chairman of the Foreign Affairs Committee of the Romanian Chamber of Deputies; Cosmin Corendea, Member of National Leadership Council of the Alliance for the Union of Romanians and President of Parliamentary friendship group with China, and other group members; and Mihai Jurca, Head of the Chancellery of the Prime Minister of Romania.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "ea128c6043e72f4939b0b26b",
+  "sentence_a": "MOFA mum on Romania office - Taipei Times\n- \n            MOFA mum on Romania officeTIES THAT BIND: Increasing numbers of visits between delegations and ministers have reinforced relations and increased business between the two countries recently\n  - By Huang Ching-hsuan and Hollie Younger / Staff reporter, with staff writer\n The Ministry of Foreign Affairs yesterday declined to comment on media reports that Romanian Minister of Finance Alexandru Nazare visited Taiwan at the end of last year.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "e7814eace0f7524204301181",
+  "sentence_a": "Beijing, September 3rd (IDCPC) — Ma Hui, Vice-minister of the International Department of the CPC Central Committee, met here today with George Papandreou, former Greek Prime Minister and Honorary President of the Socialist International.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "54269f02bcf9dc095c3f3cf3",
+  "sentence_a": "Beijing has for decades forced its trade partners to sign up to some form of “One China” policy, which recognises China’s claim to Taiwan and accepts that the administration in Beijing is the only legal Chinese government.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "8888eefbfaacdc0d845da9ae",
+  "sentence_a": "Tens of thousands of toys from China seized in the Romanian port of Constanta",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "1a72a4cab0d42fcb9e7bc902",
+  "sentence_a": "Emphasizing that \"normal businesses must not be held hostage to political motivations,\" Jiang said \"the investment of Chinese companies is a vote of confidence in the future of Romania,\" and hoped that \"their legitimate rights and interests are fully protected.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "1203933841df6217fe11eb0c",
+  "sentence_a": "Sany of China plans €1bn green energy and data centre project in Romania - IntelliNews\nChinese industrial conglomerate Sany Group plans to invest more than €1bn in a large-scale hybrid energy and data centre project in western Romania, Profit reported on March 30.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "04f599e485eb7a8077af8a7c",
+  "sentence_a": "International Finance _ Finance _ CICC",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "5ebf43037d7dfc5695c15000",
+  "sentence_a": "The Romanian government approves a bill that will effectively ban China and Huawei from participating in 5G networks",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "db76b9224e57b2a6cfa9effe",
+  "sentence_a": "At the “Shanghai Cooperation Organization Plus” Meeting, President Xi Jinping proposed the Global Governance Initiative.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "95326cae270423e6f1cabb33",
+  "sentence_a": "Jurca said, the current coalition government hopes to attract more investment to promote the economic development of Romania and is willing to create more favorable conditions for Chinese enterprises to invest in Romania and promote result-oriented practical cooperation in various fields between the two countries.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "5e282d9a2e387a89b5561f8e",
+  "sentence_a": "If this seems like a favor made to the Chinese company, the reality is that China was the only country interested in investing in the Romanian nuclear power plant – remember, just a few years earlier all the involved Western companies withdrew from the project.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "35e19da6b8e3318fb7349236",
+  "sentence_a": "Romania, China sign memorandum on agri-food exports - Romania Insider\nRomania, China sign memorandum on agri-food exports\nRomanian agriculture minister Florin Barbu, currently on a visit to China, signed a protocol on cooperation in the field of agriculture with counterpart Han Jun on Tuesday, March 17.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "8a4a40ae1a9d890874e51ec3",
+  "sentence_a": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+  "sentence_b": "DiplomaticMeeting",
+  "choices": [
+   "scheduled",
+   "postponed",
+   "held",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "92d6e3a459ba1f14171d3b97",
+  "sentence_a": "The deal lifts CRML’s total committed offtake to 75% of Tanbreez’s rare earth concentrate, adding to earlier agreements with UCORE and ReAlloys.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "9fdd3c13dcc7d9218d0d19d6",
+  "sentence_a": "During Romanian President Klaus Iohannis’ visit to Washington, D.C. in August 2019, the Romanian ambassador to the U.S. signed, together with his American counterpart, a memorandum of understanding regarding 5G technology.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "6a00283173de3863c2c27cd9",
+  "sentence_a": "The impact of the initiative was negligible, as “the Chinese weren’t that interested to invest much,” said Ioniță, who in 2021 organized an online EFOR event in Bucharest on prospects for cooperation between Taiwan and Eastern Europe.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "33b4dc4fe7e0ca9ab5fa0a8f",
+  "sentence_a": "The alliance has not issued any formal ban on the use of third-country equipment, but NATO Secretary-General Jens Stoltenberg warned in September 2023 against the use of Chinese technology in critical infrastructure.",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "17138481725e1eb676e641f8",
+  "sentence_a": "Romania Expands Dairy Export Market with New Deal in China - Dairy News Today\nRomania Expands Dairy Export Market with New Deal in China\nRomania's agriculture minister, Florin Barbu, has announced a new memorandum with China, allowing the export of Romanian agri-food products such as dairy and chicken meat.",
+  "sentence_b": "TradeAgreement",
+  "choices": [
+   "proposed",
+   "negotiating",
+   "signed",
+   "ratified",
+   "rejected"
+  ]
+ },
+ {
+  "id": "270c042d6e740f4e2bd65cba",
+  "sentence_a": "Romania Set to Ban Chinese Companies from Infrastructure Projects",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "816fe558209de23bcb231148",
+  "sentence_a": "Moreover, because the Chinese investment in Cernavodă also requires state aid, as Romania will subsidize the price of energy, the EU will probably investigate it, as it did with the Paks II Nuclear Power Plant in Hungary.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "2002170d381b70d9f246e73e",
+  "sentence_a": "For Romania, this translates into clear opportunities which my country should seize — while the two sides should build upon their 75-year-old partnership by pursuing joint projects in green energy, environmental protection and education sectors.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ },
+ {
+  "id": "e925fd0481f12906ce244c24",
+  "sentence_a": "\"\n\"We do not provide specific details on security infrastructure, but NATO continues to count on allies to ensure that products used at military sites do not pose a potential risk to security,\" the official said.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "a32454f2ba50055bbf74db26",
+  "sentence_a": "While the Romanian Defense Ministry insists that keeping the equipment disconnected from the Internet will prevent any security risks, a similar situation was enough to help launch the ban against Hikvision in the United States.",
+  "sentence_b": "SanctionOrRestriction",
+  "choices": [
+   "proposed",
+   "imposed",
+   "extended",
+   "lifted"
+  ]
+ },
+ {
+  "id": "f31df16129831064e0c73429",
+  "sentence_a": "While China's major cities boast state-of-the-art infrastructure, many rural areas are pre-servatories of tradition, and while cutting-edge technology blends smoothly with efficiency in factories, natural landscapes in Xinjiang and other regions seem to have been lifted out of another world.",
+  "sentence_b": "InfrastructureProject",
+  "choices": [
+   "planned",
+   "under_construction",
+   "suspended",
+   "completed",
+   "cancelled"
+  ]
+ },
+ {
+  "id": "dfefc43b0d374e1c24c493f6",
+  "sentence_a": "Romania Rejects Partnering With China's Huawei On 5G, Prime Minister Says - Radio Free Europe/Radio Liberty\nBUCHAREST -- Romanian Prime Minister Ludovic Orban says Chinese tech giant Huawei “does not meet [security] conditions” to be part of building 5G networks in the country.",
+  "sentence_b": "InvestmentProject",
+  "choices": [
+   "announced",
+   "under_construction",
+   "suspended",
+   "completed"
+  ]
+ }
+]

@@ -24,10 +24,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data" / "evaluation"
-POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim"}
+POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
+             "relation_pool": "relation", "relation_pool2": "relation"}
 QUESTION = {
     "contradiction": "Do A and B contradict each other? Follow the two steps of the 'Contradiction?' section.",
     "same_claim": "Do A and B report the same claim? Follow the 'Same claim?' section.",
+    "relation": "How do A and B relate, given the publication dates date_a and date_b? Follow the "
+    "'Contradiction or evolution?' section, including the rule added after the first reconciliation.",
 }
 
 
@@ -43,8 +46,12 @@ def build(pool: str, judge: str) -> str:
     blind = EVAL / f"{pool}_blind.json"
     out = EVAL / "human" / f"{pool}__llm_{judge}.json"
     n = len(json.loads(blind.read_text(encoding="utf-8")))
-    return f"""Standalone annotation task. Read {blind} -- a JSON array of {{"id", "sentence_a", "sentence_b"}}
-objects, real sentences from news articles.
+    fields = '"id", "sentence_a", "sentence_b", "date_a", "date_b"' if task == "relation" else '"id", "sentence_a", "sentence_b"'
+    answer = ('one of "contradiction", "evolution", "consistent", "unrelated", or null (Unsure)' if task == "relation"
+              else "true, false, or null (null = Unsure, only when the text does not allow a decision)")
+    value = '"contradiction"|"evolution"|"consistent"|"unrelated"|null' if task == "relation" else "true|false|null"
+    return f"""Standalone annotation task. Read {blind} -- a JSON array of {{{fields}}}
+objects, real sentences from news articles (dates are the publication dates of the two articles).
 
 For EACH item: {QUESTION[task]} Use these annotation guidelines exactly:
 
@@ -52,17 +59,17 @@ For EACH item: {QUESTION[task]} Use these annotation guidelines exactly:
 {guideline_rules()}
 ----- end of guidelines -----
 
-Answer true, false, or null (null = Unsure, only when the text does not allow a decision).
+Answer {answer}.
 Do NOT read any other file in this repository, do not explore the codebase, and do not try to
 infer expected answers. Judge each item from its two sentences only. Read and decide every
 pair yourself: do not write code, keyword rules or heuristics that label pairs automatically
 (writing the output file with code is fine).
 
 Write {out} as
-{{"annotator": "llm_{judge}", "task": "{task}", "guidelines": "v2", "items": [{{"id": "...", "{task}": true|false|null}}, ...]}}
+{{"annotator": "llm_{judge}", "task": "{task}", "guidelines": "v2", "items": [{{"id": "...", "{task}": {value}}}, ...]}}
 with one entry per input item ({n} items), in input order.
 
-Report back one line: how many true, false and null."""
+Report back one line with the count of each answer."""
 
 
 if __name__ == "__main__":

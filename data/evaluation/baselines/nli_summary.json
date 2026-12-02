@@ -1,0 +1,167 @@
+[
+ {
+  "model": "cross-encoder/nli-deberta-v3-xsmall",
+  "P": 0.5138888888888888,
+  "R": 0.7708333333333334,
+  "F1": 0.6166666666666666,
+  "AP": 0.5066526177119658,
+  "AUC": 0.6669303797468354,
+  "TP": 37,
+  "FP": 35,
+  "FN": 11,
+  "dated": {
+   "consistent": [
+    19,
+    17,
+    16
+   ],
+   "evolution": [
+    8,
+    5,
+    0
+   ],
+   "contradiction": [
+    2,
+    1,
+    1
+   ],
+   "unrelated": [
+    6,
+    6,
+    2
+   ]
+  }
+ },
+ {
+  "model": "cross-encoder/nli-deberta-v3-base",
+  "P": 0.56,
+  "R": 0.5833333333333334,
+  "F1": 0.5714285714285714,
+  "AP": 0.6550630114961525,
+  "AUC": 0.7365506329113924,
+  "TP": 28,
+  "FP": 22,
+  "FN": 20,
+  "dated": {
+   "consistent": [
+    19,
+    15,
+    14
+   ],
+   "evolution": [
+    8,
+    3,
+    0
+   ],
+   "contradiction": [
+    2,
+    1,
+    1
+   ],
+   "unrelated": [
+    6,
+    5,
+    1
+   ]
+  }
+ },
+ {
+  "model": "cross-encoder/nli-deberta-v3-large",
+  "P": 0.5531914893617021,
+  "R": 0.5416666666666666,
+  "F1": 0.5473684210526316,
+  "AP": 0.6607986228715103,
+  "AUC": 0.7143987341772152,
+  "TP": 26,
+  "FP": 21,
+  "FN": 22,
+  "dated": {
+   "consistent": [
+    19,
+    15,
+    15
+   ],
+   "evolution": [
+    8,
+    3,
+    0
+   ],
+   "contradiction": [
+    2,
+    1,
+    1
+   ],
+   "unrelated": [
+    6,
+    5,
+    1
+   ]
+  }
+ },
+ {
+  "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "P": 0.5833333333333334,
+  "R": 0.4375,
+  "F1": 0.5,
+  "AP": 0.5780549380191701,
+  "AUC": 0.6840717299578059,
+  "TP": 21,
+  "FP": 15,
+  "FN": 27,
+  "dated": {
+   "consistent": [
+    19,
+    8,
+    7
+   ],
+   "evolution": [
+    8,
+    0,
+    0
+   ],
+   "contradiction": [
+    2,
+    1,
+    1
+   ],
+   "unrelated": [
+    6,
+    4,
+    1
+   ]
+  }
+ },
+ {
+  "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "P": 0.5405405405405406,
+  "R": 0.4166666666666667,
+  "F1": 0.47058823529411764,
+  "AP": 0.5230424914855618,
+  "AUC": 0.6373945147679325,
+  "TP": 20,
+  "FP": 17,
+  "FN": 28,
+  "dated": {
+   "consistent": [
+    19,
+    5,
+    4
+   ],
+   "evolution": [
+    8,
+    2,
+    0
+   ],
+   "contradiction": [
+    2,
+    2,
+    1
+   ],
+   "unrelated": [
+    6,
+    4,
+    1
+   ]
+  }
+ }
+]

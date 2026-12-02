@@ -1,0 +1,502 @@
+[
+ {
+  "id": "e01166ca3633e906fd89e41e",
+  "sentence_a": "An exhibition showcasing traditional attire from China's ethnic minority groups opened on Tuesday at the Palace of the Parliament in Bucharest, attracting locals and tourists.",
+  "sentence_b": "CulturalExchange · trigger: “exhibition” · participants: Parliament (organization), Palace of the Parliament (location), China (country), Bucharest (location)"
+ },
+ {
+  "id": "cd5c79df34b8601122e02bf3",
+  "sentence_a": "“And, without a political framework, economic relations will also be affected, as it is difficult for Taiwanese companies to invest in a country that perceives Taiwan as being part of China and places a variety of limits on cooperation.”",
+  "sentence_b": "InvestmentProject · trigger: “invest” · participants: Taiwan (location), China (country)"
+ },
+ {
+  "id": "413083b931db0de41bdb6e6e",
+  "sentence_a": "People visit photo exhibition themed on southwest China's Xizang in Romania - People's Daily Online\n<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1tUGFQc0MxU2czaVlZMnNDdGVqVV9iWVNwakxjbHpWb3RtbzZwMVo4dUNnRHc1eDNHZ09KMTk1Rnp0NmZDajdhQV9Jd05VVzBtQXF5YWxhSVhPblRkRXpsUDczSS0?oc=5\" target=\"_blank\">People visit photo exhibition themed on southwest China's Xizang in Romania</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">People's Daily Online</font>",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: People's Daily Online (person), Romania (country), Romania</a>&nbsp;&nbsp;<font (location), China (country), Romania - People (location), Daily Online</font> (organization), Xizang (location), China's Xizang (person)"
+ },
+ {
+  "id": "08ccf98c5cb7e8866384fa41",
+  "sentence_a": "He said that China firmly supports Timor-Leste in following a development path suited to its own national conditions while safeguarding its national sovereignty, security and development interests.",
+  "sentence_b": "SecurityStatement · trigger: “security” · participants: Timor-Leste (organization), China (country)"
+ },
+ {
+  "id": "02d17427fa9e865c00c115ee",
+  "sentence_a": "These accounts posted spam and used popular hashtags to amplify content criticizing U.S. foreign policy and Israel’s actions in Gaza.",
+  "sentence_b": "PolicyStatement · trigger: “policy” · participants: U.S (location), Israel (location), Gaza (location)"
+ },
+ {
+  "id": "71cf13c072cd6f857ba4ce6f",
+  "sentence_a": "An exhibition showcasing traditional attire from China's ethnic minority groups opened on Tuesday at the Palace of the Parliament in Bucharest, attracting locals and tourists.",
+  "sentence_b": "CulturalExchange · trigger: “exhibition” · participants: Parliament (organization), Palace of the Parliament (location), China (country), Bucharest (location)"
+ },
+ {
+  "id": "7362f34cce42f248233d65a7",
+  "sentence_a": "Corendea called for the resumption of direct flights between Bucharest and major Chinese cities, saying the routes would \"stimulate academic, tourist and investment mobility.",
+  "sentence_b": "PolicyStatement · trigger: “saying” · participants: Bucharest (organization), China (country), Bucharest (location)"
+ },
+ {
+  "id": "314aafa8a8690756b3de7808",
+  "sentence_a": "One Romanian woman who delivered an online sermon said that despite adhering to the CAG, she still attends services at her local Romanian Orthodox church.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Romania (country), One Romanian (person)"
+ },
+ {
+  "id": "92d6e3a459ba1f14171d3b97",
+  "sentence_a": "The deal lifts CRML’s total committed offtake to 75% of Tanbreez’s rare earth concentrate, adding to earlier agreements with UCORE and ReAlloys.",
+  "sentence_b": "TradeAgreement · trigger: “deal” · participants: UCORE (organization), CRML (organization), ReAlloys (person), Tanbreez (organization), UCORE (location)"
+ },
+ {
+  "id": "6fea7e416688fc5182ae253d",
+  "sentence_a": "The flurry of activity appears to have started when Taiwanese vice-president Hsiao Bi-khim addressed an IPAC summit in Brussels last November, drawing a sharp response from Beijing.",
+  "sentence_b": "DiplomaticMeeting · trigger: “summit” · participants: IPAC (organization), Brussels (location), Beijing (location), Hsiao Bi-khim (person)"
+ },
+ {
+  "id": "dc9ab5d9edbcc29816d21371",
+  "sentence_a": "\"We’ll choose a company that poses no threat to national security or other areas,” he said.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: none"
+ },
+ {
+  "id": "a11dc94e38b6d6e284c91a04",
+  "sentence_a": "Romania refreshes its agri-food trade relations with China - Agroberichten Buitenland\nDuring a recent visit to China, Romanian Minister of Agriculture and Rural Development, Florin Barbu, signed a Memorandum of Understanding regarding agricultural cooperation between Romania and China, a document that is intended to freshen up bilateral cooperation and open up new agri-food export opportunities for Romania to external markets.",
+  "sentence_b": "TradeAgreement · trigger: “signed” · participants: Florin Barbu (person), Romanian Minister (person), Romania (country), Agriculture and Rural Development (organization), China (country), Rural Development (person)"
+ },
+ {
+  "id": "5bd7bf19e479c97bd81fa25b",
+  "sentence_a": "Sany of China plans €1bn green energy and data centre project in Romania - IntelliNews\nChinese industrial conglomerate Sany Group plans to invest more than €1bn in a large-scale hybrid energy and data centre project in western Romania, Profit reported on March 30.",
+  "sentence_b": "InvestmentProject · trigger: “invest” · participants: Romania (country)"
+ },
+ {
+  "id": "fc47731db21b9e25b49ff4f4",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "EducationCooperation · trigger: “education” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "44ee31534b83fbf66d036e8d",
+  "sentence_a": "Ion Iliescu, Romania’s first post-communist president, dead at 95 - South China Morning Post\nIon Iliescu, Romania’s first post-communist president, dead at 95\nThe Moscow-trained engineer took power after the bloody 1989 revolution that culminated in the overthrow and execution of dictator Ceausescu\nIon Iliescu, the former Romanian president who steered his country through its transition from communism to democracy and was dogged by controversy over his own political past, has died.",
+  "sentence_b": "EducationCooperation · trigger: “trained” · participants: Ceausescu Ion Iliescu (person), South China Morning Post (person), Romania (country), Moscow (location), China (country), Ion Iliescu (person)"
+ },
+ {
+  "id": "d25f845a67251a8873c2406a",
+  "sentence_a": "Nastase highly spoke of the historic achievements made by China in economic and social development since the beginning of the new era, saying that the Chinese People’s War of Resistance Against Japanese Aggression made significant contributions to the World Anti-Fascist War, and the concept of building a community with a shared future for mankind and the four global initiatives proposed by General Secretary Xi Jinping have profound practical significance.",
+  "sentence_b": "InvestmentProject · trigger: “building” · participants: Xi Jinping (person), World Anti-Fascist War (person), Resistance Against Japanese Aggression (person), General Secretary Xi Jinping (person), China (country), Chinese People’s War (person)"
+ },
+ {
+  "id": "cc952acac1d76ec4ceeeba8c",
+  "sentence_a": "“In fact, this an area where we’re more advanced than the average European Union state,” said Cătălin Teniță, a member of parliament (MP) for Bucharest who represents the Renewing Romania’s European Project (REPER) party.",
+  "sentence_b": "InvestmentProject · trigger: “project” · participants: Cătălin Teniță (person), MP (organization), Renewing Romania’s European Project (organization), Romania (country), European Union (person), Renewing Romania’s European Project (person), Bucharest (organization), European Union (organization), Bucharest (location), REPER (organization)"
+ },
+ {
+  "id": "a32454f2ba50055bbf74db26",
+  "sentence_a": "While the Romanian Defense Ministry insists that keeping the equipment disconnected from the Internet will prevent any security risks, a similar situation was enough to help launch the ban against Hikvision in the United States.",
+  "sentence_b": "SanctionOrRestriction · trigger: “ban” · participants: Hikvision (organization), United States (person), Romania (country), Romanian Defense Ministry (organization), United States (location)"
+ },
+ {
+  "id": "7e8d68ce09c045e4aaa5d9a9",
+  "sentence_a": "The cameras were made by Hikvision, a partly state-owned Chinese company with alleged links to the country's military whose equipment has been blacklisted by the United States and Britain due to data and security vulnerabilities.",
+  "sentence_b": "SanctionOrRestriction · trigger: “blacklisted” · participants: United States (person), Britain (location), United States (location)"
+ },
+ {
+  "id": "3a90c0d4f66f80ecaa313094",
+  "sentence_a": "Tenita told RFE/RL that existing legislation could \"open up the possibility of eliminating offers that do not comply with established security standards,\" but that the government has decided not to apply this to Hikvision and Dahua, despite precedents set by partners such as the United States.",
+  "sentence_b": "SecurityStatement · trigger: “security” · participants: Dahua (person), Hikvision (organization), United States (person), RFE (organization), Tenita (person), United States (location), RL (organization)"
+ },
+ {
+  "id": "abc40d593b6fcbb1b4dcf2b6",
+  "sentence_a": "“Companiile din China, excluse de la licitațiile pentru autostrăzi și căi ferate,” G4Media, February 1. 2021, https://www.g4media.ro/exclusiv-companiile-din-china-excluse-de-la-licitatiile-pentru-autostrazi-si-cai-ferate-guvernul-a-adoptat-un-memorandum-propus-de-ministrul-catalin-drula-surse.html [↩]\n- For example, in the field of nuclear energy, Romania signed an agreement with the US for modernization of its nuclear power plant in Cernavoda.",
+  "sentence_b": "CompanyActivity · trigger: “plant” · participants: Romania (country), US (organization), China (country), US (location), Cernavoda (location)"
+ },
+ {
+  "id": "fe68494e94f082ae7123576f",
+  "sentence_a": "By capturing immense downstream value from Tanbreez concentrate, we're not just building a plant — we're dismantling China's stranglehold on rare earths and empowering Europe with independent, secure supplies for its defense and national security needs,” said Tony Sage, CEO and Chairman of CRML.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Tony Sage (person), CRML (organization), CEO (organization)"
+ },
+ {
+  "id": "9bc1aa4ccdd87f8b4c826ca6",
+  "sentence_a": "According to the news entry, Feldioara Uranium Concentrate Processing Plant (FPCU), a subsidiary of Nuclearelectrica [BSE:SNN (opens in a new tab)], operator of Romania’s only nuclear power plant, Cernavoda, would ink a deal (joint venture) with US-based rare earth miner Critical Metals Corp.",
+  "sentence_b": "CompanyActivity · trigger: “opens” · participants: Nuclearelectrica (location), FPCU (organization), Feldioara Uranium Concentrate Processing (person), Feldioara Uranium Concentrate Processing Plant (organization), BSE (organization), SNN (organization)"
+ },
+ {
+  "id": "7f7905f3d125747b62a8581c",
+  "sentence_a": "The minister plans to visit China soon to further discuss the potential for exporting pork and cereals, which are notable Romanian exports.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: China (country)"
+ },
+ {
+  "id": "5707b4c34e20f5c777133b05",
+  "sentence_a": "Chinese Ambassador to Romania Chen Feng said the event was intended to act as \"a bridge for deeper tourism cooperation and common development\" and to encourage more Romanians to \"visit China and understand China.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: China (country)"
+ },
+ {
+  "id": "ea60e65d3783b8f5d02a466e",
+  "sentence_a": "Nazare has said that the two countries have great potential to collaborate in information technology, critical infrastructure and national defense, and should boost investment, local news reported.",
+  "sentence_b": "TechnologyCooperation · trigger: “collaborate” · participants: none"
+ },
+ {
+  "id": "149b72bebacead6e65f34694",
+  "sentence_a": "“With respect to 5G, [China] cannot be our partner,” Orban told RFE/RL’s Romanian Service in an interview published on November 1.\nU.S. Ambassador to Romania Adrian Zuckerman has repeatedly warned about the security risks posed by Huawei as the United States presses its allies to block Huawei from wireless, high-speed networks, saying the company’s equipment could be used by China for spying purposes.",
+  "sentence_b": "SecurityStatement · trigger: “warned” · participants: Huawei (organization), U.S (location), United States (person), Romania Adrian Zuckerman (person), Romania (country), Romania Adrian Zuckerman (organization), United States (location)"
+ },
+ {
+  "id": "77cd85757dcf116ad3c87b1b",
+  "sentence_a": "Now both teams struggled in attack in their first games, and they need to do better in order to open their account.",
+  "sentence_b": "CompanyActivity · trigger: “open” · participants: none"
+ },
+ {
+  "id": "702886b8ee1d629e056ebaa3",
+  "sentence_a": "The STAR Composite Index, which tracks the performance of stocks on China's sci-tech innovation board, closed 3.10 percent lower on Monday at 1,896.16 points.",
+  "sentence_b": "TechnologyCooperation · trigger: “tech” · participants: China (country), STAR Composite Index (person), sci-tech (organization), STAR (organization)"
+ },
+ {
+  "id": "df4290d774dc45b606aa4ba1",
+  "sentence_a": "“With respect to 5G, [China] cannot be our partner,” Orban told RFE/RL’s Romanian Service in an interview published on November 1.\nU.S. Ambassador to Romania Adrian Zuckerman has repeatedly warned about the security risks posed by Huawei as the United States presses its allies to block Huawei from wireless, high-speed networks, saying the company’s equipment could be used by China for spying purposes.",
+  "sentence_b": "CompanyActivity · trigger: “company” · participants: Huawei (organization), U.S (location), United States (person), Romania Adrian Zuckerman (person), Romania (country), Romania Adrian Zuckerman (organization), RL’s Romanian Service (person), RFE (organization), China (country), RFE/RL’s Romanian Service (organization), Orban (person), United States (location), RL (organization)"
+ },
+ {
+  "id": "40d9194fd6984b33b0a9a42b",
+  "sentence_a": "The Romanian government approves a U.S.-backed bill that would ban Huawei from participating in 5G development",
+  "sentence_b": "SanctionOrRestriction · trigger: “ban” · participants: Huawei (organization)"
+ },
+ {
+  "id": "aec25cd7337c648e98a88f83",
+  "sentence_a": "It currently operates just two reactors, which began operating in 1996 and 2007, but it supplies around 20 percent of Romania’s energy.",
+  "sentence_b": "InfrastructureProject · trigger: “energy” · participants: Romania (country)"
+ },
+ {
+  "id": "19248b41acb6f5a22a289ed9",
+  "sentence_a": "[4]\n“It’s very strange,” said Damov.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Damov (person)"
+ },
+ {
+  "id": "502d84d2602ab0230635cf07",
+  "sentence_a": "Looking ahead, we will continue to explore new innovations that will shape the future of the digital economy in the region,\" said Poshu Yeung, Senior Vice President of Tencent Cloud and General Manager of Tencent Cloud International.",
+  "sentence_b": "TechnologyCooperation · trigger: “digital” · participants: Poshu Yeung (person), General Manager (person), Tencent Cloud (person), Tencent Cloud International (person), Senior Vice President (person)"
+ },
+ {
+  "id": "887d1d11dd78bb9b5932aadd",
+  "sentence_a": "Chinese Embassy in Romania expresses serious concern, firm opposition over Romanian lawmaker's visit to Taiwan region and related remarks - Global Times\nChinese Embassy in Romania expresses serious concern, firm opposition over Romanian lawmaker's visit to Taiwan region and related remarks\n                        \n                        \n                    Latest news\nThe Chinese Embassy in Romania on Saturday expressed serious concern and firm opposition to a recent visit to Taiwan region by Romanian lawmaker Alexandru Muraru and his subsequent erroneous remarks concerning Taiwan region, saying his actions violated Romania's official policy and advocated for the DPP authorities' \"Taiwan independence\" separatist agenda.",
+  "sentence_b": "CompanyActivity · trigger: “firm” · participants: Taiwan (location), Alexandru Muraru (person), Romania (country), DPP (organization), China (country), Chinese Embassy (organization), Global Times Chinese Embassy (organization)"
+ },
+ {
+  "id": "e5a7a1c5512a9cfa1338157e",
+  "sentence_a": "Romania is an interesting arena for the U.S.-China confrontation because it hosts an American military base and an American anti-ballistic shield, as well as a Huawei regional hub and potential Chinese investment in one of the most important nuclear power plants in Central and Eastern Europe: Cernavodă.",
+  "sentence_b": "SecurityStatement · trigger: “military” · participants: Huawei (organization), Central and Eastern Europe (location), Romania (country), Eastern Europe (person), China (country)"
+ },
+ {
+  "id": "853f5d51a5b8a09433dee62e",
+  "sentence_a": "Zhejiang Shaoxing Yue Opera \"Butterfly Lovers\" debuted at Sibiu International Theater Festival in Romania _",
+  "sentence_b": "CulturalExchange · trigger: “festival” · participants: Zhejiang Shaoxing Yue Opera (person), Romania (country), Butterfly Lovers (person), Sibiu International Theater Festival (person), Sibiu (location), Sibiu International Theater Festival (organization)"
+ },
+ {
+  "id": "f9ed0176400013ab4132fcd4",
+  "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nA staff member talks with a visitor at the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+  "sentence_b": "DiplomaticMeeting · trigger: “talks” · participants: Romania (country), Cristian Cristel/Xinhua (organization), China Tourism Fair (person), China (country), Bucharest (location), Cristian Cristel (person)"
+ },
+ {
+  "id": "8a4a40ae1a9d890874e51ec3",
+  "sentence_a": "From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: none"
+ },
+ {
+  "id": "cb55003c17730917d45e8bc6",
+  "sentence_a": "African nations like Malawi and the Gambia were forced to drop out of IPAC’s 2024 summit due to alleged diplomatic coercion.",
+  "sentence_b": "DiplomaticMeeting · trigger: “summit” · participants: IPAC (organization), Malawi (person), Gambia (location)"
+ },
+ {
+  "id": "99b70c91d71a7e6f54754050",
+  "sentence_a": "Eyes On Deveselu\nThe Romanian Defense Ministry said that due to the equipment being on closed systems that are not connected to the Internet, they can't be infiltrated from the outside and only operate on secure internal networks.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Eyes On Deveselu The (person), Romania (country), Romanian Defense Ministry (organization)"
+ },
+ {
+  "id": "1dc8002d361f0c0ab52c3266",
+  "sentence_a": "With a dazzling visit to a Peking Opera house and a dumpling feast, Maggie is right in the heart of the New Year celebrations!",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: Peking Opera (person), New Year (person), Peking Opera (organization), Maggie (person)"
+ },
+ {
+  "id": "15064e6b21c37c56e9b0ad40",
+  "sentence_a": "She said Timor-Leste unwaveringly adheres to the one-China principle and hopes to expand cooperation with China in areas such as infrastructure, scientific and technological innovation, renewable energy, agriculture and food security, special economic zone construction, and people-to-people and cultural exchanges.",
+  "sentence_b": "InfrastructureProject · trigger: “expand” · participants: China (country)"
+ },
+ {
+  "id": "43c9c3613438db970b1d2bba",
+  "sentence_a": "According to a press release from the Ministry of Agriculture and Rural Development, the document establishes a solid framework for bilateral cooperation in key areas such as food security, investment in agriculture, agri-food processing, research and innovation, as well as the exchange of modern technologies.",
+  "sentence_b": "TechnologyCooperation · trigger: “research” · participants: none"
+ },
+ {
+  "id": "9fce357850e044984e3e00a7",
+  "sentence_a": "And before we get there, there are Nvidia results in the US on Wednesday which will doubtless impact every stock in the AI space,\" he said.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Nvidia (location), US (organization), US (location), AI (organization), AI (location)"
+ },
+ {
+  "id": "d0253b513c0d2d06db39c311",
+  "sentence_a": "Romania's marketplace eMAG trusts China's Tencent for cloud hosting, AI services - Romania Insider\nRomania's marketplace eMAG trusts China's Tencent for cloud hosting, AI services\nRomania's e-commerce platform eMAG will use the cloud hosting and AI services provided by Tencent Cloud, the cloud division of the Chinese group and the world's largest gaming company Tencent, Profit.ro reported.",
+  "sentence_b": "TechnologyCooperation · trigger: “ai” · participants: China's Tencent (person), Romania (country), Romania Insider Romania (person), China (country), AI (organization), Tencent Cloud (person), AI (location)"
+ },
+ {
+  "id": "561a678f66bf6545d45958d3",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "CulturalExchange · trigger: “cultural” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "a92ddc06aa63ec1d20ef2f56",
+  "sentence_a": "Sada El Balad: Academic cooperation between the University of Egypt and research centers in Romania and China",
+  "sentence_b": "EducationCooperation · trigger: “university” · participants: Romania (country), China (country), University (organization), University of Egypt (organization), Sada El Balad (person)"
+ },
+ {
+  "id": "41c1df6906e611568a7bc1ad",
+  "sentence_a": "Trade and investment ties are expanding, particularly in infrastructure, energy, and technology, despite regulatory and geopolitical challenges.",
+  "sentence_b": "InfrastructureProject · trigger: “expanding” · participants: none"
+ },
+ {
+  "id": "07d32d60f3229ea2c2e090ff",
+  "sentence_a": "Veterinary protocols signed as well\nNational Sanitary Veterinary and Food Safety Authority (ANSVSA)",
+  "sentence_b": "TradeAgreement · trigger: “signed” · participants: National Sanitary Veterinary and Food Safety Authority (organization), ANSVSA (organization), Food Safety Authority (person), National Sanitary Veterinary (person)"
+ },
+ {
+  "id": "b3ce2afb372fa92c8e53d1f6",
+  "sentence_a": "“Today at 10.42am a technical malfunction occurred, causing a simultaneous shutdown of the 400-kilovolt line between the power grids of Romania and Moldova and the 750-kilovolt line between western and central Ukraine,” said energy minister Denys Shmyhal on Telegram.",
+  "sentence_b": "InfrastructureProject · trigger: “energy” · participants: Telegram (organization), Romania (country), Ukraine (location), Moldova (location), Denys Shmyhal (person)"
+ },
+ {
+  "id": "674fe2d484aad3b9202b92fc",
+  "sentence_a": "Although the previous Social Democratic government (for whom Klaus Iohannis was a political adversary) announced four months ago that Huawei would be allowed to participate in building the 5G network and took no steps to implement the memorandum, the fall of the government following a motion of no confidence in Parliament in October complicated things.",
+  "sentence_b": "InvestmentProject · trigger: “building” · participants: Klaus Iohannis (person), Social Democratic (person), Huawei (organization), Parliament (organization), Social Democratic (organization)"
+ },
+ {
+  "id": "49710b78d593dfcf0c9b92b0",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "EducationCooperation · trigger: “education” · participants: none"
+ },
+ {
+  "id": "87c1e89258206737fa0d50bd",
+  "sentence_a": "This format emphasizes infrastructure development, trade, and cultural exchanges, positioning Romania as a key partner in advancing regional connectivity and mutual economic growth.",
+  "sentence_b": "InfrastructureProject · trigger: “infrastructure” · participants: Romania (country)"
+ },
+ {
+  "id": "9ba2382e913028024a5f6057",
+  "sentence_a": "“I’m a true believer in democratic values and I care about Taiwan as a democracy,” he says.",
+  "sentence_b": "PolicyStatement · trigger: “says” · participants: Taiwan (location)"
+ },
+ {
+  "id": "0c4e977952b61ab81163534a",
+  "sentence_a": "Alongside travel product displays, the event includes a \"Study in China\" consultation area, tourism video screenings and cultural experiences including tea art, calligraphy and Chinese culinary displays.",
+  "sentence_b": "CulturalExchange · trigger: “cultural” · participants: China (country)"
+ },
+ {
+  "id": "6aee49197badb6ea1e6be16a",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "EducationCooperation · trigger: “education” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "33b4dc4fe7e0ca9ab5fa0a8f",
+  "sentence_a": "The alliance has not issued any formal ban on the use of third-country equipment, but NATO Secretary-General Jens Stoltenberg warned in September 2023 against the use of Chinese technology in critical infrastructure.",
+  "sentence_b": "SanctionOrRestriction · trigger: “ban” · participants: NATO (organization), Jens Stoltenberg (person), NATO Secretary-General Jens Stoltenberg (person), China (country)"
+ },
+ {
+  "id": "c0c2cb8035bbee45b53d25da",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "CompanyActivity · trigger: “opened” · participants: Chinese Cultural Center (person), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "5e282d9a2e387a89b5561f8e",
+  "sentence_a": "If this seems like a favor made to the Chinese company, the reality is that China was the only country interested in investing in the Romanian nuclear power plant – remember, just a few years earlier all the involved Western companies withdrew from the project.",
+  "sentence_b": "InvestmentProject · trigger: “investing” · participants: Romania (country)"
+ },
+ {
+  "id": "611da56348ffba8cb163afb1",
+  "sentence_a": "The Romanian joint venture will receive half of the mine’s output for its entire lifespan, helping supply European industries and defense sectors.",
+  "sentence_b": "SecurityStatement · trigger: “defense” · participants: Romania (country)"
+ },
+ {
+  "id": "6fa02c10e369ee2f9ee45bdf",
+  "sentence_a": "Hong Kong cannot extradite Tates without UK or Romania requests, lawmakers say - South China Morning Post\nHong Kong cannot extradite Tates without UK or Romania requests, lawmakers say\nVideos show Andrew and Tristan Tate surrounded by crowds in Lan Kwai Fong, where onlookers are seen taking photographs and selfies with the influencers\nHong Kong lawmakers have said Andrew and Tristan Tate cannot be extradited to the UK or Romania – where they face prosecution – without formal requests from those governments, as the infamous influencer brothers continued their visit to the city on Monday.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: Lan Kwai Fong (person), South China Morning Post (person), Tristan Tate (person), Andrew (person), Romania (country), China (country), Hong Kong (location), Videos (organization), Hong Kong (person), UK (organization), UK (location)"
+ },
+ {
+  "id": "2e56c6e6f4c46b2de58fa881",
+  "sentence_a": "Romania refreshes its agri-food trade relations with China - Agroberichten Buitenland\nDuring a recent visit to China, Romanian Minister of Agriculture and Rural Development, Florin Barbu, signed a Memorandum of Understanding regarding agricultural cooperation between Romania and China, a document that is intended to freshen up bilateral cooperation and open up new agri-food export opportunities for Romania to external markets.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: Agroberichten Buitenland During (person), Florin Barbu (person), Romanian Minister (person), Romania (country), Agriculture and Rural Development (organization), China (country), Rural Development (person)"
+ },
+ {
+  "id": "ab192bc7710785008d5bac3e",
+  "sentence_a": "Oprescu said, the two countries have a deep-rooted traditional friendship, and the PSD has long been committed to promoting friendly cooperation between Romania and China.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Oprescu (person)"
+ },
+ {
+  "id": "9180a3a28a3f981f14ccfcf2",
+  "sentence_a": "Alongside travel product displays, the event includes a \"Study in China\" consultation area, tourism video screenings and cultural experiences including tea art, calligraphy and Chinese culinary displays.",
+  "sentence_b": "CulturalExchange · trigger: “cultural” · participants: China (country)"
+ },
+ {
+  "id": "ffc083e7ad0635656f69b237",
+  "sentence_a": "Chinese Influence in Romania - Center for European Policy Analysis (CEPA)",
+  "sentence_b": "PolicyStatement · trigger: “policy” · participants: Chinese Influence (organization), European Policy Analysis (person), Romania (country), CEPA (organization), Romania - Center (location), China (country), Chinese Influence (person)"
+ },
+ {
+  "id": "06404ba10ecc958d1009b065",
+  "sentence_a": "Her research focuses on the geopolitics and geoeconomics of China and especially on the Belt and Road Initiative.",
+  "sentence_b": "TechnologyCooperation · trigger: “research” · participants: Road Initiative (person), China (country)"
+ },
+ {
+  "id": "a252f5a76551a7f89473f637",
+  "sentence_a": "China's Sinexcel backing 7.5MW/15.04MWh BESS project in Romania - SeeNews\nFebruary 4 (SeeNews) - Chinese energy storage, EV charging and power quality solutions company Sinexcel said it is supporting the deployment of a 7.5MW/15.04MWh battery energy storage system (BESS) project in Romania's southern city of Curtea de Arges, Arges county.",
+  "sentence_b": "InvestmentProject · trigger: “project” · participants: SeeNews February (person), China's Sinexcel (person), BESS (organization), Romania (country), China (country), Sinexcel (person), Curtea de Arges (organization), EV (organization), SeeNews (organization)"
+ },
+ {
+  "id": "4b6c4da77561ab92e08ce379",
+  "sentence_a": "Wang Yi said that the current international landscape is undergoing changes and turbulence, and the deficit in global governance is acute.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Wang Yi (person)"
+ },
+ {
+  "id": "509ebadd515763446be70b4a",
+  "sentence_a": "Eastern Lightning Goes West\nFolk says that the group is known for its heavily online presence, which developed in part because of security concerns faced by its members inside China, where it has been the target of a crackdown by the Chinese Communist Party for decades that has since sent many members fleeing persecution and claiming asylum abroad.",
+  "sentence_b": "SecurityStatement · trigger: “security” · participants: Eastern Lightning Goes West (person), Chinese Communist Party (organization), China (country), Chinese Communist Party (person)"
+ },
+ {
+  "id": "cf4a6a951b32fae970c94a71",
+  "sentence_a": "University of Bucharest Vice-Rector Mugur Zlotea said the exhibition builds bridges through language and art, with the costumes representing the history, memory and creativity of China's ethnic groups.",
+  "sentence_b": "InvestmentProject · trigger: “builds” · participants: Mugur Zlotea (person), University of Bucharest (organization), Bucharest Vice-Rector Mugur Zlotea (person), China (country), University (organization), Bucharest (location)"
+ },
+ {
+  "id": "a2f5388d06debbfb8a9833d0",
+  "sentence_a": "This connectivity corridor will stimulate and open new opportunities for dialogue and cooperation, generating concrete advantages on multiple levels of common interest,” said Romania’s ambassador to the People’s Republic of China, Dan-Horia Maxim, quoted by Agerpres.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Romania (country), China (country), Dan-Horia Maxim (person), Romania (organization), People’s Republic of China (location), People’s Republic (person)"
+ },
+ {
+  "id": "b50f43cd35ab8ad94849c3eb",
+  "sentence_a": "Chinese Seal Major Romanian Energy Acquisition – Eurasia Review",
+  "sentence_b": "InfrastructureProject · trigger: “energy” · participants: Chinese Seal Major Romanian (person), Romania (country), Eurasia Review (person), Romanian Energy Acquisition (organization), Energy Acquisition (person), Eurasia Review (organization), China (country)"
+ },
+ {
+  "id": "80b36971cfea04875a22bd5a",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "EducationCooperation · trigger: “education” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "7e9b3595927fe9c2d7e314bd",
+  "sentence_a": "[↩]\n- One anonymous account explicitly states that they would like to see China, which is a “beautiful country.”",
+  "sentence_b": "PolicyStatement · trigger: “states” · participants: China (country)"
+ },
+ {
+  "id": "b41d630591da77f99b5c1899",
+  "sentence_a": "The new route will operate from Beijing Capital International Airport every Monday, Wednesday and Friday under flight numbers CA913 and CA914.",
+  "sentence_b": "CompanyActivity · trigger: “operate” · participants: Beijing Capital International Airport (organization), Beijing (location), Beijing Capital International Airport (person)"
+ },
+ {
+  "id": "04f599e485eb7a8077af8a7c",
+  "sentence_a": "International Finance _ Finance _ CICC",
+  "sentence_b": "InvestmentProject · trigger: “finance” · participants: International Finance (person), International Finance _ Finance _ CICC (organization), CICC (organization)"
+ },
+ {
+  "id": "fd7b33c80d1c58e642194692",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "EducationCooperation · trigger: “education” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "f14069c4051651a62fd0e51a",
+  "sentence_a": "The illustrated cultural relics are diverse in form: some are vivid and distinctive, such as the Warring States Period (475-221 BC) bronze lamp with a silver-headed human figure and the Han Dynasty (206 BC-AD 220) painted pottery wine vessel featuring three acrobats performing handstands.",
+  "sentence_b": "CulturalExchange · trigger: “cultural” · participants: Warring States Period (person), BC (organization), Warring States Period (organization), Han Dynasty (person), Han Dynasty (organization), AD (organization)"
+ },
+ {
+  "id": "d43193a3e8c89c3040b5ce01",
+  "sentence_a": "European Commission investigates Chinese consortia for ‘market distortion’ via Romanian solar investment - PV Tech\n<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNVlBXSC0ycDI0RHo3N19wSHYtQkp6WW1sVGw4aDU1S0c5YmxSRzU4TWJoZ2Yxa1RIME5PTHZsdF9tWnZvVDg3UDRrX0NQQWh5XzNtaGw5TlVPRlVlSUcxRDNxRnIyUFBBODF1Vk9yVnJYeGhvZTMzanpHTDZRMk5VYnVpdkV0Ql9kdDF2LWZQQ0c3dw?oc=5\" target=\"_blank\">European Commission investigates Chinese consortia for ‘market distortion’ via Romanian solar investment</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">PV Tech</font>",
+  "sentence_b": "InvestmentProject · trigger: “investment” · participants: Romania (country), European Commission (organization), PV (organization), China (country), PV Tech (person)"
+ },
+ {
+  "id": "5d65a3082cc7d7b38217efe3",
+  "sentence_a": "“Romania is not and cannot be represented by politicians who sit honored in a picture next to Putin today,” she said.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Romania (country), Putin (person)"
+ },
+ {
+  "id": "1b2d73c99b7062dd050fbc75",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "CulturalExchange · trigger: “cultural” · participants: Chinese Cultural Center (person), Romania (country), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "4badadb359d6e53be000bdf4",
+  "sentence_a": "Last week, Barbu announced a deal focused on dairies, but also chicken.",
+  "sentence_b": "TradeAgreement · trigger: “deal” · participants: Barbu (location)"
+ },
+ {
+  "id": "9bc51eab1cdd85bd2458f5c6",
+  "sentence_a": "\"Romanian companies must become more active in accessing the Chinese market, and we are convinced that our country’s economy has the capacity to provide products and services that meet the requirements of Chinese partners,” said the CCIB president.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: CCIB (organization)"
+ },
+ {
+  "id": "07d728dcc600b0cfed4d31e2",
+  "sentence_a": "Also, I am impressed by the way China has safeguarded and promoted ethnic languages and cultures, protected the environment and preserved biodiversity, and how it is shifting from fossil fuels to clean energy.",
+  "sentence_b": "InfrastructureProject · trigger: “energy” · participants: China (country)"
+ },
+ {
+  "id": "989b386e9928a643d3d13615",
+  "sentence_a": "“They have a grain terminal in the harbor at Constanța, but I wouldn’t call that critical infrastructure because these are competitive businesses, so they",
+  "sentence_b": "InfrastructureProject · trigger: “infrastructure” · participants: Constanța (location), Constanța (organization)"
+ },
+ {
+  "id": "8126ba47b3644ee504c71a3d",
+  "sentence_a": "Fabius Kiszely, prefect of Hunedoara, said that DHS, the largest bicycle manufacturer in the country, not only promoted the development of the local economy, but also made important contributions to deepening friendship between the two countries.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: Fabius Kiszely (person), Hunedoara (location)"
+ },
+ {
+  "id": "421310a59802d71d227a7423",
+  "sentence_a": "Over 14,000 companies with Chinese capital participation operate in Romania, representing about 5% of the total number of foreign-capital companies in the country, with a subscribed share capital of approximately USD 491 million.",
+  "sentence_b": "CompanyActivity · trigger: “operate” · participants: Romania (country)"
+ },
+ {
+  "id": "6add14deeb91aa2646d58631",
+  "sentence_a": "For less than $1,000, a Romanian Defense Ministry employee ordered an eight-port switch and two surveillance cameras for the security network at a military base in the sleepy southern village of Deveselu that is home to NATO's Aegis Ashore, land-based, missile-defense system.",
+  "sentence_b": "InfrastructureProject · trigger: “port” · participants: NATO (organization), Aegis Ashore (organization), Romania (country), Romanian Defense Ministry (organization), NATO's Aegis Ashore (person), Deveselu (person)"
+ },
+ {
+  "id": "e5850a4be4cff5880e05c022",
+  "sentence_a": "[vi]; European Parliament member Maria Grapini, a former member of the PSD11 ; and even some second-tier politicians.12\nThe Chinese Communist Party funds four Confucius Institutes that promote Chinese culture in a strongly propagandistic way and offer Chinese language diplomas and facilitate scholarships to China.",
+  "sentence_b": "InvestmentProject · trigger: “funds” · participants: Maria Grapini (person), Confucius Institutes (organization), Chinese Communist Party (organization), China (country), Chinese Communist Party (person), European Parliament (organization)"
+ },
+ {
+  "id": "486657de72f02c72c6bdbd57",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "CompanyActivity · trigger: “opened” · participants: none"
+ },
+ {
+  "id": "7ce8a9e145c14bec8da6686d",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "CompanyActivity · trigger: “opened” · participants: Chinese Cultural Center (person), China Tourism Fair (person), China (country), Chinese Cultural Center (organization), Bucharest (location)"
+ },
+ {
+  "id": "9c6608b70f7e546563a50054",
+  "sentence_a": "Chinese stock markets start week lower on AI volatility: analyst",
+  "sentence_b": "TechnologyCooperation · trigger: “ai” · participants: China (country), AI (organization)"
+ },
+ {
+  "id": "3962f11fb7b4d00d360ffb50",
+  "sentence_a": "In November and December last year, Chinese officials began pushing “legal advice” on EU nations, either through officials posted in various European missions or through local embassies, telling them their own border laws required banning entry to politicians from Taiwan.",
+  "sentence_b": "SanctionOrRestriction · trigger: “banning” · participants: Taiwan (location)"
+ },
+ {
+  "id": "4c5d4d91d58ae798381f348e",
+  "sentence_a": "[↩]\n- “Bank of China opens branch in Romanian capital,” Xinhua, December 2019, http://www.xinhuanet.com/english/2019-12/17/c_138636270.htm [↩]\n- Ion Cristoiu.",
+  "sentence_b": "CompanyActivity · trigger: “opens” · participants: Bank (organization), Romania (country), Bank of China (organization), China (country)"
+ },
+ {
+  "id": "5dbb1c5db1cd593b3d9e031b",
+  "sentence_a": "The spokesperson said that recognizing the government of the People's Republic of China as the sole legal government representing the whole of China and adhering to the one-China principle are widely accepted by the international community and constitute a basic norm governing international relations.",
+  "sentence_b": "PolicyStatement · trigger: “said” · participants: People's Republic (person), China (country), People's Republic of China (location)"
+ },
+ {
+  "id": "e686679c2a2b8c422c6e8517",
+  "sentence_a": "Romanian police, the General Inspectorate for Emergency Situations, the border police, and the gendarmerie all told RFE/RL that their Hikvision and Dahua equipment was purchased legally on the basis of national legislation on public procurement and that it \"fully meets the required technical specifications.",
+  "sentence_b": "DiplomaticMeeting · trigger: “meets” · participants: General Inspectorate for Emergency Situations (organization), Dahua (person), Hikvision (organization), Emergency Situations (person), Romania (country), General Inspectorate (person), RFE (organization), RL (organization), RFE/RL (organization)"
+ },
+ {
+  "id": "e8235ee0290dc8dbb8a509ed",
+  "sentence_a": "IDCPC Delegation Visits Romania - idcpc.org.cn\nIDCPC Delegation Visits Romania\n            \n            \n                \n                    2025.12.03\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            From November 25th to 26th, Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee (IDCPC), led an IDCPC delegation to visit Romania.",
+  "sentence_b": "DiplomaticMeeting · trigger: “visit” · participants: Romania (country)"
+ },
+ {
+  "id": "cc9c6ea889f46bbb76f4bf4c",
+  "sentence_a": "Speaking at an emergency open meeting of the UN Security Council, Fu emphasized the need for dialogue and communication to clarify facts, resolve disputes and prevent further escalation.",
+  "sentence_b": "DiplomaticMeeting · trigger: “meeting” · participants: Fu (person), UN (organization), UN Security Council (organization)"
+ },
+ {
+  "id": "2d59291ad65cd37d04731df1",
+  "sentence_a": "The new deal, agreed upon following bilateral discussions, will allow Romanian farmers to export dairy products, chicken meat, and other products.",
+  "sentence_b": "TradeAgreement · trigger: “agreed” · participants: Romania (country)"
+ }
+]

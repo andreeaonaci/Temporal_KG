@@ -1,0 +1,502 @@
+[
+ {
+  "id": "e7bdb8d3de47a64f8867c967",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "e6de192d4fbbc735333efec9",
+  "text": "Bucharest",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "9f392df3535cfe9d5b8edecf",
+  "text": "Conclusion\nWhile",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "6afb9ecdd66da2686a39765f",
+  "text": "Kazakhstan",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "ef9aa44d567d7c2232795ec4",
+  "text": "Hana Osaki",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "e2913f4b1f289b59bd0dbb51",
+  "text": "While Teniță",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "f155c2f02ff8716113c78558",
+  "text": "Beijing",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "05545af3556dfe8eaf727213",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "f86d4b25f83955b9f11fc73c",
+  "text": "Huawei",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "ab13a9fc32bcdc4e6e53bb22",
+  "text": "IHF",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "a8f50fb3890614c8110b335a",
+  "text": "QNA",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "177955944af6449d67b912b5",
+  "text": "Taiwan",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "129e4f392b9a5a3ee2809b3b",
+  "text": "Air China",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "87c5a2696079cb8dfd07f510",
+  "text": "Romanian",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "c0ee9f24bbe3ec59df2e841c",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "c2a8dda6582fa1b5f48e3b0c",
+  "text": "Hunedoara",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "0d89d16ea1f1d41689b1925f",
+  "text": "If Romania",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "f74650f7ee1611ae2e92bd1a",
+  "text": "Chinese",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "0d9038d3228905a7c38287bf",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "7e8ab501d05047804fb27f16",
+  "text": "South China Sea",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "071568f129cc8ad2bcefc7e4",
+  "text": "Insights\nData Insights\nPricing",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "f7f582f70489581f23d46af5",
+  "text": "Confucius Institutes",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "30bf55d4c0114cf8c6b3d327",
+  "text": "Damov",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "9655b0d4742ed05f60f1949a",
+  "text": "Beijing",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "d25b8af58017cf816a87eb5f",
+  "text": "Vladimir Putin",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "a49b994f85b9a48e181843e0",
+  "text": "Sun Haiyan Meets",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "606338b7eea246bd61d6196c",
+  "text": "Romania - South",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "4ca048f2e1fe8381e214da22",
+  "text": "Viorica Dancilă",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "9e69c2e6911f705b13832f34",
+  "text": "Laura Kurňavová",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "736dcd0508bf25a2c93b80d8",
+  "text": "Chinese",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "65300cd2520a63e3eeea8ad6",
+  "text": "AI",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "86a683b006c2dfe89666f934",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "05db12ce07b49d5cbb25dcc5",
+  "text": "CAG",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "b7453d9c33f28420db892bfe",
+  "text": "Global Development Initiative",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "2e5a566851cc8c1d6842d593",
+  "text": "Dahua",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "cc5b645b6561a45da876a51d",
+  "text": "Romania's President-elect Nicusor Dan",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "ff1e2b5f42659ea349c5da30",
+  "text": "US",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "36d1e47ac85a9994c70d4305",
+  "text": "Forced Property Sales",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "8f1ea3f2313d3d50030f54e3",
+  "text": "General Secretary Xi Jinping",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "ae3473e3c21f1e1a475b50a1",
+  "text": "Shenzhen",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "c074075b1944c9a5094a29a9",
+  "text": "People’s Republic",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "536ef575d5c48f82f7395664",
+  "text": "IIHF",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "f5e8520937617bbb20aa85d1",
+  "text": "Rende District",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "5728223871ce4cc55b6887ff",
+  "text": "Romanian",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "dab29cfea091d76b8695aa7e",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "9201b44c724415d35206b0c8",
+  "text": "Now Norway",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "b944dbe0b6ff3181465b7a1f",
+  "text": "Chinese Ambassador Jiang Yu",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "1c23dfc22210717064240300",
+  "text": "EFOR Expert Forum",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "240060f6cc2261e426347c57",
+  "text": "Creates Online Resource To",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "34838a01f357bcb6f7b41999",
+  "text": "United States",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "28d3dcb930c9c305019f8fa2",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "e681052348451c5951f45a66",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "d9960daf41916092b934ae56",
+  "text": "Ukraine",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "a11cba80057c6ed76c03f27a",
+  "text": "pieÅ£ei de capital",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "8c0b6895cee85ae5d895e93e",
+  "text": "Southeastern",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "c218072a709e6f9dee638788",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "27001e045b99a2ff02e9e035",
+  "text": "Biden",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "f9a695f825222763d5801197",
+  "text": "Anadolu",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "4cb44698d5c72ae20be4c900",
+  "text": "Faroe Islands",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "5900c05eaf6d1633803f18e7",
+  "text": "RFE/RL",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "3f6795dca490400c2dffd9d3",
+  "text": "Chen Jin\nDEVA",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "18b9b5d66e55ada9c88a747d",
+  "text": "Road Initiative",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "40ec3d98a505204d980b6a49",
+  "text": "Bucharest",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "38d99b998b69854b57f06c8f",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "ef768f34972723f79f1dddb1",
+  "text": "target=\"_blank\">China",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "1b454f21725fe8c6c461af58",
+  "text": "U.S.-China",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "c2cc7e23b3da2a4a5d1a0576",
+  "text": "Romania Adrian Zuckerman",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "319820b6c8bc865fb2cde209",
+  "text": "University",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "ab4b62261fa21684bd3346d8",
+  "text": "Philippines",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "5c277a3f3fc16474d978397d",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "2ec001449ecf3caa3bccf67e",
+  "text": "Titulescu European Foundation",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "c6ec0df9971b2b120d725be2",
+  "text": "Slovakia",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "5cd019cd6376a12b5af17234",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "33ebe4a2425b006977eaf19e",
+  "text": "Hungary",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "77067e6b7f82aa54398a1f6f",
+  "text": "Korea",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "a869c9bc21f5828a9bee7e69",
+  "text": "United States",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "612b5d055bec46993e793662",
+  "text": "United Kingdom",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "075221d6606508dc0b6db51f",
+  "text": "Europe",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "c5367a23a74943123f243b9e",
+  "text": "Current Affairs Channel",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "060bf7b239944a90717ff31f",
+  "text": "RTE",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "dfb97c626d453023e4367368",
+  "text": "IHF",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "5b38e3d5d233eff350cae4ac",
+  "text": "urmÄtoarea etapÄ de dezvoltare",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "1efa6e7ec5586de1b4b87439",
+  "text": "Chinese",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "4bf227b6944e317185a56388",
+  "text": "GLOBSEC Vulnerability Index",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "617f335926bef04cab59dd2d",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "5a80a95e784668b29adf4ca8",
+  "text": "Denmark",
+  "entity_type": "LOCATION"
+ },
+ {
+  "id": "982fa077aaf6b56593c6430b",
+  "text": "Shanghai Stock Exchange",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "88bbfd9773718c5b4ee4216e",
+  "text": "Romania's National Association",
+  "entity_type": "PERSON"
+ },
+ {
+  "id": "4563d317cfea3d22c9421f41",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "789698f6b6e57659c4cbca19",
+  "text": "Romanian",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "4038e8ca94ebebe951302698",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "88d9d9744236b6301780c891",
+  "text": "University",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "0a479d47e6bd08eac77c8a4a",
+  "text": "Big Words",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "2ccd8718fc175f97da253c46",
+  "text": "Titulescu European Foundation",
+  "entity_type": "ORGANIZATION"
+ },
+ {
+  "id": "621fa9a204b2f0124647f346",
+  "text": "China",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "2f1ac0848ea9c7aea170987c",
+  "text": "Romanian",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "7fb880afa4561bedf0a189fd",
+  "text": "Chinese",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "f5d1308de48ae2fa7735290e",
+  "text": "Romanian",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "79b48196626de2e1a8fd7386",
+  "text": "Romania",
+  "entity_type": "COUNTRY"
+ },
+ {
+  "id": "3050f250d3b0bb308742748d",
+  "text": "International Department of the CPC Central Committee",
+  "entity_type": "ORGANIZATION"
+ }
+]

@@ -26,10 +26,12 @@ D = ROOT / "data" / "evaluation"
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--labels", type=Path, default=D / "human" / "relation_pool__adjudicated.json")
+    ap.add_argument("--pool", default="relation_pool")
+    ap.add_argument("--labels", type=Path, help="default: human/<pool>__adjudicated.json")
     ap.add_argument("--tau", type=float, default=0.5)
     args = ap.parse_args()
-    meta = {m["id"]: m for m in json.loads((D / "relation_pool_pairs_full.json").read_text())}
+    args.labels = args.labels or D / "human" / f"{args.pool}__adjudicated.json"
+    meta = {m["id"]: m for m in json.loads((D / f"{args.pool}_pairs_full.json").read_text())}
     gold = {i["id"]: i["relation"] for i in json.loads(args.labels.read_text())["items"] if i.get("relation")}
     rows = []
     for pid, rel in gold.items():
@@ -51,6 +53,30 @@ def main() -> None:
         print(f"  {name:42s} TP {tp:2d} FP {fp:2d} FN {fn_:2d}  P {p:.2f}  R {rc:.2f}")
     evo = [r for r in rows if r[0] == "evolution"]
     print(f"  gold evolution pairs the gate recognises as evolution: {sum(r[1] == 'evolution' for r in evo)} of {len(evo)}")
+
+    # LLM detectors given the dates (human/<pool>__llm_{A,B}.json), worked-example pairs excluded
+    seen = set()
+    ex = D / "guideline_example_ids.json"
+    if ex.exists():
+        for ids in json.loads(ex.read_text())["ids"].values():
+            seen |= set(ids)
+    labs = ("contradiction", "evolution", "consistent", "unrelated")
+    for judge in ("llm_A", "llm_B"):
+        f = D / "human" / f"{args.pool}__{judge}.json"
+        if not f.exists():
+            continue
+        pred = {i["id"]: i.get("relation") for i in json.loads(f.read_text())["items"]}
+        ids = [i for i in gold if i in pred and pred[i] and i not in seen]
+        acc = sum(pred[i] == gold[i] for i in ids) / len(ids)
+        n = len(ids)
+        pe = sum((sum(gold[i] == l for i in ids) / n) * (sum(pred[i] == l for i in ids) / n) for l in labs)
+        tp = sum(1 for i in ids if gold[i] == "contradiction" and pred[i] == "contradiction")
+        fp = sum(1 for i in ids if gold[i] != "contradiction" and pred[i] == "contradiction")
+        fn = sum(1 for i in ids if gold[i] == "contradiction" and pred[i] != "contradiction")
+        conf = {g: {p: sum(1 for i in ids if gold[i] == g and pred[i] == p) for p in labs} for g in labs}
+        print(f"  {judge} (n={n}, example pairs excluded): accuracy {acc:.2f}, kappa {(acc - pe) / (1 - pe):.2f}; "
+              f"contradiction TP {tp} FP {fp} FN {fn}")
+        print("    gold -> predicted: " + "; ".join(f"{g}: " + ", ".join(f"{p[:4]} {c}" for p, c in conf[g].items() if c) for g in labs))
 
 
 if __name__ == "__main__":

@@ -42,9 +42,9 @@
 
 \begin{document}
 
-\title{Building and Maintaining a Temporal\\
-Knowledge Graph for News Streams\\
-on China--Romania Relations}
+\title{Contradiction or Evolution? Time-Aware Claim\\
+Adjudication in a Temporal Knowledge Graph\\
+of China--Romania News}
 
 \author{
 \IEEEauthorblockN{Andreea-Maria Onaci}
@@ -98,7 +98,10 @@ contradictions; the Allen gate reclassified all 5 evolution pairs that NLI
 had flagged. LLM judges given the same guideline flagged almost no
 contradictions, which disagrees with dateless human labels but matches the
 dated ones: contradiction annotation without time context overstates how
-often news reports contradict each other. A 2023 corpus of 18,002 articles
+often news reports contradict each other. Against established open models, the
+system's sentence encoder ranks as well as larger ones, a robustly trained NLI
+model cuts the false alarms that survive the gate from 18 to 5, and an LLM
+given the dates is the most accurate detector. A 2023 corpus of 18,002 articles
 shows that country co-occurrence is a weak relevance signal at scale: only 3
 of 40 audited ``relevant'' articles concern the bilateral relationship.
 \end{abstract}
@@ -135,11 +138,6 @@ different moments of one process.
 
 This paper addresses that gap with three contributions:
 \begin{enumerate}
-  \item \textbf{An end-to-end, incremental pipeline} from a multilingual news
-        stream to a Neo4j TKG, with provenance for every fact and an ontology
-        of 11 bilateral event types aligned with CAMEO~\cite{gerner2002cameo},
-        IPTC Media Topics and OWL-Time~\cite{cox2017owltime}
-        (Sections~\ref{sec:overview}--\ref{sec:ontology}).
   \item \textbf{A claim-adjudication layer} that combines semantic grouping,
         NLI contradiction detection, a temporal gate based on the 13 relations
         of Allen's interval algebra~\cite{allen1983interval}, and
@@ -151,9 +149,18 @@ This paper addresses that gap with three contributions:
         work~\cite{allein2023implicit}, real report pairs labelled by two
         annotators under a written guideline and reconciled, a dated pool
         that tests the temporal gate on real news, a comparison of LLM judges
-        with the human labels, and a relevance audit of an 18,002-article
-        corpus (Sections~\ref{sec:setup}--\ref{sec:discussion}).
+        with the human labels, comparisons with established open NLI and
+        sentence-embedding models and with an LLM detector, and a relevance
+        audit of an 18,002-article corpus
+        (Sections~\ref{sec:setup}--\ref{sec:discussion}).
+  \item \textbf{An end-to-end, incremental pipeline} from a multilingual news
+        stream to a Neo4j TKG, with provenance for every fact and an ontology
+        of 11 bilateral event types aligned with CAMEO~\cite{gerner2002cameo},
+        IPTC Media Topics and OWL-Time~\cite{cox2017owltime}
+        (Sections~\ref{sec:overview}--\ref{sec:ontology}).
 \end{enumerate}
+The pipeline itself is conventional; the contribution lies in how
+disagreements between reports are adjudicated and in how that is evaluated.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Related Work}
@@ -193,9 +200,23 @@ encode the distance in days between a claim and its evidence as a learned
 time-bucket embedding inside a neural verifier. We instead compute the exact
 qualitative relation between two time intervals and use it as an explicit,
 inspectable rule; Section~\ref{sec:res-adjudication} compares the two
-representations directly. For contradiction detection we use an NLI
-cross-encoder based on DeBERTaV3~\cite{he2021debertav3}, and for semantic
-grouping a MiniLM sentence encoder~\cite{wang2020minilm}.
+representations directly. TACV~\cite{barik2024timematters} uses the time
+expressions of a claim to retrieve evidence from the matching period; we use
+the relation between two reports' times to interpret their disagreement, a
+complementary step. Deciding whether two reports describe the same occurrence
+is the task of cross-document event coreference, for which ECB+ is the
+standard benchmark~\cite{cybulska2014ecbplus}.
+
+\paragraph*{Models and judges}
+For contradiction detection we use an NLI cross-encoder based on
+DeBERTaV3~\cite{he2021debertav3} and compare it with models trained on
+adversarial and worker--AI collaborative NLI
+data~\cite{nie2020anli,liu2022wanli,laurer2024less}; for semantic grouping we
+use a MiniLM sentence encoder~\cite{wang2020minilm} and compare it with
+established encoders~\cite{reimers2019sbert,song2020mpnet,wang2022e5,xiao2024cpack}.
+LLMs are widely used as judges and annotators and often agree with
+people~\cite{zheng2023judging,gilardi2023chatgpt}; Section~\ref{sec:res-adjudication}
+shows a setting in which that agreement depends on the time context given.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Problem Definition and System Overview}
@@ -1033,6 +1054,72 @@ consensus on 97\% of pairs ($\kappa=0.93$), while the guideline judges apply
 ``same claim'' more strictly than the annotators did ($\kappa\approx0.37$ with
 the reconciled labels).
 
+\paragraph*{Comparison with established models}
+Table~\ref{tab:baselines} compares the system's components with established
+open models on the same human labels. Larger and adversarially trained NLI
+models rank pairs better (average precision up to 0.66) but do not beat the
+system's model at the 0.5 threshold on the dateless labels. Their value shows
+on the dated pool: the model trained on MNLI, FEVER, ANLI, LingNLI and
+WANLI~\cite{nie2020anli,liu2022wanli,laurer2024less} leaves 5 false alarms
+after the gate instead of 18, because it rarely calls compatible same-day
+reports contradictory. Given the publication dates, an LLM (two independent
+runs of Claude Sonnet~5.5) is the strongest detector: on the 29 pairs it had
+not seen as guideline examples it finds the contradiction and raises no false
+alarm (four-class $\kappa$ of 0.72 and 0.55 with the reconciled labels). For
+grouping, the system's MiniLM ranks pairs as well as larger
+encoders~\cite{reimers2019sbert,song2020mpnet,wang2022e5,xiao2024cpack}; only
+its threshold is too strict (best $F_1$ 0.87 at 0.65, against 0.77 at 0.75;
+the better threshold is chosen on the evaluation data and therefore
+optimistic).
+
+\begin{table}[t]
+\caption{Comparison with Established Models on the Human Labels}
+\label{tab:baselines}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Contradiction detector}} \\
+ & \multicolumn{2}{c}{Dateless (127)} & \multicolumn{2}{c}{Dated + gate (35)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & $F_1$ & AP & false al. & contr. \\
+\midrule
+DeBERTa-v3-xsmall (system)          & \textbf{0.62} & 0.51 & 18 & 1 / 2 \\
+DeBERTa-v3-base                     & 0.57 & \textbf{0.66} & 15 & 1 / 2 \\
+DeBERTa-v3-large                    & 0.55 & \textbf{0.66} & 16 & 1 / 2 \\
+DeBERTa-v3-base, M+F+A              & 0.50 & 0.58 & 8 & 1 / 2 \\
+DeBERTa-v3-large, M+F+A+L+W         & 0.47 & 0.52 & 5 & 1 / 2 \\
+LLM with dates (Sonnet 5.5)$^{*}$   & -- & -- & \textbf{0} & 1 / 1 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Grouping encoder (134 pairs)}} \\
+Model & AP & AUC & $F_1$ @0.75 & best $F_1$ \\
+\midrule
+all-MiniLM-L6-v2 (system)           & \textbf{0.93} & \textbf{0.92} & 0.77 & 0.87 \\
+all-mpnet-base-v2                   & 0.92 & 0.91 & 0.82 & 0.88 \\
+bge-large-en-v1.5                   & 0.88 & 0.87 & 0.76 & 0.88 \\
+e5-large-v2                         & 0.90 & 0.91 & 0.84 & 0.90 \\
+bge-m3                              & 0.87 & 0.88 & 0.62 & 0.89 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize M+F+A(+L+W): trained on MNLI, FEVER, ANLI (+LingNLI, WANLI).
+AP: average precision. $^{*}$The 29 pairs not used as guideline examples; one
+contradiction among them.}
+\end{table}
+
+% ── Extraction and lifecycle accuracy: uncomment once data/evaluation/human/
+% extract_*__<name>.json and lifecycle_states__<name>.json exist, and fill the
+% \pending{} values from `python scripts/score_extraction.py andreea petrut`.
+% \paragraph*{Extraction and lifecycle accuracy}
+% On seeded samples of Corpus~A, event extraction is correct for \pending{x} of
+% 100 events (precision \pending{0.xx}, 95\% CI \pending{}), with most errors
+% being \pending{}; TIMEX3 normalisation is correct for \pending{x} of 80
+% expressions; entity mentions for \pending{x} of 100. The zero-shot lifecycle
+% classifier assigns a stage to \pending{x}\% of the sentences that report one,
+% with precision \pending{0.xx} (60 sentences, five process-type events).
+
 \subsection{Competency Questions (Corpus A)}
 \label{sec:res-cq}
 
@@ -1158,8 +1245,13 @@ than article-level co-occurrence.
 Real contradictions are rare in grouped news reports (2 of 34 incompatible
 pairs), and the remaining errors after the gate are compatible same-day
 reports that NLI reads as conflicting, typically a statement against an
-action. Fixing them needs an event-identity and stance check rather than a
-temporal one. A rule-based comparison of extracted arguments that we built on
+action. Fixing them needs an event-identity check, the problem studied as
+cross-document event coreference~\cite{cybulska2014ecbplus}, and a stance
+check rather than a temporal one; a robust NLI model or an LLM given the dates
+already removes most of them (Table~\ref{tab:baselines}). Publication dates are
+a weak proxy for event times: with the robust NLI model, the gate drops the
+Huawei contradiction because the two reports were published five years
+apart. A rule-based comparison of extracted arguments that we built on
 the LLM-labelled pool reached a recall of only 0.06 on the human labels, and
 is not used. At scale, co-occurrence relevance also fails (8\% precision on
 Corpus~B); a same-sentence requirement or a learned relevance classifier must
@@ -1345,6 +1437,69 @@ J.~R.~Landis and G.~G.~Koch,
 ``The Measurement of Observer Agreement for Categorical Data,''
 \textit{Biometrics}, vol.~33, no.~1, pp.~159--174, 1977.
 [Online]. Available: \url{https://www.jstor.org/stable/2529310}
+
+\bibitem{barik2024timematters}
+A.~M.~Barik, W.~Hsu, and M.~L.~Lee,
+``Time Matters: An End-to-End Solution for Temporal Claim Verification,''
+in \textit{Proc. EMNLP: Industry Track}, 2024, pp.~657--664.
+[Online]. Available: \url{https://aclanthology.org/2024.emnlp-industry.48/}
+
+\bibitem{cybulska2014ecbplus}
+A.~Cybulska and P.~Vossen,
+``Using a Sledgehammer to Crack a Nut? Lexical Diversity and Event Coreference Resolution,''
+in \textit{Proc. LREC}, 2014, pp.~4545--4552.
+[Online]. Available: \url{https://aclanthology.org/L14-1646/}
+
+\bibitem{nie2020anli}
+Y.~Nie, A.~Williams, E.~Dinan, M.~Bansal, J.~Weston, and D.~Kiela,
+``Adversarial NLI: A New Benchmark for Natural Language Understanding,''
+in \textit{Proc. ACL}, 2020, pp.~4885--4901.
+[Online]. Available: \url{https://aclanthology.org/2020.acl-main.441/}
+
+\bibitem{liu2022wanli}
+A.~Liu, S.~Swayamdipta, N.~A.~Smith, and Y.~Choi,
+``WANLI: Worker and AI Collaboration for Natural Language Inference Dataset Creation,''
+in \textit{Findings of EMNLP}, 2022, pp.~6826--6847.
+[Online]. Available: \url{https://aclanthology.org/2022.findings-emnlp.508/}
+
+\bibitem{laurer2024less}
+M.~Laurer, W.~van~Atteveldt, A.~Casas, and K.~Welbers,
+``Less Annotating, More Classifying: Addressing the Data Scarcity Issue of Supervised Machine Learning with Deep Transfer Learning and BERT-NLI,''
+\textit{Political Analysis}, vol.~32, no.~1, pp.~84--100, 2024.
+
+\bibitem{reimers2019sbert}
+N.~Reimers and I.~Gurevych,
+``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,''
+in \textit{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992.
+[Online]. Available: \url{https://aclanthology.org/D19-1410/}
+
+\bibitem{song2020mpnet}
+K.~Song \textit{et al.},
+``MPNet: Masked and Permuted Pre-training for Language Understanding,''
+in \textit{Proc. NeurIPS}, 2020.
+[Online]. Available: \url{https://arxiv.org/abs/2004.09297}
+
+\bibitem{wang2022e5}
+L.~Wang \textit{et al.},
+``Text Embeddings by Weakly-Supervised Contrastive Pre-training,''
+\textit{arXiv preprint arXiv:2212.03533}, 2022.
+
+\bibitem{xiao2024cpack}
+S.~Xiao \textit{et al.},
+``C-Pack: Packed Resources For General Chinese Embeddings,''
+in \textit{Proc. SIGIR}, 2024.
+[Online]. Available: \url{https://arxiv.org/abs/2309.07597}
+
+\bibitem{zheng2023judging}
+L.~Zheng \textit{et al.},
+``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,''
+in \textit{Proc. NeurIPS (Datasets and Benchmarks)}, 2023.
+[Online]. Available: \url{https://arxiv.org/abs/2306.05685}
+
+\bibitem{gilardi2023chatgpt}
+F.~Gilardi, M.~Alizadeh, and M.~Kubli,
+``ChatGPT Outperforms Crowd Workers for Text-Annotation Tasks,''
+\textit{Proc. Natl. Acad. Sci. USA}, vol.~120, no.~30, e2305016120, 2023.
 
 \end{thebibliography}
 \end{document}

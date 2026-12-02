@@ -1,0 +1,1170 @@
+[
+ {
+  "id": "e01166ca3633e906fd89e41e",
+  "event_type": "CulturalExchange",
+  "trigger": "exhibition",
+  "participants": [
+   "Parliament (organization)",
+   "Palace of the Parliament (location)",
+   "China (country)",
+   "Bucharest (location)"
+  ],
+  "article_id": "4312b6a01ac15dcdf0c91aee278f233e93a0d354204333a9b860049547ab72a4"
+ },
+ {
+  "id": "cd5c79df34b8601122e02bf3",
+  "event_type": "InvestmentProject",
+  "trigger": "invest",
+  "participants": [
+   "Taiwan (location)",
+   "China (country)"
+  ],
+  "article_id": "0dfa30403945d799f1f30bf9097ada46f5ccd6ede650800760620c745eff55cb"
+ },
+ {
+  "id": "413083b931db0de41bdb6e6e",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "People's Daily Online (person)",
+   "Romania (country)",
+   "Romania</a>&nbsp;&nbsp;<font (location)",
+   "China (country)",
+   "Romania - People (location)",
+   "Daily Online</font> (organization)",
+   "Xizang (location)",
+   "China's Xizang (person)"
+  ],
+  "article_id": "9a906c90595061655a50d4242af2656a1b38a8f61473dc12751a3a5d835fc626"
+ },
+ {
+  "id": "08ccf98c5cb7e8866384fa41",
+  "event_type": "SecurityStatement",
+  "trigger": "security",
+  "participants": [
+   "Timor-Leste (organization)",
+   "China (country)"
+  ],
+  "article_id": "4c77575addd5bfde9b6d08a5545f0b67eda8f3f47c02d76af50e1643345918fb"
+ },
+ {
+  "id": "02d17427fa9e865c00c115ee",
+  "event_type": "PolicyStatement",
+  "trigger": "policy",
+  "participants": [
+   "U.S (location)",
+   "Israel (location)",
+   "Gaza (location)"
+  ],
+  "article_id": "7d6ae337676a15353b88509e6deea3c6025614284079e5dba8d59cd6679c90c0"
+ },
+ {
+  "id": "71cf13c072cd6f857ba4ce6f",
+  "event_type": "CulturalExchange",
+  "trigger": "exhibition",
+  "participants": [
+   "Parliament (organization)",
+   "Palace of the Parliament (location)",
+   "China (country)",
+   "Bucharest (location)"
+  ],
+  "article_id": "4312b6a01ac15dcdf0c91aee278f233e93a0d354204333a9b860049547ab72a4"
+ },
+ {
+  "id": "7362f34cce42f248233d65a7",
+  "event_type": "PolicyStatement",
+  "trigger": "saying",
+  "participants": [
+   "Bucharest (organization)",
+   "China (country)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "314aafa8a8690756b3de7808",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Romania (country)",
+   "One Romanian (person)"
+  ],
+  "article_id": "5b0ad501e21775e9134c9fdd2377974cb23dd61da0526b6539823e8ae74ea5b6"
+ },
+ {
+  "id": "92d6e3a459ba1f14171d3b97",
+  "event_type": "TradeAgreement",
+  "trigger": "deal",
+  "participants": [
+   "UCORE (organization)",
+   "CRML (organization)",
+   "ReAlloys (person)",
+   "Tanbreez (organization)",
+   "UCORE (location)"
+  ],
+  "article_id": "3b9aacac5d6b9036e0cf0c71f0fcb5fde74e877698ae6c95dcffe5ba37b6e20e"
+ },
+ {
+  "id": "6fea7e416688fc5182ae253d",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "summit",
+  "participants": [
+   "IPAC (organization)",
+   "Brussels (location)",
+   "Beijing (location)",
+   "Hsiao Bi-khim (person)"
+  ],
+  "article_id": "da8c4fbaa3e3ee9401d2e2718be3cbd3b99916e12dfee7ca618ff962cc4efca7"
+ },
+ {
+  "id": "dc9ab5d9edbcc29816d21371",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [],
+  "article_id": "6d2a3257637bedc8e3abd5c56cf8e273d31e1a23538e2682760a545ce1c6b2ef"
+ },
+ {
+  "id": "a11dc94e38b6d6e284c91a04",
+  "event_type": "TradeAgreement",
+  "trigger": "signed",
+  "participants": [
+   "Florin Barbu (person)",
+   "Romanian Minister (person)",
+   "Romania (country)",
+   "Agriculture and Rural Development (organization)",
+   "China (country)",
+   "Rural Development (person)"
+  ],
+  "article_id": "590fcb04b65f539bf3578a4669afa21d0c11fb7549e57bc0275207fec65783a9"
+ },
+ {
+  "id": "5bd7bf19e479c97bd81fa25b",
+  "event_type": "InvestmentProject",
+  "trigger": "invest",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "6e25bf81dd140a1635ef69300788d62e10ba97be79dd986778b45678a83e5718"
+ },
+ {
+  "id": "fc47731db21b9e25b49ff4f4",
+  "event_type": "EducationCooperation",
+  "trigger": "education",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "44ee31534b83fbf66d036e8d",
+  "event_type": "EducationCooperation",
+  "trigger": "trained",
+  "participants": [
+   "Ceausescu Ion Iliescu (person)",
+   "South China Morning Post (person)",
+   "Romania (country)",
+   "Moscow (location)",
+   "China (country)",
+   "Ion Iliescu (person)"
+  ],
+  "article_id": "710244e13e095b573bdfd24219954a560339bb604432afe85be18f8983b5f81d"
+ },
+ {
+  "id": "d25f845a67251a8873c2406a",
+  "event_type": "InvestmentProject",
+  "trigger": "building",
+  "participants": [
+   "Xi Jinping (person)",
+   "World Anti-Fascist War (person)",
+   "Resistance Against Japanese Aggression (person)",
+   "General Secretary Xi Jinping (person)",
+   "China (country)",
+   "Chinese People’s War (person)"
+  ],
+  "article_id": "4c77575addd5bfde9b6d08a5545f0b67eda8f3f47c02d76af50e1643345918fb"
+ },
+ {
+  "id": "cc952acac1d76ec4ceeeba8c",
+  "event_type": "InvestmentProject",
+  "trigger": "project",
+  "participants": [
+   "Cătălin Teniță (person)",
+   "MP (organization)",
+   "Renewing Romania’s European Project (organization)",
+   "Romania (country)",
+   "European Union (person)",
+   "Renewing Romania’s European Project (person)",
+   "Bucharest (organization)",
+   "European Union (organization)",
+   "Bucharest (location)",
+   "REPER (organization)"
+  ],
+  "article_id": "0dfa30403945d799f1f30bf9097ada46f5ccd6ede650800760620c745eff55cb"
+ },
+ {
+  "id": "a32454f2ba50055bbf74db26",
+  "event_type": "SanctionOrRestriction",
+  "trigger": "ban",
+  "participants": [
+   "Hikvision (organization)",
+   "United States (person)",
+   "Romania (country)",
+   "Romanian Defense Ministry (organization)",
+   "United States (location)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "7e8d68ce09c045e4aaa5d9a9",
+  "event_type": "SanctionOrRestriction",
+  "trigger": "blacklisted",
+  "participants": [
+   "United States (person)",
+   "Britain (location)",
+   "United States (location)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "3a90c0d4f66f80ecaa313094",
+  "event_type": "SecurityStatement",
+  "trigger": "security",
+  "participants": [
+   "Dahua (person)",
+   "Hikvision (organization)",
+   "United States (person)",
+   "RFE (organization)",
+   "Tenita (person)",
+   "United States (location)",
+   "RL (organization)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "abc40d593b6fcbb1b4dcf2b6",
+  "event_type": "CompanyActivity",
+  "trigger": "plant",
+  "participants": [
+   "Romania (country)",
+   "US (organization)",
+   "China (country)",
+   "US (location)",
+   "Cernavoda (location)"
+  ],
+  "article_id": "1fcfe0512b3ac9e6caff53c451d200cdac87bdd6f07c006b6afe9f76698bcea0"
+ },
+ {
+  "id": "fe68494e94f082ae7123576f",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Tony Sage (person)",
+   "CRML (organization)",
+   "CEO (organization)"
+  ],
+  "article_id": "3b9aacac5d6b9036e0cf0c71f0fcb5fde74e877698ae6c95dcffe5ba37b6e20e"
+ },
+ {
+  "id": "9bc1aa4ccdd87f8b4c826ca6",
+  "event_type": "CompanyActivity",
+  "trigger": "opens",
+  "participants": [
+   "Nuclearelectrica (location)",
+   "FPCU (organization)",
+   "Feldioara Uranium Concentrate Processing (person)",
+   "Feldioara Uranium Concentrate Processing Plant (organization)",
+   "BSE (organization)",
+   "SNN (organization)"
+  ],
+  "article_id": "a6d6f3aa3feeafbc130b0142b5d9d83007b5b19e7d747eb84370d3735f3ebf56"
+ },
+ {
+  "id": "7f7905f3d125747b62a8581c",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "6226ed279aa9d35896f759e1e967d4393f14a5632f2aba7ec6dcce383bf8d35e"
+ },
+ {
+  "id": "5707b4c34e20f5c777133b05",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "ea60e65d3783b8f5d02a466e",
+  "event_type": "TechnologyCooperation",
+  "trigger": "collaborate",
+  "participants": [],
+  "article_id": "0e6a764e4458587385409962b1eb291405402c247c6469a361f69afa7a36cadb"
+ },
+ {
+  "id": "149b72bebacead6e65f34694",
+  "event_type": "SecurityStatement",
+  "trigger": "warned",
+  "participants": [
+   "Huawei (organization)",
+   "U.S (location)",
+   "United States (person)",
+   "Romania Adrian Zuckerman (person)",
+   "Romania (country)",
+   "Romania Adrian Zuckerman (organization)",
+   "United States (location)"
+  ],
+  "article_id": "6d2a3257637bedc8e3abd5c56cf8e273d31e1a23538e2682760a545ce1c6b2ef"
+ },
+ {
+  "id": "77cd85757dcf116ad3c87b1b",
+  "event_type": "CompanyActivity",
+  "trigger": "open",
+  "participants": [],
+  "article_id": "62f020266333b21ae0bb2ae142a7714338345bcdde1e54a7fc06ed4ab840c667"
+ },
+ {
+  "id": "702886b8ee1d629e056ebaa3",
+  "event_type": "TechnologyCooperation",
+  "trigger": "tech",
+  "participants": [
+   "China (country)",
+   "STAR Composite Index (person)",
+   "sci-tech (organization)",
+   "STAR (organization)"
+  ],
+  "article_id": "d9a020a8c8ec3f198661a4410b55f8b0d19e78bbf790c32c10bd9835d0c88651"
+ },
+ {
+  "id": "df4290d774dc45b606aa4ba1",
+  "event_type": "CompanyActivity",
+  "trigger": "company",
+  "participants": [
+   "Huawei (organization)",
+   "U.S (location)",
+   "United States (person)",
+   "Romania Adrian Zuckerman (person)",
+   "Romania (country)",
+   "Romania Adrian Zuckerman (organization)",
+   "RL’s Romanian Service (person)",
+   "RFE (organization)",
+   "China (country)",
+   "RFE/RL’s Romanian Service (organization)",
+   "Orban (person)",
+   "United States (location)",
+   "RL (organization)"
+  ],
+  "article_id": "6d2a3257637bedc8e3abd5c56cf8e273d31e1a23538e2682760a545ce1c6b2ef"
+ },
+ {
+  "id": "40d9194fd6984b33b0a9a42b",
+  "event_type": "SanctionOrRestriction",
+  "trigger": "ban",
+  "participants": [
+   "Huawei (organization)"
+  ],
+  "article_id": "97c02c8aec44d5c06d66e5aa5b8ec2005539f441d0d8fa31276e3dc1b9a4969c"
+ },
+ {
+  "id": "aec25cd7337c648e98a88f83",
+  "event_type": "InfrastructureProject",
+  "trigger": "energy",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "27637408b0c3d0bd7fb0b4cab3c1d0ff6cf9466b72daf067dae2dd2b92db71cf"
+ },
+ {
+  "id": "19248b41acb6f5a22a289ed9",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Damov (person)"
+  ],
+  "article_id": "0dfa30403945d799f1f30bf9097ada46f5ccd6ede650800760620c745eff55cb"
+ },
+ {
+  "id": "502d84d2602ab0230635cf07",
+  "event_type": "TechnologyCooperation",
+  "trigger": "digital",
+  "participants": [
+   "Poshu Yeung (person)",
+   "General Manager (person)",
+   "Tencent Cloud (person)",
+   "Tencent Cloud International (person)",
+   "Senior Vice President (person)"
+  ],
+  "article_id": "f5e580d7d7e7dcb0f9f430afe3b51a88730e39ffde6faeb33413274028707bea"
+ },
+ {
+  "id": "887d1d11dd78bb9b5932aadd",
+  "event_type": "CompanyActivity",
+  "trigger": "firm",
+  "participants": [
+   "Taiwan (location)",
+   "Alexandru Muraru (person)",
+   "Romania (country)",
+   "DPP (organization)",
+   "China (country)",
+   "Chinese Embassy (organization)",
+   "Global Times Chinese Embassy (organization)"
+  ],
+  "article_id": "b4e402390ab8c6a18127eb1e0afa1b5bc718e5398be26605a6f83868ebefe0e9"
+ },
+ {
+  "id": "e5a7a1c5512a9cfa1338157e",
+  "event_type": "SecurityStatement",
+  "trigger": "military",
+  "participants": [
+   "Huawei (organization)",
+   "Central and Eastern Europe (location)",
+   "Romania (country)",
+   "Eastern Europe (person)",
+   "China (country)"
+  ],
+  "article_id": "27637408b0c3d0bd7fb0b4cab3c1d0ff6cf9466b72daf067dae2dd2b92db71cf"
+ },
+ {
+  "id": "853f5d51a5b8a09433dee62e",
+  "event_type": "CulturalExchange",
+  "trigger": "festival",
+  "participants": [
+   "Zhejiang Shaoxing Yue Opera (person)",
+   "Romania (country)",
+   "Butterfly Lovers (person)",
+   "Sibiu International Theater Festival (person)",
+   "Sibiu (location)",
+   "Sibiu International Theater Festival (organization)"
+  ],
+  "article_id": "b550a1548b072005511341e46a88d6b7d7e07bfad2bb3c493db8ab364ad68809"
+ },
+ {
+  "id": "f9ed0176400013ab4132fcd4",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "talks",
+  "participants": [
+   "Romania (country)",
+   "Cristian Cristel/Xinhua (organization)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Bucharest (location)",
+   "Cristian Cristel (person)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "8a4a40ae1a9d890874e51ec3",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [],
+  "article_id": "11cee8bb33b4cfeeb5c1b0f14723d8e593ee15d6a20e6bf49cb4b72c0e5e6b31"
+ },
+ {
+  "id": "cb55003c17730917d45e8bc6",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "summit",
+  "participants": [
+   "IPAC (organization)",
+   "Malawi (person)",
+   "Gambia (location)"
+  ],
+  "article_id": "da8c4fbaa3e3ee9401d2e2718be3cbd3b99916e12dfee7ca618ff962cc4efca7"
+ },
+ {
+  "id": "99b70c91d71a7e6f54754050",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Eyes On Deveselu The (person)",
+   "Romania (country)",
+   "Romanian Defense Ministry (organization)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "1dc8002d361f0c0ab52c3266",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "Peking Opera (person)",
+   "New Year (person)",
+   "Peking Opera (organization)",
+   "Maggie (person)"
+  ],
+  "article_id": "32d350275b43fa2a2efe971d2906c2fde62e9c566e6f18829a63e8d08baa4acf"
+ },
+ {
+  "id": "15064e6b21c37c56e9b0ad40",
+  "event_type": "InfrastructureProject",
+  "trigger": "expand",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "4c77575addd5bfde9b6d08a5545f0b67eda8f3f47c02d76af50e1643345918fb"
+ },
+ {
+  "id": "43c9c3613438db970b1d2bba",
+  "event_type": "TechnologyCooperation",
+  "trigger": "research",
+  "participants": [],
+  "article_id": "590fcb04b65f539bf3578a4669afa21d0c11fb7549e57bc0275207fec65783a9"
+ },
+ {
+  "id": "9fce357850e044984e3e00a7",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Nvidia (location)",
+   "US (organization)",
+   "US (location)",
+   "AI (organization)",
+   "AI (location)"
+  ],
+  "article_id": "d9a020a8c8ec3f198661a4410b55f8b0d19e78bbf790c32c10bd9835d0c88651"
+ },
+ {
+  "id": "d0253b513c0d2d06db39c311",
+  "event_type": "TechnologyCooperation",
+  "trigger": "ai",
+  "participants": [
+   "China's Tencent (person)",
+   "Romania (country)",
+   "Romania Insider Romania (person)",
+   "China (country)",
+   "AI (organization)",
+   "Tencent Cloud (person)",
+   "AI (location)"
+  ],
+  "article_id": "f5e580d7d7e7dcb0f9f430afe3b51a88730e39ffde6faeb33413274028707bea"
+ },
+ {
+  "id": "561a678f66bf6545d45958d3",
+  "event_type": "CulturalExchange",
+  "trigger": "cultural",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "a92ddc06aa63ec1d20ef2f56",
+  "event_type": "EducationCooperation",
+  "trigger": "university",
+  "participants": [
+   "Romania (country)",
+   "China (country)",
+   "University (organization)",
+   "University of Egypt (organization)",
+   "Sada El Balad (person)"
+  ],
+  "article_id": "778b429eca59ccc32c84464084678ad230aa03763657e74355bba9927abd2768"
+ },
+ {
+  "id": "41c1df6906e611568a7bc1ad",
+  "event_type": "InfrastructureProject",
+  "trigger": "expanding",
+  "participants": [],
+  "article_id": "34edd8f33e003bb42b89ccf52e4e28f46012aada8d99d076e74e40782a0c5e36"
+ },
+ {
+  "id": "07d32d60f3229ea2c2e090ff",
+  "event_type": "TradeAgreement",
+  "trigger": "signed",
+  "participants": [
+   "National Sanitary Veterinary and Food Safety Authority (organization)",
+   "ANSVSA (organization)",
+   "Food Safety Authority (person)",
+   "National Sanitary Veterinary (person)"
+  ],
+  "article_id": "590fcb04b65f539bf3578a4669afa21d0c11fb7549e57bc0275207fec65783a9"
+ },
+ {
+  "id": "b3ce2afb372fa92c8e53d1f6",
+  "event_type": "InfrastructureProject",
+  "trigger": "energy",
+  "participants": [
+   "Telegram (organization)",
+   "Romania (country)",
+   "Ukraine (location)",
+   "Moldova (location)",
+   "Denys Shmyhal (person)"
+  ],
+  "article_id": "421592bba2545706c7bc25e38d1f4b983537026ef1373389ae1c5ad2821bdb6a"
+ },
+ {
+  "id": "674fe2d484aad3b9202b92fc",
+  "event_type": "InvestmentProject",
+  "trigger": "building",
+  "participants": [
+   "Klaus Iohannis (person)",
+   "Social Democratic (person)",
+   "Huawei (organization)",
+   "Parliament (organization)",
+   "Social Democratic (organization)"
+  ],
+  "article_id": "27637408b0c3d0bd7fb0b4cab3c1d0ff6cf9466b72daf067dae2dd2b92db71cf"
+ },
+ {
+  "id": "49710b78d593dfcf0c9b92b0",
+  "event_type": "EducationCooperation",
+  "trigger": "education",
+  "participants": [],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "87c1e89258206737fa0d50bd",
+  "event_type": "InfrastructureProject",
+  "trigger": "infrastructure",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "34edd8f33e003bb42b89ccf52e4e28f46012aada8d99d076e74e40782a0c5e36"
+ },
+ {
+  "id": "9ba2382e913028024a5f6057",
+  "event_type": "PolicyStatement",
+  "trigger": "says",
+  "participants": [
+   "Taiwan (location)"
+  ],
+  "article_id": "da8c4fbaa3e3ee9401d2e2718be3cbd3b99916e12dfee7ca618ff962cc4efca7"
+ },
+ {
+  "id": "0c4e977952b61ab81163534a",
+  "event_type": "CulturalExchange",
+  "trigger": "cultural",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "6aee49197badb6ea1e6be16a",
+  "event_type": "EducationCooperation",
+  "trigger": "education",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "33b4dc4fe7e0ca9ab5fa0a8f",
+  "event_type": "SanctionOrRestriction",
+  "trigger": "ban",
+  "participants": [
+   "NATO (organization)",
+   "Jens Stoltenberg (person)",
+   "NATO Secretary-General Jens Stoltenberg (person)",
+   "China (country)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "c0c2cb8035bbee45b53d25da",
+  "event_type": "CompanyActivity",
+  "trigger": "opened",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "5e282d9a2e387a89b5561f8e",
+  "event_type": "InvestmentProject",
+  "trigger": "investing",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "27637408b0c3d0bd7fb0b4cab3c1d0ff6cf9466b72daf067dae2dd2b92db71cf"
+ },
+ {
+  "id": "611da56348ffba8cb163afb1",
+  "event_type": "SecurityStatement",
+  "trigger": "defense",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "3b9aacac5d6b9036e0cf0c71f0fcb5fde74e877698ae6c95dcffe5ba37b6e20e"
+ },
+ {
+  "id": "6fa02c10e369ee2f9ee45bdf",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "Lan Kwai Fong (person)",
+   "South China Morning Post (person)",
+   "Tristan Tate (person)",
+   "Andrew (person)",
+   "Romania (country)",
+   "China (country)",
+   "Hong Kong (location)",
+   "Videos (organization)",
+   "Hong Kong (person)",
+   "UK (organization)",
+   "UK (location)"
+  ],
+  "article_id": "8701e4d723c257b8a124eb431f988e48a409df08e5c00c90b2e30a45542d1ff9"
+ },
+ {
+  "id": "2e56c6e6f4c46b2de58fa881",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "Agroberichten Buitenland During (person)",
+   "Florin Barbu (person)",
+   "Romanian Minister (person)",
+   "Romania (country)",
+   "Agriculture and Rural Development (organization)",
+   "China (country)",
+   "Rural Development (person)"
+  ],
+  "article_id": "590fcb04b65f539bf3578a4669afa21d0c11fb7549e57bc0275207fec65783a9"
+ },
+ {
+  "id": "ab192bc7710785008d5bac3e",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Oprescu (person)"
+  ],
+  "article_id": "11cee8bb33b4cfeeb5c1b0f14723d8e593ee15d6a20e6bf49cb4b72c0e5e6b31"
+ },
+ {
+  "id": "9180a3a28a3f981f14ccfcf2",
+  "event_type": "CulturalExchange",
+  "trigger": "cultural",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "ffc083e7ad0635656f69b237",
+  "event_type": "PolicyStatement",
+  "trigger": "policy",
+  "participants": [
+   "Chinese Influence (organization)",
+   "European Policy Analysis (person)",
+   "Romania (country)",
+   "CEPA (organization)",
+   "Romania - Center (location)",
+   "China (country)",
+   "Chinese Influence (person)"
+  ],
+  "article_id": "1fcfe0512b3ac9e6caff53c451d200cdac87bdd6f07c006b6afe9f76698bcea0"
+ },
+ {
+  "id": "06404ba10ecc958d1009b065",
+  "event_type": "TechnologyCooperation",
+  "trigger": "research",
+  "participants": [
+   "Road Initiative (person)",
+   "China (country)"
+  ],
+  "article_id": "27637408b0c3d0bd7fb0b4cab3c1d0ff6cf9466b72daf067dae2dd2b92db71cf"
+ },
+ {
+  "id": "a252f5a76551a7f89473f637",
+  "event_type": "InvestmentProject",
+  "trigger": "project",
+  "participants": [
+   "SeeNews February (person)",
+   "China's Sinexcel (person)",
+   "BESS (organization)",
+   "Romania (country)",
+   "China (country)",
+   "Sinexcel (person)",
+   "Curtea de Arges (organization)",
+   "EV (organization)",
+   "SeeNews (organization)"
+  ],
+  "article_id": "64102baf6a697a871fb484a3c64124cc9ba850d1b4615116268d8aa3fa552d89"
+ },
+ {
+  "id": "4b6c4da77561ab92e08ce379",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Wang Yi (person)"
+  ],
+  "article_id": "4c77575addd5bfde9b6d08a5545f0b67eda8f3f47c02d76af50e1643345918fb"
+ },
+ {
+  "id": "509ebadd515763446be70b4a",
+  "event_type": "SecurityStatement",
+  "trigger": "security",
+  "participants": [
+   "Eastern Lightning Goes West (person)",
+   "Chinese Communist Party (organization)",
+   "China (country)",
+   "Chinese Communist Party (person)"
+  ],
+  "article_id": "5b0ad501e21775e9134c9fdd2377974cb23dd61da0526b6539823e8ae74ea5b6"
+ },
+ {
+  "id": "cf4a6a951b32fae970c94a71",
+  "event_type": "InvestmentProject",
+  "trigger": "builds",
+  "participants": [
+   "Mugur Zlotea (person)",
+   "University of Bucharest (organization)",
+   "Bucharest Vice-Rector Mugur Zlotea (person)",
+   "China (country)",
+   "University (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "4312b6a01ac15dcdf0c91aee278f233e93a0d354204333a9b860049547ab72a4"
+ },
+ {
+  "id": "a2f5388d06debbfb8a9833d0",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Romania (country)",
+   "China (country)",
+   "Dan-Horia Maxim (person)",
+   "Romania (organization)",
+   "People’s Republic of China (location)",
+   "People’s Republic (person)"
+  ],
+  "article_id": "a504f7068ce801196b008ddd10b8eb55b5911f781cccf940c456e5dd6da61ba1"
+ },
+ {
+  "id": "b50f43cd35ab8ad94849c3eb",
+  "event_type": "InfrastructureProject",
+  "trigger": "energy",
+  "participants": [
+   "Chinese Seal Major Romanian (person)",
+   "Romania (country)",
+   "Eurasia Review (person)",
+   "Romanian Energy Acquisition (organization)",
+   "Energy Acquisition (person)",
+   "Eurasia Review (organization)",
+   "China (country)"
+  ],
+  "article_id": "827ba00f35f07ada78f55f966bb248854579b126693ce2543722b8e273029b2f"
+ },
+ {
+  "id": "80b36971cfea04875a22bd5a",
+  "event_type": "EducationCooperation",
+  "trigger": "education",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "7e9b3595927fe9c2d7e314bd",
+  "event_type": "PolicyStatement",
+  "trigger": "states",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "1fcfe0512b3ac9e6caff53c451d200cdac87bdd6f07c006b6afe9f76698bcea0"
+ },
+ {
+  "id": "b41d630591da77f99b5c1899",
+  "event_type": "CompanyActivity",
+  "trigger": "operate",
+  "participants": [
+   "Beijing Capital International Airport (organization)",
+   "Beijing (location)",
+   "Beijing Capital International Airport (person)"
+  ],
+  "article_id": "f3e770fa353bd726426c07ffdbdeed27a900279d91c4427910a6e75ff21d4676"
+ },
+ {
+  "id": "04f599e485eb7a8077af8a7c",
+  "event_type": "InvestmentProject",
+  "trigger": "finance",
+  "participants": [
+   "International Finance (person)",
+   "International Finance _ Finance _ CICC (organization)",
+   "CICC (organization)"
+  ],
+  "article_id": "c2a94cf68fb8e3bcdecc53d4a46283430f744222cb8429db7b69fd906ef5abd0"
+ },
+ {
+  "id": "fd7b33c80d1c58e642194692",
+  "event_type": "EducationCooperation",
+  "trigger": "education",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "f14069c4051651a62fd0e51a",
+  "event_type": "CulturalExchange",
+  "trigger": "cultural",
+  "participants": [
+   "Warring States Period (person)",
+   "BC (organization)",
+   "Warring States Period (organization)",
+   "Han Dynasty (person)",
+   "Han Dynasty (organization)",
+   "AD (organization)"
+  ],
+  "article_id": "2ac795a57316a34f07ebdacca42cf032069d2c81f88f82ef7e0b6d9d9997f3b6"
+ },
+ {
+  "id": "d43193a3e8c89c3040b5ce01",
+  "event_type": "InvestmentProject",
+  "trigger": "investment",
+  "participants": [
+   "Romania (country)",
+   "European Commission (organization)",
+   "PV (organization)",
+   "China (country)",
+   "PV Tech (person)"
+  ],
+  "article_id": "c3a58eca2c6364a05104c12a1c381968dd8e2ab3b35524dea4a9b50c08fc424f"
+ },
+ {
+  "id": "5d65a3082cc7d7b38217efe3",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Romania (country)",
+   "Putin (person)"
+  ],
+  "article_id": "be1134043a7da36c1f4584653cccc1a5dbced6a9584bfbc5994d8a521aaf58df"
+ },
+ {
+  "id": "1b2d73c99b7062dd050fbc75",
+  "event_type": "CulturalExchange",
+  "trigger": "cultural",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "Romania (country)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "4badadb359d6e53be000bdf4",
+  "event_type": "TradeAgreement",
+  "trigger": "deal",
+  "participants": [
+   "Barbu (location)"
+  ],
+  "article_id": "cdb694ba7160d3748af3dee59988bc262658496ca88bdfc1779d3d8171be5c59"
+ },
+ {
+  "id": "9bc51eab1cdd85bd2458f5c6",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "CCIB (organization)"
+  ],
+  "article_id": "303b7c185e10adbb2d6adb625ecdb59001296c1c7e1038d8b9707aecc48881f7"
+ },
+ {
+  "id": "07d728dcc600b0cfed4d31e2",
+  "event_type": "InfrastructureProject",
+  "trigger": "energy",
+  "participants": [
+   "China (country)"
+  ],
+  "article_id": "7e2cd81c708821284e9450b6ea83d230a1a2ef608aa000ba9a96977a894b9970"
+ },
+ {
+  "id": "989b386e9928a643d3d13615",
+  "event_type": "InfrastructureProject",
+  "trigger": "infrastructure",
+  "participants": [
+   "Constanța (location)",
+   "Constanța (organization)"
+  ],
+  "article_id": "0dfa30403945d799f1f30bf9097ada46f5ccd6ede650800760620c745eff55cb"
+ },
+ {
+  "id": "8126ba47b3644ee504c71a3d",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "Fabius Kiszely (person)",
+   "Hunedoara (location)"
+  ],
+  "article_id": "93e841d54392af814fbfcd7825b427519aeab990b4f87108ddfbec394d8cd356"
+ },
+ {
+  "id": "421310a59802d71d227a7423",
+  "event_type": "CompanyActivity",
+  "trigger": "operate",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "303b7c185e10adbb2d6adb625ecdb59001296c1c7e1038d8b9707aecc48881f7"
+ },
+ {
+  "id": "6add14deeb91aa2646d58631",
+  "event_type": "InfrastructureProject",
+  "trigger": "port",
+  "participants": [
+   "NATO (organization)",
+   "Aegis Ashore (organization)",
+   "Romania (country)",
+   "Romanian Defense Ministry (organization)",
+   "NATO's Aegis Ashore (person)",
+   "Deveselu (person)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "e5850a4be4cff5880e05c022",
+  "event_type": "InvestmentProject",
+  "trigger": "funds",
+  "participants": [
+   "Maria Grapini (person)",
+   "Confucius Institutes (organization)",
+   "Chinese Communist Party (organization)",
+   "China (country)",
+   "Chinese Communist Party (person)",
+   "European Parliament (organization)"
+  ],
+  "article_id": "1fcfe0512b3ac9e6caff53c451d200cdac87bdd6f07c006b6afe9f76698bcea0"
+ },
+ {
+  "id": "486657de72f02c72c6bdbd57",
+  "event_type": "CompanyActivity",
+  "trigger": "opened",
+  "participants": [],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "7ce8a9e145c14bec8da6686d",
+  "event_type": "CompanyActivity",
+  "trigger": "opened",
+  "participants": [
+   "Chinese Cultural Center (person)",
+   "China Tourism Fair (person)",
+   "China (country)",
+   "Chinese Cultural Center (organization)",
+   "Bucharest (location)"
+  ],
+  "article_id": "22684cc90265f4c61347145c45b3fa7c65d23f5f63fb983337ceccbba8e781d0"
+ },
+ {
+  "id": "9c6608b70f7e546563a50054",
+  "event_type": "TechnologyCooperation",
+  "trigger": "ai",
+  "participants": [
+   "China (country)",
+   "AI (organization)"
+  ],
+  "article_id": "d9a020a8c8ec3f198661a4410b55f8b0d19e78bbf790c32c10bd9835d0c88651"
+ },
+ {
+  "id": "3962f11fb7b4d00d360ffb50",
+  "event_type": "SanctionOrRestriction",
+  "trigger": "banning",
+  "participants": [
+   "Taiwan (location)"
+  ],
+  "article_id": "da8c4fbaa3e3ee9401d2e2718be3cbd3b99916e12dfee7ca618ff962cc4efca7"
+ },
+ {
+  "id": "4c5d4d91d58ae798381f348e",
+  "event_type": "CompanyActivity",
+  "trigger": "opens",
+  "participants": [
+   "Bank (organization)",
+   "Romania (country)",
+   "Bank of China (organization)",
+   "China (country)"
+  ],
+  "article_id": "1fcfe0512b3ac9e6caff53c451d200cdac87bdd6f07c006b6afe9f76698bcea0"
+ },
+ {
+  "id": "5dbb1c5db1cd593b3d9e031b",
+  "event_type": "PolicyStatement",
+  "trigger": "said",
+  "participants": [
+   "People's Republic (person)",
+   "China (country)",
+   "People's Republic of China (location)"
+  ],
+  "article_id": "b4e402390ab8c6a18127eb1e0afa1b5bc718e5398be26605a6f83868ebefe0e9"
+ },
+ {
+  "id": "e686679c2a2b8c422c6e8517",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "meets",
+  "participants": [
+   "General Inspectorate for Emergency Situations (organization)",
+   "Dahua (person)",
+   "Hikvision (organization)",
+   "Emergency Situations (person)",
+   "Romania (country)",
+   "General Inspectorate (person)",
+   "RFE (organization)",
+   "RL (organization)",
+   "RFE/RL (organization)"
+  ],
+  "article_id": "e7ed158ce44e3e5dc1c8c8066d8f59c685212941ae012809926cbffebacafb56"
+ },
+ {
+  "id": "e8235ee0290dc8dbb8a509ed",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "visit",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "11cee8bb33b4cfeeb5c1b0f14723d8e593ee15d6a20e6bf49cb4b72c0e5e6b31"
+ },
+ {
+  "id": "cc9c6ea889f46bbb76f4bf4c",
+  "event_type": "DiplomaticMeeting",
+  "trigger": "meeting",
+  "participants": [
+   "Fu (person)",
+   "UN (organization)",
+   "UN Security Council (organization)"
+  ],
+  "article_id": "77b4db0c6014c366436d71c9dd4157a21a742829da6b2bf1abf14e240d80c3e1"
+ },
+ {
+  "id": "2d59291ad65cd37d04731df1",
+  "event_type": "TradeAgreement",
+  "trigger": "agreed",
+  "participants": [
+   "Romania (country)"
+  ],
+  "article_id": "26133d0731a3ae87999656639d5a0c6e2d2516c95882e01e4582c6dd74e8860d"
+ }
+]

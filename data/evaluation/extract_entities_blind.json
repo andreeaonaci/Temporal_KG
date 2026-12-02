@@ -1,0 +1,502 @@
+[
+ {
+  "id": "e7bdb8d3de47a64f8867c967",
+  "sentence_a": "The Titulescu European Foundation is willing to play an active role and make more efforts to promote the development of Romania-China relations and Europe-China relations.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "e6de192d4fbbc735333efec9",
+  "sentence_a": "Air China to launch Beijing-Bucharest-Zagreb flights Sept 4 | Southeast Europe Products News - SeeNews\nJuly 2 (SeeNews) - Chinese flag carrier Air China will launch regular flights from Beijing via the Romanian capital Bucharest to the Croatian capital Zagreb as of September 4, its flight schedule showed.",
+  "sentence_b": "“Bucharest” → location"
+ },
+ {
+  "id": "9f392df3535cfe9d5b8edecf",
+  "sentence_a": "Conclusion\nWhile there is no reason to think Chinese interest in Romania will wane, Romania is not prioritizing its relationship with China.",
+  "sentence_b": "“Conclusion\nWhile” → person (normalised: Conclusion While)"
+ },
+ {
+  "id": "6afb9ecdd66da2686a39765f",
+  "sentence_a": "Romania approves the transfer of shares of Kazakhstan’s state oil and gas company to a Chinese private enterprise",
+  "sentence_b": "“Kazakhstan” → location"
+ },
+ {
+  "id": "ef9aa44d567d7c2232795ec4",
+  "sentence_a": "The 2025 Asian Women’s Junior Handball Championship winners put on a strong performance, backed by Haruhi Sano’s 10 goals and Hana Osaki’s 10 saves.",
+  "sentence_b": "“Hana Osaki” → organization"
+ },
+ {
+  "id": "e2913f4b1f289b59bd0dbb51",
+  "sentence_a": "While Teniță is an anomaly among Romanian MPs in speaking out on Taiwan, he balks at the suggestion that his standpoint is controversial.",
+  "sentence_b": "“While Teniță” → person"
+ },
+ {
+  "id": "f155c2f02ff8716113c78558",
+  "sentence_a": "Liu Chunfeng, Director of the Overseas Chinese Affairs Office in Beijing, visited the Embassy in Romania to promote cooperation",
+  "sentence_b": "“Beijing” → location"
+ },
+ {
+  "id": "05545af3556dfe8eaf727213",
+  "sentence_a": "Conclusion\nWhile there is no reason to think Chinese interest in Romania will wane, Romania is not prioritizing its relationship with China.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "f86d4b25f83955b9f11fc73c",
+  "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+  "sentence_b": "“Huawei” → organization"
+ },
+ {
+  "id": "ab13a9fc32bcdc4e6e53bb22",
+  "sentence_a": "Since the IHF Women’s Youth World Championship was introduced in 2006, only the Republic of Korea has reached the semi-finals as a non-European nation.",
+  "sentence_b": "“IHF” → organization"
+ },
+ {
+  "id": "a8f50fb3890614c8110b335a",
+  "sentence_a": "Saudi FM Discusses Regional Updates with Counterparts from China, India, Indonesia and Romania - Qatar news agency\nSaudi FM Discusses Regional Updates with Counterparts from China, India, Indonesia and Romania\nRiyadh, March 04 (QNA) -",
+  "sentence_b": "“QNA” → organization"
+ },
+ {
+  "id": "177955944af6449d67b912b5",
+  "sentence_a": "The CWA said that in addition to torrential rain in southern Taiwan yesterday, mountainous areas in central and southeastern Taiwan also saw heavy rainfall, while northern and northeastern mountain areas were hit by short-duration downpours amid intense afternoon thunderstorms.",
+  "sentence_b": "“Taiwan” → location"
+ },
+ {
+  "id": "129e4f392b9a5a3ee2809b3b",
+  "sentence_a": "Bucharest connected to Beijing through direct flights starting in September - Romania Insider\nBucharest connected to Beijing through direct flights starting in September\nRomanians will be able to travel directly to the People’s Republic of China starting on September 4, after the official inauguration of the air route between Beijing and Bucharest, operated by Air China, according to an official press release published on Tuesday, August 11.",
+  "sentence_b": "“Air China” → organization"
+ },
+ {
+  "id": "87c5a2696079cb8dfd07f510",
+  "sentence_a": "Romania's Winners, Finas sign BESS MoU with China's Sieyuan Electric - SeeNews\nMarch 12 (SeeNews) - Romanian investment companies Winners Holding Investments and Finas Group said on Thursday that they have signed a memorandum of understanding (MoU) with Chinese electrical equipment and energy solutions company Sieyuan Electric Co for the development of energy storage projects in Romania.",
+  "sentence_b": "“Romanian” → country (normalised: Romania)"
+ },
+ {
+  "id": "c0ee9f24bbe3ec59df2e841c",
+  "sentence_a": "China is willing to work with friendly people from all walks of life in Romania to carry forward the traditional friendship between the two countries, promote the steady and long-term development of the China-Romania comprehensive friendly cooperative partnership in the new era, jointly safeguard the fruits of the victory in World War II, and promote the building of a more just and reasonable global governance system.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "c2a8dda6582fa1b5f48e3b0c",
+  "sentence_a": "Fabius Kiszely, prefect of Hunedoara, said that DHS, the largest bicycle manufacturer in the country, not only promoted the development of the local economy, but also made important contributions to deepening friendship between the two countries.",
+  "sentence_b": "“Hunedoara” → location"
+ },
+ {
+  "id": "0d89d16ea1f1d41689b1925f",
+  "sentence_a": "If Romania executes on copper refining and secures real rare earth throughput, it strengthens EU strategic autonomy.",
+  "sentence_b": "“If Romania” → person"
+ },
+ {
+  "id": "f74650f7ee1611ae2e92bd1a",
+  "sentence_a": "The 2025 China Tourism Fair opened on Friday at the Chinese Cultural Center in Bucharest, bringing together more than 100 representatives from China and Romania's tourism, culture and education sectors.",
+  "sentence_b": "“Chinese” → country (normalised: China)"
+ },
+ {
+  "id": "0d9038d3228905a7c38287bf",
+  "sentence_a": "The Ambassador of Finland to China Jarno SyrjÃ¤lÃ¤ also attended the event.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "7e8ab501d05047804fb27f16",
+  "sentence_a": "The conflict over supremacy in the South China Sea and its estimated 11 billion barrels of untapped oil and 190 trillion cubic feet of natural gas dates back to the 1970s.",
+  "sentence_b": "“South China Sea” → location"
+ },
+ {
+  "id": "071568f129cc8ad2bcefc7e4",
+  "sentence_a": "Pick 5\nConnectrade\nTradle\nAbout\nAbout the OEC\nBlog\nPress\nSupport\nSupport\nFAQ\nMethods\nContact Us\nStore\nMerchandise\nData Insights\nData Insights\nPricing\nSign",
+  "sentence_b": "“Insights\nData Insights\nPricing” → person (normalised: Insights Data Insights Pricing)"
+ },
+ {
+  "id": "f7f582f70489581f23d46af5",
+  "sentence_a": "Beyond these hypotheticals, China uses its Confucius Institutes in Romania to build a small group of elites who are familiar with its language and culture but who are essentially apolitical and show little concern for human rights and democracy6 in China.",
+  "sentence_b": "“Confucius Institutes” → organization"
+ },
+ {
+  "id": "30bf55d4c0114cf8c6b3d327",
+  "sentence_a": "Growing Taiwan-Romania Interactions\nTo address such frustrations, the Bratislava office called on Damov to help establish the Association for the Promotion of Economic and Cultural Exchanges with Taiwan (ROTA).",
+  "sentence_b": "“Damov” → person"
+ },
+ {
+  "id": "9655b0d4742ed05f60f1949a",
+  "sentence_a": "Air China to launch new route to Romania and Croatia - China Daily\nAir China to launch new route to Romania and Croatia\nAir China will launch a passenger service connecting Beijing with Bucharest, Romania, and Zagreb, Croatia, on Sept 4, expanding its network in Central and Eastern Europe, the airline said on Tuesday.",
+  "sentence_b": "“Beijing” → location"
+ },
+ {
+  "id": "d25b8af58017cf816a87eb5f",
+  "sentence_a": "They are featured in a group photo alongside the Chinese president, the Russian president, Vladimir Putin, and the North Korean leader, Kim Jong Un.\nViorica Dăncilă is a former leader of the Social Democratic Party (PSD) and served as PM from January 2018 to November 2019.",
+  "sentence_b": "“Vladimir Putin” → person"
+ },
+ {
+  "id": "a49b994f85b9a48e181843e0",
+  "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation - idcpc.org.cn\nSun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\n            \n            \n                \n                    2025.09.02\n                 /\n                Source: \n                        \n                     \n                 \n                \n                \n                \n                \n            \n            Beijing, September 2nd—Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+  "sentence_b": "“Sun Haiyan Meets” → person"
+ },
+ {
+  "id": "606338b7eea246bd61d6196c",
+  "sentence_a": "TikTok investigated for suspected election interference in Romania - South China Morning Post\nEuropean Commission investigates TikTok for suspected election interference in Romania\nAllegations include ‘recommender systems’ being open to manipulation and influencers not making clear they were paid to promote candidate\nEfforts to elect a new president in the EU and Nato member were derailed amid allegations of “aggressive hybrid action” by Russia to hijack the first round of voting in November.",
+  "sentence_b": "“Romania - South” → location"
+ },
+ {
+  "id": "4ca048f2e1fe8381e214da22",
+  "sentence_a": "The Chinese Communist Party has sought to cultivate well-known politicians, including former prime ministers Adrian Năstase, Victor Ponta, and Viorica Dancilă, all members of the PSD, and Emil Boc, now a member of the center-right National Liberal Party9 ; former foreign ministers Theodor Meleșcanu10 and Adrian Severin, both PSD[v]",
+  "sentence_b": "“Viorica Dancilă” → person"
+ },
+ {
+  "id": "9e69c2e6911f705b13832f34",
+  "sentence_a": "Led by Liliana Gogová, Kristína Görögová and Laura Kurňavová, they gradually closed the gap and went into the break only two goals behind, keeping the battle for fifth place wide open.",
+  "sentence_b": "“Laura Kurňavová” → person"
+ },
+ {
+  "id": "736dcd0508bf25a2c93b80d8",
+  "sentence_a": "A year later, Iohannis signed a bill into law that effectively banned Huawei (華為) and other Chinese telecom firms from investing in Romania’s 5G network.",
+  "sentence_b": "“Chinese” → country (normalised: China)"
+ },
+ {
+  "id": "65300cd2520a63e3eeea8ad6",
+  "sentence_a": "Meta linked the operation to an operation tracked as Storm-2035, an Iranian influence network known for using generative AI to craft politically motivated posts.",
+  "sentence_b": "“AI” → organization"
+ },
+ {
+  "id": "86a683b006c2dfe89666f934",
+  "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nStudents from the University of Bucharest perform during the opening ceremony of an exhibition titled \"Splendid Attire -- Chinese Ethnic Costumes\" in Bucharest, Romania, Nov. 11, 2025.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "05db12ce07b49d5cbb25dcc5",
+  "sentence_a": "Despite the heavy use of AI in generating posts across the groups, the CAG apparently has devout Romanian members.",
+  "sentence_b": "“CAG” → organization"
+ },
+ {
+  "id": "b7453d9c33f28420db892bfe",
+  "sentence_a": "His Global Development Initiative, Global Security Initiative, Global Civilization Initiative and Global Governance Initiative, along with his efforts and determination to help build a community with a shared future for humanity are ideas that deserve special attention.",
+  "sentence_b": "“Global Development Initiative” → organization"
+ },
+ {
+  "id": "2e5a566851cc8c1d6842d593",
+  "sentence_a": "Healy, the expert from IPVM, said that while keeping cameras on a closed network may provide extra security, \"the extensive list of vulnerabilities\" documented in Hikvision and Dahua makes them more susceptible to hacks by organized crime groups, nonstate actors, and groups associated with rival governments.",
+  "sentence_b": "“Dahua” → person"
+ },
+ {
+  "id": "cc5b645b6561a45da876a51d",
+  "sentence_a": "President Xi sends congratulatory message to Romania's President-elect Nicusor Dan - news.cgtn.com\n<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxPbjZmVGRjaHNuVmd2VThkUGItbG8zdmxsd2drV0lXM0JOazBsbzJqc2g0eTM4RDFRODV2V2VRY3JkeWZKaFd3VTdIbkIxUkNPWlRRNXlQUXVFYkhXT1RQcEZDSHVyTGxvRUIzS3Jqc3pUMEwzNU9hRjFWbGtnYjdOZUdjT0h2bmY2UUlsUnBtUk9CajluLTFMRC1yTTkxWGhsNkJYMU9ZME81Vmh5anpBQ3A4QjJsVWZ2Q0MyaTF30gHIAUFVX3lxTE5kUTdoWk9lY2RNQnhvY21fYkxwZUtqYWQtUngyVW8tRTFaaFkwMFZMbWVoMjhLWThPNlkwMWVfeHRfVFY4U1BfS0RvM21CSnpYUDdjbHo0S3ZLZ1p3MzdOVDNEeHRUNWdzZXEtQ2Iydm1LQUVHRWdUSHZSeUlWUThhQW5pOFdPRTNLb3lYX1Q4a1hmRm82bTc3UjJqTVowWERoUDZxcmNnNjhsOTBEcTF6SW1RYzFYSHdNV2dNcVhwSHByM2swUlU2?oc=5\" target=\"_blank\">President",
+  "sentence_b": "“Romania's President-elect Nicusor Dan” → person"
+ },
+ {
+  "id": "ff1e2b5f42659ea349c5da30",
+  "sentence_a": "Makita Shifts US-Bound Power Tool Production from China to Romania - The Romania Journal\n<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcEhjSVg3R3dFUS0xTmc3a2x0QTBJMWlvWFAtYkZvVmVjaGJrTVpTdUZJM0JiTGduRk5UQWRkM0VjclFVc283RnhkTlhvN1YzNFFoc1doZFpObllWZVlRTWJXTlEyeWVvbmVvbWl0VDJuVzNlY1UxRjE5ZVEtaTNsZERWVlNmbHF1QXcyNjk4czc1VmYtdjZOZkxPVC1KZnJCa0otd3pLYVMxQdIBrwFBVV95cUxQM0hEY3E4Q3RGRjdnTnJNQVNfMXMzcUFpdXhuRThya2FmZ0hXS1RuMmhIc09ELVpBTW9MNTZ4VlpLUlZYX1JIdURrbmhocjdDN1lZUEo4akljQ2s5YXJCMFVIb2pOOUJhajh2cTBHUTZFbjR3eEhJMFNlZU5mbzFUMWdHMEZhTHl3SVg4Y09fUnlvdGl2WFNybUtRN3MxMllGaEg4OHRhVF9jUFFkdGxN?oc=5\" target=\"_blank\">Makita Shifts US-Bound Power Tool Production from China to Romania</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The",
+  "sentence_b": "“US” → location"
+ },
+ {
+  "id": "36d1e47ac85a9994c70d4305",
+  "sentence_a": "The team behind FaceU and\nSRI Group Expands B2C with NUOTIE Models\nShenzhen, Guangdong Province, China, August 26, 2026 —\nWealth Tax Information Resource Now Available at Family Enterprise USA Action; Monitors State & Federal ‘Savings Penalty Tax’ Proposals\nFamily Enterprise USA Action Creates Online Resource To\nUnderwood Law Firm Addresses the Legal Challenges of Forced Property Sales in California Co-Ownership Disputes\nCo-owner disagreements can arise when financial circums",
+  "sentence_b": "“Forced Property Sales” → person"
+ },
+ {
+  "id": "8f1ea3f2313d3d50030f54e3",
+  "sentence_a": "Papandreou congratulated China on the successful holding of the events and appreciated the Global Governance Initiative proposed by General Secretary Xi Jinping.",
+  "sentence_b": "“General Secretary Xi Jinping” → person"
+ },
+ {
+  "id": "ae3473e3c21f1e1a475b50a1",
+  "sentence_a": "It is supported by Dezan Shira & Associates, a pan-Asia, multi-disciplinary professional services firm that assists foreign investors throughout Asia, including through offices in Beijing, Tianjin, Dalian, Qingdao, Shanghai, Hangzhou, Ningbo, Suzhou, Guangzhou, Haikou, Zhongshan, Shenzhen, and Hong Kong in China.",
+  "sentence_b": "“Shenzhen” → location"
+ },
+ {
+  "id": "c074075b1944c9a5094a29a9",
+  "sentence_a": "A huge shock was on the cards after the first half between the last two hosts of the IHF Women’s Youth World Championship, as the People’s Republic of China took a seven-goal lead against Romania.",
+  "sentence_b": "“People’s Republic” → person"
+ },
+ {
+  "id": "536ef575d5c48f82f7395664",
+  "sentence_a": "Estonia, Romania, Korea off to strong starts at Division 1B - IIHF",
+  "sentence_b": "“IIHF” → organization"
+ },
+ {
+  "id": "f5e8520937617bbb20aa85d1",
+  "sentence_a": "Tainan had experienced continuous rain since Friday night, with Yongkang District (永康) recording more than 132mm of rainfall in three hours and Rende District (仁德) nearly 100mm over the same period, the CWA said.",
+  "sentence_b": "“Rende District” → person"
+ },
+ {
+  "id": "5728223871ce4cc55b6887ff",
+  "sentence_a": "A seemingly mundane purchase by the Romanian military on January 16 for Chinese-made surveillance equipment could have far-reaching national-security implications.",
+  "sentence_b": "“Romanian” → country (normalised: Romania)"
+ },
+ {
+  "id": "dab29cfea091d76b8695aa7e",
+  "sentence_a": "■\nA staff member talks with visitors at the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "9201b44c724415d35206b0c8",
+  "sentence_a": "Now Norway will be challenged by Japan, and with a win, they will have a good chance of finishing top of the group.",
+  "sentence_b": "“Now Norway” → person"
+ },
+ {
+  "id": "b944dbe0b6ff3181465b7a1f",
+  "sentence_a": "\"\nChinese Ambassador Jiang Yu who spoke highly of the time-honored Sino-Romanian friendship, calling on both sides to cherish and safeguard this relationship.",
+  "sentence_b": "“Chinese Ambassador Jiang Yu” → person"
+ },
+ {
+  "id": "1c23dfc22210717064240300",
+  "sentence_a": "“The billion-dollar motorway leading Montenegro to nowhere,” Euronews, May 28, 2021, https://www.euronews.com/my-europe/2021/05/07/the-billion-dollar-motorway-leading-montenegro-to-nowhere [↩]\n- Mugur Zlotea et al., “Chinese communities in Romania” in “China Watch: Chinese communities in Romania, Bulgaria and Ukraine”, EFOR Expert Forum, Oct 2021.https://docs.google.com/viewerng/viewer?url=https://expertforum.ro/wp-content/uploads/2021/10/China-Watch-Chinese-communities-in-Romania-Bulgaria-and-Ukraine.pdf&hl=en [↩]\n- In Origins of Totalitarianism, Hannah Arendt argues that European continental empires were pulled towards authoritarianism and ultimately Fascism in a way in which the colonial empires were not.",
+  "sentence_b": "“EFOR Expert Forum” → organization"
+ },
+ {
+  "id": "240060f6cc2261e426347c57",
+  "sentence_a": "The team behind FaceU and\nSRI Group Expands B2C with NUOTIE Models\nShenzhen, Guangdong Province, China, August 26, 2026 —\nWealth Tax Information Resource Now Available at Family Enterprise USA Action; Monitors State & Federal ‘Savings Penalty Tax’ Proposals\nFamily Enterprise USA Action Creates Online Resource To\nUnderwood Law Firm Addresses the Legal Challenges of Forced Property Sales in California Co-Ownership Disputes\nCo-owner disagreements can arise when financial circums",
+  "sentence_b": "“Creates Online Resource To” → person"
+ },
+ {
+  "id": "34838a01f357bcb6f7b41999",
+  "sentence_a": "And the United States isn’t fighting China alone; it is urging its allies to look through the same lens.",
+  "sentence_b": "“United States” → location"
+ },
+ {
+  "id": "28d3dcb930c9c305019f8fa2",
+  "sentence_a": "At that time, the court found that Beijing's sovereignty claims over the South China Sea had no basis under international law.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "e681052348451c5951f45a66",
+  "sentence_a": "According to the National Bank of Romania, total Chinese FDI stands at approximately US$1.2 billion, ranking China as the 20th largest investor in the country.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "d9960daf41916092b934ae56",
+  "sentence_a": "Moldova to have new ambassadors to Romania, Ukraine, France, China - Moldpres\n<a href=\"https://news.google.com/rss/articles/CBMiogFBVV95cUxQSjhXa0tuWkFReUIxeWlwNDV3SEhmNU9mU1EtQzZtcTFCa3B3R1hIdllEa3NTc1NkYk5GZ3NDZGpIVVNldkc5OE1tU2RwOUplMG9peTNYT2tsdldqQVk0UnVhU01EZVJxVkotWjV2SVhSN2JnWHNHcW1KckFtRGhMZHJmbVRlSlk2R01mdDJpYVhoakY0ME5TbDNZcEZIZWRKdEE?oc=5\" target=\"_blank\">Moldova to have new ambassadors to Romania, Ukraine, France, China</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Moldpres</font>",
+  "sentence_b": "“Ukraine” → location"
+ },
+ {
+  "id": "a11cba80057c6ed76c03f27a",
+  "sentence_a": "autorizatÄ care urmeazÄ sÄ devinÄ funcÅ£ionalÄ pÃ¢nÄ la finalul acestui an”\n• ”LucrÄm deja la noua Strategie a pieÅ£ei de capital, care va stabili urmÄtoarea etapÄ de dezvoltare”\nEvoluÅ£ia foarte bunÄ a Bursei de Valori BucureÅti din ultimul an este Åi rezultatul unui ecosistem care funcÅ£ioneazÄ mai bine, Ã®n care mÄsurile de modernizare Åi dezvoltare a infrastructurii adoptate de ASF au avut un rol important, afirmÄ vicepreÅedintele AutoritÄÅ£ii de Supraveghere FinanciarÄ, Gabriel-Ioan AvrÄmescu, cu prilejul prezentÄrii bilanÅ£ului primului sÄu an de mandat.",
+  "sentence_b": "“pieÅ£ei de capital” → organization"
+ },
+ {
+  "id": "8c0b6895cee85ae5d895e93e",
+  "sentence_a": "“China’s Influence in Southeastern, Central, and Eastern Europe: Vulnerabilities and Resilience in Four Countries,” Carnegie Endowment for International Peace, October 13, 2021, https://carnegieendowment.org/files/202110-Brattberg_et_al_EuropeChina_final.pdf",
+  "sentence_b": "“Southeastern” → location"
+ },
+ {
+  "id": "c218072a709e6f9dee638788",
+  "sentence_a": "Ion Cristoiu: A Romanian journalist from China who carefully follows everything interesting that happens, not only in China, but also in Romania and in the World",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "27001e045b99a2ff02e9e035",
+  "sentence_a": "Oversight Committee Releases Biden Family Influence Peddling Timeline - House.gov\nOversight Committee Releases Biden Family Influence Peddling Timeline\nWASHINGTON—The House Committee on Oversight and Accountability today released a timeline of the Biden family’s influence peddling schemes.",
+  "sentence_b": "“Biden” → person"
+ },
+ {
+  "id": "f9a695f825222763d5801197",
+  "sentence_a": "Anadolu: Shares of the Chinese robot manufacturer Unitree rose 460% at its debut on the Shanghai stock exchange\n<p>The shares of the Chinese company Unitree Robotics registered an advance of 460% compared to the price of the initial public offering on the first day of trading on the Shanghai Stock Exchange, Anadolu news agency reports.",
+  "sentence_b": "“Anadolu” → organization"
+ },
+ {
+  "id": "4cb44698d5c72ae20be4c900",
+  "sentence_a": "Group A\n16:15 CST — India v France\n18:30 CST — Egypt v Sweden\nGroup B\n11:45 CST — Paraguay v Austria\n14:00 CST — Serbia v Angola\nGroup C\n16:15 CST — Canada v Germany\n18:30 CST — Romania v Brazil\nGroup D\n11:45 CST — Türkiye v Spain\n14:00 CST — Republic of Korea v Argentina\nGroup E\n16:15 CST — Algeria v Denmark\n18:30 CST — People’s Republic of China v Guinea\nGroup F\n11:45 CST — United States of America v Montenegro\n14:00 CST — Czech Republic v Iceland\nGroup G\n11:45 CST — Tunisia v Hungary\n14:00 CST — Poland v Chinese Taipei\nGroup H\n16:15 CST — Faroe Islands v Croatia\n18:30 CST — Japan v Norway\n14:00 CST Republic of Korea v Argentina\nThe Republic of Korea reached the podium of the IHF Women’s Junior World Championship nine times, but they have failed to finish in the top 10 since 2018.",
+  "sentence_b": "“Faroe Islands” → person"
+ },
+ {
+  "id": "5900c05eaf6d1633803f18e7",
+  "sentence_a": "Alexandru Anghelus, a cybersecurity expert and founder of the consultancy Pro Defense, told RFE/RL that all surveillance equipment is subject to security risks, not just Chinese brands.",
+  "sentence_b": "“RFE/RL” → organization"
+ },
+ {
+  "id": "3f6795dca490400c2dffd9d3",
+  "sentence_a": "Feature : Chinese - funded enterprise marks its 20th founding anniversary in Romania - Xinhua\nby Chen Jin\nDEVA, Sept. 13 (Xinhua) --",
+  "sentence_b": "“Chen Jin\nDEVA” → person (normalised: Chen Jin DEVA)"
+ },
+ {
+  "id": "18b9b5d66e55ada9c88a747d",
+  "sentence_a": "CPC official :  Belt and Road Initiative is essential to our future unity",
+  "sentence_b": "“Road Initiative” → person"
+ },
+ {
+  "id": "40ec3d98a505204d980b6a49",
+  "sentence_a": "The three-day fair, co-hosted by the Chinese Cultural Center in Bucharest and Romania's National Association of Travel Agencies, features 17 booths from the cultural and tourism sectors.",
+  "sentence_b": "“Bucharest” → location"
+ },
+ {
+  "id": "38d99b998b69854b57f06c8f",
+  "sentence_a": "Romania, China sign memorandum on agri-food exports - Romania Insider\nRomania, China sign memorandum on agri-food exports\nRomanian agriculture minister Florin Barbu, currently on a visit to China, signed a protocol on cooperation in the field of agriculture with counterpart Han Jun on Tuesday, March 17.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "ef768f34972723f79f1dddb1",
+  "sentence_a": "China's Pan Zhanle joins David Popovici for training camp in Romania - Agerpres\n<a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxNNDdnWEgzUjRPRmRpeE1yZ2xwV3FONm9JOGdyNVJFNXIxVDdZT0ktX0Zkb0ZYaHFhR1NtVF9PeXZLTGVqeUNhNnBvMEM2X2NxZThnc2dtamNjWWRnUEJIX0Q4RkI5T3EwWDdmMEhYa1Uya0NMdFo0bW5ac0JQR00xOXpwWEkxeXZZQnd6Yk9mamY2cUZsUjNYMlFaczAzVkJUOHhkRGpKQkotR1ptbGNmUmNRajdNZk0?oc=5\" target=\"_blank\">China's Pan Zhanle joins David Popovici for training camp in Romania</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Agerpres</font>",
+  "sentence_b": "“target=\"_blank\">China” → location"
+ },
+ {
+  "id": "1b454f21725fe8c6c461af58",
+  "sentence_a": "The rare earth minerals sector has drawn significant attention this year, playing a key role in the U.S.-China trade tensions.",
+  "sentence_b": "“U.S.-China” → organization"
+ },
+ {
+  "id": "c2cc7e23b3da2a4a5d1a0576",
+  "sentence_a": "“With respect to 5G, [China] cannot be our partner,” Orban told RFE/RL’s Romanian Service in an interview published on November 1.\nU.S. Ambassador to Romania Adrian Zuckerman has repeatedly warned about the security risks posed by Huawei as the United States presses its allies to block Huawei from wireless, high-speed networks, saying the company’s equipment could be used by China for spying purposes.",
+  "sentence_b": "“Romania Adrian Zuckerman” → person"
+ },
+ {
+  "id": "319820b6c8bc865fb2cde209",
+  "sentence_a": "After graduating from the University of Bucharest, she remained hopeful.",
+  "sentence_b": "“University” → organization"
+ },
+ {
+  "id": "ab4b62261fa21684bd3346d8",
+  "sentence_a": "Romania signs joint statement led by US rejecting China’s claims in South China Sea - Romania Insider\nRomania signs joint statement led by US rejecting China’s claims in South China Sea\nRomania and 14 other countries, including the United States, Japan, and the Philippines, signed a joint statement published on Saturday, July 11, rejecting China’s sovereignty claims over the South China Sea.",
+  "sentence_b": "“Philippines” → location"
+ },
+ {
+  "id": "5c277a3f3fc16474d978397d",
+  "sentence_a": "Without written authorization from China Daily, such content shall not be republished or used in any form.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "2ec001449ecf3caa3bccf67e",
+  "sentence_a": "The Titulescu European Foundation is willing to play an active role and make more efforts to promote the development of Romania-China relations and Europe-China relations.",
+  "sentence_b": "“Titulescu European Foundation” → organization"
+ },
+ {
+  "id": "c6ec0df9971b2b120d725be2",
+  "sentence_a": "Red warnings for extreme heat have been issued in Poland, Hungary, Romania, Croatia, Bosnia and Herzegovina, Serbia and Slovakia.",
+  "sentence_b": "“Slovakia” → location"
+ },
+ {
+  "id": "5cd019cd6376a12b5af17234",
+  "sentence_a": "Earlier in May, Romania’s Interior Ministry said a group active in Europe since at least 2022 launched a new disinformation campaign aimed at the second round of the Romanian presidential election.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "33ebe4a2425b006977eaf19e",
+  "sentence_a": "Red warnings for extreme heat have been issued in Poland, Hungary, Romania, Croatia, Bosnia and Herzegovina, Serbia and Slovakia.",
+  "sentence_b": "“Hungary” → location"
+ },
+ {
+  "id": "77067e6b7f82aa54398a1f6f",
+  "sentence_a": "It was a game of cat and mouse, with both sides boasting a 60% shooting efficiency, but Korea had double the number of turnovers in the match, which eventually proved to be their downfall, as well as missing five penalties.",
+  "sentence_b": "“Korea” → location"
+ },
+ {
+  "id": "a869c9bc21f5828a9bee7e69",
+  "sentence_a": "Even Victor Ponta, the ex-prime minister who supported closer ties to China and facilitated Chinese investments in Romania, asserted that if Romania has to choose, it should take the side of the United States and the EU.",
+  "sentence_b": "“United States” → person"
+ },
+ {
+  "id": "612b5d055bec46993e793662",
+  "sentence_a": "The legislators also rejected claims that the city had become a haven for fugitives following the suspension of extradition treaties with several Western countries, including the United Kingdom, in 2020.",
+  "sentence_b": "“United Kingdom” → person"
+ },
+ {
+  "id": "075221d6606508dc0b6db51f",
+  "sentence_a": "He said, China is willing to work with Europe to advocate the correct historical view of World War II, resolutely safeguard the fruits of the victory in World War II, and advance the reform of the global governance system.",
+  "sentence_b": "“Europe” → location"
+ },
+ {
+  "id": "c5367a23a74943123f243b9e",
+  "sentence_a": "Liu Yunshan pays official goodwill visit to Romania _ Current Affairs Channel _ Guangming.com",
+  "sentence_b": "“Current Affairs Channel” → organization"
+ },
+ {
+  "id": "060bf7b239944a90717ff31f",
+  "sentence_a": "Watch: New adventures in Romania, Finland & China with JourneyCam International - RTE.ie\nJourneyCam International, the award-winning travel documentary series created for and featuring adventurous young people, takes off again on RTÉ Player.",
+  "sentence_b": "“RTE” → organization"
+ },
+ {
+  "id": "dfb97c626d453023e4367368",
+  "sentence_a": "Romania vs Canada | China 2026 | © IHF - IHF\n<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQcDZmTHNKZVN6WlZDYzROWDdzWFlpQ0tmM0VOZ2R5TjV4b3NDUUxONVYtaHAyMk42WlJ3Vm5sYjBLcTlQNUZsc09KVlpRUzc1U0RTWmtlQXNwUFhrTWdNdU5FS0ZDQWRMUXQzZ3k0MlZsNVJyVnpUNWszT2Y4ZTgwdzJR?oc=5\" target=\"_blank\">Romania vs Canada | China 2026 | © IHF</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">IHF</font>",
+  "sentence_b": "“IHF” → organization"
+ },
+ {
+  "id": "5b38e3d5d233eff350cae4ac",
+  "sentence_a": "autorizatÄ care urmeazÄ sÄ devinÄ funcÅ£ionalÄ pÃ¢nÄ la finalul acestui an”\n• ”LucrÄm deja la noua Strategie a pieÅ£ei de capital, care va stabili urmÄtoarea etapÄ de dezvoltare”\nEvoluÅ£ia foarte bunÄ a Bursei de Valori BucureÅti din ultimul an este Åi rezultatul unui ecosistem care funcÅ£ioneazÄ mai bine, Ã®n care mÄsurile de modernizare Åi dezvoltare a infrastructurii adoptate de ASF au avut un rol important, afirmÄ vicepreÅedintele AutoritÄÅ£ii de Supraveghere FinanciarÄ, Gabriel-Ioan AvrÄmescu, cu prilejul prezentÄrii bilanÅ£ului primului sÄu an de mandat.",
+  "sentence_b": "“urmÄtoarea etapÄ de dezvoltare” → organization"
+ },
+ {
+  "id": "1efa6e7ec5586de1b4b87439",
+  "sentence_a": "For instance, the Chinese company Chint Group, in collaboration with Intec Energy Solutions, is developing Romania’s largest solar power plant, as part of a broader initiative to establish multiple solar power projects across Romania since 2022.",
+  "sentence_b": "“Chinese” → country (normalised: China)"
+ },
+ {
+  "id": "4bf227b6944e317185a56388",
+  "sentence_a": "“Romania reveals the limits of China’s reach in Europe,” Politico, March 3, 2021, https://www.politico.eu/article/romania-recoils-from-china-aggressive-diplomacy/ [↩]\n- Mugur Zlotea et al., “Chinese communities in Romania” in “China Watch Chinese communities in Romania, Bulgaria and Ukraine,” EFOR , Oct 2021, https://docs.google.com/viewerng/viewer?url=https://expertforum.ro/wp-content/uploads/2021/10/China-Watch-Chinese-communities-in-Romania-Bulgaria-and-Ukraine.pdf&hl=en [↩]\n- Hajdu et al., ”GLOBSEC Vulnerability Index 2021: Romania,” GLOBSEC, November 2021, https://www.globsec.org/wp-content/uploads/2021/11/Vulnerability-Index_Romania.pdf [↩]\n- Technically citizens of China that have dual citizenship should also be considered, but these are few in numbers and limited in influence.",
+  "sentence_b": "“GLOBSEC Vulnerability Index” → person"
+ },
+ {
+  "id": "617f335926bef04cab59dd2d",
+  "sentence_a": "Following defeats against Switzerland and Slovakia, China and Hungary entered their final match at the 2026 IHF Women’s Youth World Championship with seventh place at stake.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "5a80a95e784668b29adf4ca8",
+  "sentence_a": "The 23:21 victory secured Denmark top spot in Group B and a place in the main round, taking the Republic of Korea through with them, while Czechia were left to continue their campaign in the President's Cup.",
+  "sentence_b": "“Denmark” → location"
+ },
+ {
+  "id": "982fa077aaf6b56593c6430b",
+  "sentence_a": "Anadolu: Shares of the Chinese robot manufacturer Unitree rose 460% at its debut on the Shanghai stock exchange\n<p>The shares of the Chinese company Unitree Robotics registered an advance of 460% compared to the price of the initial public offering on the first day of trading on the Shanghai Stock Exchange, Anadolu news agency reports.",
+  "sentence_b": "“Shanghai Stock Exchange” → person"
+ },
+ {
+  "id": "88bbfd9773718c5b4ee4216e",
+  "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nAlin Burcea, president of Romania's National Association of Travel Agencies, speaks at the opening ceremony of the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+  "sentence_b": "“Romania's National Association” → person"
+ },
+ {
+  "id": "4563d317cfea3d22c9421f41",
+  "sentence_a": "(Photo by Cristian Cristel/Xinhua)\nCosmin Corendea, head of the Romania-China Friendship Group in parliament, speaks at the opening ceremony of the 2025 China Tourism Fair in Bucharest, Romania, Oct. 10, 2025.",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "789698f6b6e57659c4cbca19",
+  "sentence_a": "Barbu emphasized the cleanliness of Romanian product labels as a key factor in China's decision.",
+  "sentence_b": "“Romanian” → country (normalised: Romania)"
+ },
+ {
+  "id": "4038e8ca94ebebe951302698",
+  "sentence_a": "Romania vs Poland | China 2026 | © IHF - IHF\n<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQUVdaME5uQkFOYk01TW9rNzBleHZkT1VPcW1DWXJfV3YzUHM5MEw0ZW5SS0pLQWFsLXR2V1YxMW5lS0lXZkpyU2FVQUVocVJwb0ZOV2ZFcFFPbHVNLUdkNG1XSjVIS3g1MHc1VnFQVl9jckNscElVOTdUNnZmSDZhaHV3?oc=5\" target=\"_blank\">Romania vs Poland | China 2026 |",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "88d9d9744236b6301780c891",
+  "sentence_a": "A translator's mission\nIn 2013, the Confucius Institute at the University of Bucharest was established through a partnership with China University of Political Science and Law.",
+  "sentence_b": "“University” → organization"
+ },
+ {
+  "id": "0a479d47e6bd08eac77c8a4a",
+  "sentence_a": "Big Words, Real Projects\nRomania’s Energy Minister Bogdan Ivan (opens in a new tab) told Antena 3 that Bucharest aims to anchor refining capacity at home, rather than exporting raw materials and reimporting higher-value products.",
+  "sentence_b": "“Big Words” → organization"
+ },
+ {
+  "id": "2ccd8718fc175f97da253c46",
+  "sentence_a": "Sun Haiyan Meets with Adrian Nastase, Former Prime Minister of Romania and President of Titulescu European Foundation\nBeijing, September 2nd (IDCPC) — Sun Haiyan, Vice-minister of the International Department of the CPC Central Committee, met here today with Adrian Nastase, former Prime Minister of Romania and President of Titulescu European Foundation.",
+  "sentence_b": "“Titulescu European Foundation” → organization"
+ },
+ {
+  "id": "621fa9a204b2f0124647f346",
+  "sentence_a": "During the exchange, student representatives from Russia and China took part in cultural showcases, themed seminars, and interactive discussions, gaining deeper insight into each other’s history, traditions, and social development.",
+  "sentence_b": "“China” → country"
+ },
+ {
+  "id": "2f1ac0848ea9c7aea170987c",
+  "sentence_a": "The director of the Overseas Chinese Affairs Office in Beijing supports the Romanian players in the Water Cube Cup (picture) - China Overseas Chinese Network",
+  "sentence_b": "“Romanian” → country (normalised: Romania)"
+ },
+ {
+  "id": "7fb880afa4561bedf0a189fd",
+  "sentence_a": "The goal is to establish global standards and reduce dependence on Chinese technologies.</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Informat.ro</font>",
+  "sentence_b": "“Chinese” → country (normalised: China)"
+ },
+ {
+  "id": "f5d1308de48ae2fa7735290e",
+  "sentence_a": "The ministry also confirmed that China had sent invitations via Romania’s embassy to current Romanian officials, but Bucharest had declined to participate – partly because Putin was planning to attend.",
+  "sentence_b": "“Romanian” → country (normalised: Romania)"
+ },
+ {
+  "id": "79b48196626de2e1a8fd7386",
+  "sentence_a": "The Republic of Moldova has four new ambassadors to Romania, Ukraine, France and China - cotidianul.md\n<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWklKUmxsQ0RiLXE5Nk5PSkt1M0dxU0lQWW1WNVhySEFka1plYnJvenU4VmU1SjRPNC03ejRHVld0ZDlHUV9qcEp3UzhpWDFjSE5ERVBqd3NQMkh6NURLV3pwQVQwenB2bFNDV0JhczJTMXlWRENmcVhCVU81T05JcVlDMUdWak82WGt5NjN1MFY3QXlwYWI0N24zUlFLNFM1Q0xKbjRXcWhtdmJaZ1NxMGhiRnZOX0FyaFIw?oc=5\" target=\"_blank\">The Republic of Moldova has four new ambassadors to Romania, Ukraine, France and China</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">cotidianul.md</font>",
+  "sentence_b": "“Romania” → country"
+ },
+ {
+  "id": "3050f250d3b0bb308742748d",
+  "sentence_a": "The previous day, Zafirov and his delegation met with Sun Haiyan, Vice-Minister of the International Department of the CPC Central Committee (IDCPC).",
+  "sentence_b": "“International Department of the CPC Central Committee” → organization"
+ }
+]

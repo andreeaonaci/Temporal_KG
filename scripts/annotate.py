@@ -53,6 +53,39 @@ TASKS = {
         "(12 vs. 2 injured; signed vs. collapsed; confirmed vs. denied), answer Contradiction. "
         "Full rules and examples: data/evaluation/GUIDELINES.md.",
     },
+    "extract_event": {
+        "key": "verdict", "box": ["Sentence", "Extracted event"],
+        "question": "Is the extracted event correct for this sentence?",
+        "options": [("Correct", "correct"), ("Wrong event type", "wrong_type"),
+                    ("Not an event (nothing of this kind is reported)", "not_event"),
+                    ("Event right, participants wrong", "wrong_participants"), ("Unsure", None)],
+        "guide": "Correct: the sentence reports an occurrence of this type and the listed participants take part in it "
+        "(missing minor participants are fine). Wrong event type: something happens, but of another type. Not an event: "
+        "the trigger word does not report an occurrence here. Participants wrong: the type is right but the listed "
+        "participants are not the ones involved.",
+    },
+    "extract_time": {
+        "key": "verdict", "box": ["Sentence", "Extracted time"],
+        "question": "Is the normalised value of this time expression correct?",
+        "options": [("Correct", "correct"), ("Wrong value", "wrong_value"),
+                    ("Not a time expression", "not_time"), ("Unsure", None)],
+        "guide": "The publication date of the article is shown as the anchor: relative expressions (last week, Friday) "
+        "should resolve against it. 'unresolved' is correct only when the text gives no way to resolve it.",
+    },
+    "extract_entity": {
+        "key": "verdict", "box": ["Sentence", "Extracted entity"],
+        "question": "Is the highlighted mention a correct entity of the given type?",
+        "options": [("Correct", "correct"), ("Wrong type", "wrong_type"),
+                    ("Not an entity / wrong span", "not_entity"), ("Unsure", None)],
+        "guide": "Correct: the text names this entity and the type (person, organisation, location, country) is right.",
+    },
+    "lifecycle_state": {
+        "key": "state", "box": ["Sentence", "Event type"],
+        "question": "Which stage of the event does this sentence report?",
+        "options": [],  # per item: the states of its event type, plus 'none of these' and Unsure
+        "guide": "Choose the stage the sentence reports for this event (e.g. signed, held, announced). 'None of these' "
+        "when it reports no stage of this event type.",
+    },
     "relation_review": {
         "key": "relation",
         "question": "Same story with a different aspect (one says something, the other reports an action), or a different story?",
@@ -75,7 +108,9 @@ TASKS = {
     },
 }
 POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
-             "relation_pool": "relation", "relation_review": "relation_review"}
+             "relation_pool": "relation", "relation_pool2": "relation", "relation_review": "relation_review",
+             "extract_events": "extract_event", "extract_times": "extract_time",
+             "extract_entities": "extract_entity", "lifecycle_states": "lifecycle_state"}
 FAST_SECONDS = 3.0  # an answer faster than this is kept but marked, see label_pairs.py history
 
 
@@ -99,7 +134,8 @@ def load_units(pairs_path: Path, annotator: str) -> list[dict]:
     for p in json.loads(pairs_path.read_text(encoding="utf-8")):
         key = tuple(sorted((p["sentence_a"].strip(), p["sentence_b"].strip())))
         unit = units.setdefault(key, {"ids": [], "a": readable(p["sentence_a"]), "b": readable(p["sentence_b"]),
-                                       "date_a": p.get("date_a"), "date_b": p.get("date_b")})
+                                       "date_a": p.get("date_a"), "date_b": p.get("date_b"),
+                                       "choices": p.get("choices")})
         unit["ids"].append(p["id"])
     out = list(units.values())
     random.Random(int(hashlib.sha256(annotator.encode()).hexdigest(), 16)).shuffle(out)
@@ -167,10 +203,10 @@ function render(){const done=S.units.filter(u=>u.done).length;
  if(pos>=S.units.length){c.innerHTML='<p class="done">All pairs labelled. Thank you! The file is saved: '+esc(S.out)+'</p>';return}
  const u=S.units[pos],d=(x)=>x?' <span class="muted">('+esc(x)+')</span>':'';
  c.innerHTML='<p class="q">'+esc(S.question)+'</p>'+
-  '<div class="s"><b>A'+(S.dates?d(u.date_a):'')+'</b>'+esc(u.a)+'</div>'+
-  '<div class="s"><b>B'+(S.dates?d(u.date_b):'')+'</b>'+esc(u.b)+'</div>'+
+  '<div class="s"><b>'+esc(S.box[0])+(S.dates?d(u.date_a):'')+'</b>'+esc(u.a)+'</div>'+
+  '<div class="s"><b>'+esc(S.box[1])+(S.dates?d(u.date_b):'')+'</b>'+esc(u.b)+'</div>'+
   (u.note?'<p class="muted"><b>Earlier answers:</b> '+esc(u.note)+'</p>':'')+
-  '<div class="opts">'+S.options.map((o,i)=>'<button data-i="'+i+'"'+(u.value_index===i?' style="border-color:var(--accent)"':'')+'><kbd>'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div>'+
+  '<div class="opts">'+(u.options||S.options).map((o,i)=>'<button data-i="'+i+'"'+(u.value_index===i?' style="border-color:var(--accent)"':'')+'><kbd>'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div>'+
   '<p class="muted">Pair '+(pos+1)+' of '+S.units.length+(u.done?' (already labelled, choose again to change)':'')+'</p>';
  c.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));shown=performance.now();}
 async function answer(i){const u=S.units[pos];const r=await fetch('/label',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -179,13 +215,18 @@ async function answer(i){const u=S.units[pos];const r=await fetch('/label',{meth
  u.done=true;u.value_index=i;pos=S.units.findIndex((x,k)=>k>pos&&!x.done);if(pos<0)pos=S.units.findIndex(x=>!x.done);if(pos<0)pos=S.units.length;render();}
 document.addEventListener('keydown',e=>{if(!S||e.target.tagName==='INPUT')return;
  if(e.key==='Backspace'){e.preventDefault();pos=Math.max(0,Math.min(pos,S.units.length)-1);render();return}
- const n=parseInt(e.key,10);if(n>=1&&n<=S.options.length&&pos<S.units.length)answer(n-1);});
+ const n=parseInt(e.key,10);if(pos<S.units.length&&n>=1&&n<=(S.units[pos].options||S.options).length)answer(n-1);});
 load();
 </script></body></html>"""
 
 
+def unit_options(u: dict, task: dict) -> list[tuple]:
+    if u.get("choices"):
+        return [(c.replace("_", " "), c) for c in u["choices"]] + [("None of these", "none"), ("Unsure", None)]
+    return task["options"]
+
+
 def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
-    values = [v for _, v in task["options"]]
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # quiet console
@@ -206,12 +247,15 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
                 for u in units:
                     item = store.by_id.get(u["ids"][0])
                     done = item is not None and task["key"] in item
+                    values = [v for _, v in unit_options(u, task)]
                     state.append({"uid": u["uid"], "a": u["a"], "b": u["b"], "date_a": u["date_a"],
+                                  "options": [label for label, _ in unit_options(u, task)],
                                   "date_b": u["date_b"], "done": done, "note": u.get("note"),
                                   "value_index": values.index(item[task["key"]]) if done else None})
                 body = {"title": title, "question": task["question"], "guide": task["guide"],
                         "options": [label for label, _ in task["options"]], "units": state,
-                        "dates": show_dates, "out": str(store.path.relative_to(ROOT))}
+                        "dates": show_dates, "out": str(store.path.relative_to(ROOT)),
+                        "box": task.get("box", ["A", "B"])}
                 return self._send(200, json.dumps(body).encode(), "application/json")
             self._send(404, b"not found", "text/plain")
 
@@ -221,7 +265,7 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
             try:
                 req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0))
                 unit = units[int(req["uid"])]
-                value = values[int(req["option"])]
+                value = [v for _, v in unit_options(unit, task)][int(req["option"])]
                 store.save(unit["ids"], task["key"], value, float(req.get("seconds", 0)), unit.get("extra"))
             except (ValueError, KeyError, IndexError, TypeError) as exc:
                 return self._send(400, f"bad request: {exc}".encode(), "text/plain")
@@ -238,9 +282,9 @@ def first_pass(path: Path, key: str) -> dict:
 
 def prepare_adjudication(units: list[dict], store: Store, task: dict, names: list[str], labels: list[dict]) -> list[dict]:
     """Keep agreed pairs as they are; return only the pairs the two annotators disagree on."""
-    shown = {v: label for label, v in task["options"]}
     todo = []
     for u in units:
+        shown = {v: label for label, v in unit_options(u, task)}
         la, lb = (lab.get(u["ids"][0]) for lab in labels)
         extra = {"source": "agreement" if la == lb and la is not None else "adjudication", names[0]: la, names[1]: lb}
         if extra["source"] == "agreement":

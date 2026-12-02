@@ -1,0 +1,667 @@
+[
+ {
+  "id": "2c0011a4864d9269b0059f46",
+  "text": "tomorrow",
+  "normalized": "2026-04-30",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-04-29"
+ },
+ {
+  "id": "5e0bace097f39478d3157fe7",
+  "text": "January 1, 2025",
+  "normalized": "2025-01-01",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2025-01-24"
+ },
+ {
+  "id": "434e04d49af49ccb331fbbb2",
+  "text": "for 10 years",
+  "normalized": "P10Y",
+  "kind": "duration",
+  "resolved": true,
+  "anchor_date": "2024-01-10"
+ },
+ {
+  "id": "4506234e18accf318b43528b",
+  "text": "from Singapore but married to a Romanian man and living in Spain",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-01-28"
+ },
+ {
+  "id": "3545883a31c234fc720995b8",
+  "text": "December 5, 2021",
+  "normalized": "2021-12-05",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "418fdef0040bcca4ad060eff",
+  "text": "December 8, 2021",
+  "normalized": "2021-12-08",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "18a4a4a35234dd69acabbaa0",
+  "text": "May 5, 2023",
+  "normalized": "2023-05-05",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2024-01-10"
+ },
+ {
+  "id": "c96dc8017e4c44423d3a81c7",
+  "text": "Today",
+  "normalized": "2019-11-01",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2019-11-01"
+ },
+ {
+  "id": "0dcd242a0ecfb84d68e15a8f",
+  "text": "between Romania and China",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-01-30"
+ },
+ {
+  "id": "58f9df224a3b4c59029b7c18",
+  "text": "from the cultural and tourism sectors",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "6ed91bec25ed5d4d31c4e920",
+  "text": "from China and Romania share their experience at the 2025 China Tourism Fair in Bucharest",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "b82c8541e67d7cac75d13956",
+  "text": "yesterday",
+  "normalized": "2026-02-12",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "8508eaa6b4e5472354364e6c",
+  "text": "October 13, 2021",
+  "normalized": "2021-10-13",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "4b72eff6ebbbe906ad52cef8",
+  "text": "from 2015 to 2017",
+  "normalized": {
+   "start": "2015",
+   "end": "2017"
+  },
+  "kind": "interval",
+  "resolved": true,
+  "anchor_date": "2023-07-18"
+ },
+ {
+  "id": "c4454f68c96df0137f89079a",
+  "text": "last month",
+  "normalized": {
+   "start": "2026-07-01",
+   "end": "2026-07"
+  },
+  "kind": "relative_interval",
+  "resolved": true,
+  "anchor_date": "2026-08-24"
+ },
+ {
+  "id": "5f6a0c7c9c3219e9810fddf7",
+  "text": "March 3, 2021",
+  "normalized": "2021-03-03",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "dc14cff3055e324b8fe7bfe5",
+  "text": "from around the world focused on issues related to China’s ascendancy",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-01-20"
+ },
+ {
+  "id": "eaa8f1c755e2467b9ae901e0",
+  "text": "October 13, 2021",
+  "normalized": "2021-10-13",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "8ac26d7c901d6080c5a75a27",
+  "text": "10 since 2018",
+  "normalized": "unresolved",
+  "kind": null,
+  "resolved": false,
+  "anchor_date": "2026-06-24"
+ },
+ {
+  "id": "51e22aa40eebdd23a287d29a",
+  "text": "from Romania led by Romanian Senator and Inter-Parliamentary Alliance on China co-chair Cristian Ghinea",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "acac8b0ae083677a1a43556f",
+  "text": "Today",
+  "normalized": "2026-03-13",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-03-13"
+ },
+ {
+  "id": "5878a4235b9197c4a79aad20",
+  "text": "from China to Romania - Romania Insider",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-11-07"
+ },
+ {
+  "id": "340822db03b70b77ce796d95",
+  "text": "between Romania and China were signed for heat-treated poultry meat",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-04-01"
+ },
+ {
+  "id": "194b1d7f969f2249e7b1ab71",
+  "text": "July 9, 2026",
+  "normalized": "2026-07-09",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2026-07-08"
+ },
+ {
+  "id": "e323bfa28cc3174ae05bd615",
+  "text": "between China and Romania continues to grow significantly",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-01-24"
+ },
+ {
+  "id": "b78d19c2200e392d36525cfe",
+  "text": "between China and the Philippines",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-07-12"
+ },
+ {
+  "id": "66e6862ea644dd4fca09e837",
+  "text": "between Romania and Taiwan are steadily growing",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2024-01-10"
+ },
+ {
+  "id": "7b741068c0a2a0ac13610584",
+  "text": "between July 10 and 21",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-07-20"
+ },
+ {
+  "id": "e3418d63999832d0f4727571",
+  "text": "today",
+  "normalized": "2026-01-30",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-01-30"
+ },
+ {
+  "id": "39c6dfdc3346a9989c866f21",
+  "text": "November 30, 2021",
+  "normalized": "2021-11-30",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "e620c03cd363bcef1100d049",
+  "text": "from generation to generation",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2019-09-13"
+ },
+ {
+  "id": "3d9ddc33ec42e0b1b9b3b80f",
+  "text": "between delegations and ministers have reinforced relations and increased business between the two countries recently",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "2576230091cccb391a317eff",
+  "text": "until 1996",
+  "normalized": {
+   "end": "1996"
+  },
+  "kind": "deadline",
+  "resolved": true,
+  "anchor_date": "2025-08-06"
+ },
+ {
+  "id": "8654d4e3f5d3881198d7c2f3",
+  "text": "between CCIR and the China Council for the Promotion of International Trade (CCPIT)",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-01-24"
+ },
+ {
+  "id": "4a9120324ee799d86dd4363b",
+  "text": "today",
+  "normalized": "2025-09-18",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2025-09-18"
+ },
+ {
+  "id": "23a6f2b5559074d2b83103e7",
+  "text": "Last week",
+  "normalized": {
+   "start": "2026-03-09",
+   "end": "2026-03-15"
+  },
+  "kind": "relative_interval",
+  "resolved": true,
+  "anchor_date": "2026-03-17"
+ },
+ {
+  "id": "c5de78e553eba29c8ebda7f0",
+  "text": "from Galway take the JourneyCam to Oradea to visit their grandparents",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-05-17"
+ },
+ {
+  "id": "8ae73ce6632bc71721c1654c",
+  "text": "from the cultural and tourism sectors",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "75644753ac395c7fa188bb0a",
+  "text": "from China and Romania's tourism",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "4fc0c438529b265b45c52b43",
+  "text": "Today",
+  "normalized": "2026-08-12",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-08-12"
+ },
+ {
+  "id": "052f764b4317d25a0aa6992f",
+  "text": "from China and Romania's tourism",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "4ecf331fd084334b180214f4",
+  "text": "today",
+  "normalized": "2026-05-26",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-05-26"
+ },
+ {
+  "id": "fe810442af14437688c38db3",
+  "text": "today",
+  "normalized": "2026-02-17",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-02-17"
+ },
+ {
+  "id": "c3accefe1c3104c3d476812b",
+  "text": "until 2022",
+  "normalized": {
+   "end": "2022"
+  },
+  "kind": "deadline",
+  "resolved": true,
+  "anchor_date": "2017-08-23"
+ },
+ {
+  "id": "8186c2218a89d70813a8323f",
+  "text": "May 4, 2023",
+  "normalized": "2023-05-04",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2024-01-10"
+ },
+ {
+  "id": "b202e5ecb8e0a593961c032c",
+  "text": "between China and Hungary demonstrates that China and Europe are partners instead of rivals and can fully learn from each other and achieve mutual success",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-09-18"
+ },
+ {
+  "id": "2308acaccdd1e8193cae94f6",
+  "text": "December 9, 2021",
+  "normalized": "2021-12-09",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "5b1f8a5a0611088755f9c895",
+  "text": "din ultimul an este si rezultatul unui ecosistem care functioneaza mai bine&#8221",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-08-26"
+ },
+ {
+  "id": "a038cb6cb236249e48cb4687",
+  "text": "between Romania and China",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-04-01"
+ },
+ {
+  "id": "885940dc63478a60dcb30a60",
+  "text": "between Romania and China are an essential pillar to deepen the very important bilateral relations for Romania",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2019-09-19"
+ },
+ {
+  "id": "02247547e3e2c23ec23f052d",
+  "text": "from China to Ukraine and Romania",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2018-10-17"
+ },
+ {
+  "id": "e2f7857b973947a2461e3677",
+  "text": "August 19, 2021",
+  "normalized": "2021-08-19",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "95de61bee8a1d8a604b32cfa",
+  "text": "between political parties from China and Central and Eastern Europe in 2017  event",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2017-07-17"
+ },
+ {
+  "id": "87d93449e7466a3cffdbd729",
+  "text": "from China and Romania's tourism",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-10-11"
+ },
+ {
+  "id": "99b8ccd640d338a52858aee0",
+  "text": "yesterday",
+  "normalized": "2026-02-12",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "60005567cf8136b0ac37b4ef",
+  "text": "between Bucharest and Beijing",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-05-25"
+ },
+ {
+  "id": "ed1977924cbb4c69b9f4724c",
+  "text": "Tomorrow",
+  "normalized": "2025-12-09",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2025-12-08"
+ },
+ {
+  "id": "afc7c44947e1170549f5d83d",
+  "text": "September 6, 2019",
+  "normalized": "2019-09-06",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "e0060f99409e94bd08ea8036",
+  "text": "between the sides continued to grow",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-06-24"
+ },
+ {
+  "id": "7e049572971c4b53f61e24de",
+  "text": "Last month",
+  "normalized": {
+   "start": "2025-11-01",
+   "end": "2025-11"
+  },
+  "kind": "relative_interval",
+  "resolved": true,
+  "anchor_date": "2025-12-08"
+ },
+ {
+  "id": "3e7fc10423478226bcba495c",
+  "text": "today",
+  "normalized": "2026-02-13",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "926455acfa1cca51768bf911",
+  "text": "next week",
+  "normalized": {
+   "start": "2026-03-16",
+   "end": "2026-03-22"
+  },
+  "kind": "relative_interval",
+  "resolved": true,
+  "anchor_date": "2026-03-12"
+ },
+ {
+  "id": "7c20f0917d93210c9063d206",
+  "text": "December 8, 2021",
+  "normalized": "2021-12-08",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "52501b093fd3d9b145795c0a",
+  "text": "December 10, 2021",
+  "normalized": "2021-12-10",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "cc0a0d4b4abb30bfb8f38ac3",
+  "text": "from selling to it due to security concerns and human rights issues over its role in developing special technology to surveil and track Uyghurs and other minorities in China's Xinjiang Province",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2024-03-07"
+ },
+ {
+  "id": "2f1d3edc3e4b7af6d36d0211",
+  "text": "next week",
+  "normalized": {
+   "start": "2026-03-16",
+   "end": "2026-03-22"
+  },
+  "kind": "relative_interval",
+  "resolved": true,
+  "anchor_date": "2026-03-13"
+ },
+ {
+  "id": "b0adfe7df688d65881b29831",
+  "text": "today",
+  "normalized": "2026-08-12",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-08-12"
+ },
+ {
+  "id": "9af17fc91500a652f206a5d0",
+  "text": "February 17, 2026",
+  "normalized": "2026-02-17",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2026-02-17"
+ },
+ {
+  "id": "8e12ac0773e76bd4a5ddbf48",
+  "text": "from China to Romania",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-11-07"
+ },
+ {
+  "id": "d3e5e87a4549345558e9a314",
+  "text": "From cosy saunas to a magical New Year tradition",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-05-17"
+ },
+ {
+  "id": "3de3088353a0b2b687f723aa",
+  "text": "Today",
+  "normalized": "2026-03-17",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-03-17"
+ },
+ {
+  "id": "ac75950e43fc399fb929889f",
+  "text": "from the People’s Republic of China amounted to USD 2",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2025-09-19"
+ },
+ {
+  "id": "4d781562fb238a8068f5441f",
+  "text": "Today",
+  "normalized": "2026-01-30",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-01-30"
+ },
+ {
+  "id": "6cc0998cabd49db55b12585c",
+  "text": "October 13, 2021",
+  "normalized": "2021-10-13",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "4ab3bc274bf20e25560a3be8",
+  "text": "December 9, 2021",
+  "normalized": "2021-12-09",
+  "kind": "absolute_date",
+  "resolved": true,
+  "anchor_date": "2022-08-17"
+ },
+ {
+  "id": "6c26fd5bd8259a60b4fd45fe",
+  "text": "from Italian entrepreneur Simone Beraudo and G&G SRL",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2026-04-22"
+ },
+ {
+  "id": "2a40dc39f003d13259c762d6",
+  "text": "today",
+  "normalized": "2025-09-03",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2025-09-03"
+ },
+ {
+  "id": "034fef4dd7f80ae4dd811312",
+  "text": "from foreign nationals’ and their related companies",
+  "normalized": "unresolved",
+  "kind": "interval",
+  "resolved": false,
+  "anchor_date": "2023-07-18"
+ },
+ {
+  "id": "ba213e30c18632a2f17f811a",
+  "text": "yesterday",
+  "normalized": "2026-02-12",
+  "kind": "relative_date",
+  "resolved": true,
+  "anchor_date": "2026-02-13"
+ },
+ {
+  "id": "537e8454ac617ad696cd948e",
+  "text": "from January 2018 to November 2019",
+  "normalized": {
+   "start": "2018-01",
+   "end": "2019-11"
+  },
+  "kind": "interval",
+  "resolved": true,
+  "anchor_date": "2025-09-03"
+ }
+]

@@ -1,0 +1,287 @@
+{
+ "annotator": "petrut",
+ "task": "relation",
+ "source": "/home/deea/Temporal_KG/data/evaluation/relation_pool_blind.json",
+ "items": [
+  {
+   "id": "ed6c3af025b60031f4959af5",
+   "relation": "unrelated",
+   "seconds": 86.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:08:09",
+   "contradiction": false
+  },
+  {
+   "id": "3840e462e9037c86fdf6c339",
+   "relation": "consistent",
+   "seconds": 29.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:08:39",
+   "contradiction": false
+  },
+  {
+   "id": "5ed764a9a092b7be707206c6",
+   "relation": "consistent",
+   "seconds": 29.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:08:39",
+   "contradiction": false
+  },
+  {
+   "id": "bbeb82b12e7cbec393ae40a3",
+   "relation": "consistent",
+   "seconds": 35.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:09:14",
+   "contradiction": false
+  },
+  {
+   "id": "261af7289c6baf85261ae0ed",
+   "relation": "contradiction",
+   "seconds": 42.5,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:09:56",
+   "contradiction": true
+  },
+  {
+   "id": "4cdbe11c7bf96af12628daad",
+   "relation": "consistent",
+   "seconds": 60.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:10:57",
+   "contradiction": false
+  },
+  {
+   "id": "d59438dabe65373fb7dd87b4",
+   "relation": "consistent",
+   "seconds": 64.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:11:59",
+   "contradiction": false
+  },
+  {
+   "id": "d6f7ad4b7f029f7e69ae535c",
+   "relation": "unrelated",
+   "seconds": 12.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:12:20",
+   "contradiction": false
+  },
+  {
+   "id": "5e2c2faf846504b72bb81d19",
+   "relation": "unrelated",
+   "seconds": 19.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:12:39",
+   "contradiction": false
+  },
+  {
+   "id": "4768380f6ad5220b66b05fb3",
+   "relation": "evolution",
+   "seconds": 10.3,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:12:51",
+   "contradiction": false
+  },
+  {
+   "id": "f1f617a5f849b1510bc1131b",
+   "relation": "unrelated",
+   "seconds": 18.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:13:08",
+   "contradiction": false
+  },
+  {
+   "id": "bdbe56394a5561a7e846f14f",
+   "relation": "contradiction",
+   "seconds": 26.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:13:34",
+   "contradiction": true
+  },
+  {
+   "id": "f9dcf5b38abce0ca961613f4",
+   "relation": "evolution",
+   "seconds": 19.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:13:56",
+   "contradiction": false
+  },
+  {
+   "id": "410b053c48e6c98015d8b42b",
+   "relation": "unrelated",
+   "seconds": 26.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:14:19",
+   "contradiction": false
+  },
+  {
+   "id": "033a08a6876403aa7fbb0535",
+   "relation": "evolution",
+   "seconds": 33.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:14:53",
+   "contradiction": false
+  },
+  {
+   "id": "ec537e8e512dc36e421d6c81",
+   "relation": "unrelated",
+   "seconds": 19.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:15:13",
+   "contradiction": false
+  },
+  {
+   "id": "8f4c00bfb22f96de1dcef5ec",
+   "relation": "unrelated",
+   "seconds": 31.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:15:45",
+   "contradiction": false
+  },
+  {
+   "id": "cb201302b42d0e2bcec096de",
+   "relation": "unrelated",
+   "seconds": 29.2,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:16:15",
+   "contradiction": false
+  },
+  {
+   "id": "f2a81a4bf3f23cf2baf777fb",
+   "relation": null,
+   "seconds": 66.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:17:18",
+   "contradiction": null
+  },
+  {
+   "id": "e485586be38afdacc6d57de8",
+   "relation": "unrelated",
+   "seconds": 31.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:17:49",
+   "contradiction": false
+  },
+  {
+   "id": "9de02627ee74ed8ca2cca5e1",
+   "relation": "consistent",
+   "seconds": 22.2,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:18:13",
+   "contradiction": false
+  },
+  {
+   "id": "1972e95760168d057fcc6871",
+   "relation": "evolution",
+   "seconds": 62.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:19:16",
+   "contradiction": false
+  },
+  {
+   "id": "76bb4d24324b55efcf871554",
+   "relation": "consistent",
+   "seconds": 21.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:19:35",
+   "contradiction": false
+  },
+  {
+   "id": "9b240bb87e06cbcdfbed0dc5",
+   "relation": "consistent",
+   "seconds": 31.6,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:20:07",
+   "contradiction": false
+  },
+  {
+   "id": "8217e28760f1853a87fb69d0",
+   "relation": "unrelated",
+   "seconds": 12.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:20:22",
+   "contradiction": false
+  },
+  {
+   "id": "01b381d5aa75d4858fb84804",
+   "relation": "unrelated",
+   "seconds": 73.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:21:36",
+   "contradiction": false
+  },
+  {
+   "id": "2d8c136fe99537878cdc2c63",
+   "relation": "consistent",
+   "seconds": 13.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:21:48",
+   "contradiction": false
+  },
+  {
+   "id": "622c62af43739ee4c267ac4a",
+   "relation": "unrelated",
+   "seconds": 5.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:21:53",
+   "contradiction": false
+  },
+  {
+   "id": "a9d0f94662c2054eca72f0a4",
+   "relation": "unrelated",
+   "seconds": 2.8,
+   "fast": true,
+   "labelled_at": "2026-12-03T00:21:55",
+   "contradiction": false
+  },
+  {
+   "id": "566cfadc96de81058f20d7b5",
+   "relation": "unrelated",
+   "seconds": 2.8,
+   "fast": true,
+   "labelled_at": "2026-12-03T00:21:58",
+   "contradiction": false
+  },
+  {
+   "id": "f1afab4b1dad0d22baadf416",
+   "relation": "unrelated",
+   "seconds": 18.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:22:18",
+   "contradiction": false
+  },
+  {
+   "id": "7e8b5c05830b3aa0f35b0217",
+   "relation": "consistent",
+   "seconds": 4.5,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:22:41",
+   "contradiction": false
+  },
+  {
+   "id": "24b37472bc763c6fcf17a131",
+   "relation": "unrelated",
+   "seconds": 1.5,
+   "fast": true,
+   "labelled_at": "2026-12-03T00:23:03",
+   "contradiction": false
+  },
+  {
+   "id": "ed446d0eb365a6624fa7a08c",
+   "relation": "unrelated",
+   "seconds": 5.7,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:23:08",
+   "contradiction": false
+  },
+  {
+   "id": "5f2cca47b6bf09da090b4132",
+   "relation": "unrelated",
+   "seconds": 6.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:23:17",
+   "contradiction": false
+  }
+ ]
+}

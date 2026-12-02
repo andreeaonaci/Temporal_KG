@@ -33,6 +33,12 @@ python scripts/annotate.py --pool mined_pairs --annotator ana
 
 About 470 pairs in total, roughly 3–4 hours per person.
 
+## Reconciliation and LLM judges (guidelines v2)
+
+See `GUIDELINES.md`: the rules both people and LLM judges follow, the worked examples, and the
+procedure (reconcile disagreements with `annotate.py --adjudicate`, re-run the LLM judges with
+`llm_judge_prompt.py`). Pairs used as worked examples are listed in `guideline_example_ids.json`.
+
 ## Scoring
 
 ```bash

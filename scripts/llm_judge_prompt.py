@@ -54,7 +54,9 @@ For EACH item: {QUESTION[task]} Use these annotation guidelines exactly:
 
 Answer true, false, or null (null = Unsure, only when the text does not allow a decision).
 Do NOT read any other file in this repository, do not explore the codebase, and do not try to
-infer expected answers. Judge each item from its two sentences only.
+infer expected answers. Judge each item from its two sentences only. Read and decide every
+pair yourself: do not write code, keyword rules or heuristics that label pairs automatically
+(writing the output file with code is fine).
 
 Write {out} as
 {{"annotator": "llm_{judge}", "task": "{task}", "guidelines": "v2", "items": [{{"id": "...", "{task}": true|false|null}}, ...]}}

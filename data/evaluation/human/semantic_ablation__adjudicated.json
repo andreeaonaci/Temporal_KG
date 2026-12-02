@@ -1,0 +1,1347 @@
+{
+ "annotator": "adjudicated",
+ "task": "same_claim",
+ "source": "/mnt/g/Temporal_KG/data/evaluation/semantic_ablation_blind.json",
+ "items": [
+  {
+   "id": "31f1bca17957845b1fa1115c",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "296b98d0e49dd973f52eea5b",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "881393e8835085b27e20221d",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "28d83955e17beb8116727077",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "99a4bed92ed040a2ca3fa4f5",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "d6ab2c277dd8b0c9f732542f",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "5ca329ce3a14cda560e7d7f8",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "7131baabc5b75e7db8c3cb27",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "46926d194168d3e69ac181ac",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "2c79da4cabd86559e8b3a213",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "c9b02d734e5096203238f8b7",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "1a1b74a988e6f00cc3d7e2fa",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:08",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "a0ebcaaedf829de3752cc1db",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "3d3719f5fec67ca96694bd58",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "d999bb06c35c28012af3a2e2",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "93cb60a5e3eab22bdeef45ae",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "affd07264265370bf402da63",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "428956894855375c3c7f8dfb",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "fc7ad39b117cd052115c8d1a",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "d591f440ffd47e2cb0a2d152",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "1550a9a7b9f751f31f0d4865",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "0b90c1d3eed6c8e20eb42395",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "c8241fef02cc000c2b13974c",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "f4bd873741006e6394c43bb9",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "d28fb3d3040f5fd4a87f5f65",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "f30383570bafcc01a028a39d",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "6cb9947a65c95577b0299554",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "b7ba21bb072bde91d3e7c88c",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "afa7e7e7105983ee29179026",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "99a826e7833b30382379d042",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "d30e10de66080469bb020ca4",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "4033130a64a48c83f552162f",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "1b2e6cc7b8b25982be91df2b",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "1bd6c565f6596832fe9b5617",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "a29b5ca5b3f8fbb11fe264a8",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "510dd2d6c1ed38288998a14f",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "d908c45fad2147447e731f22",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "eb2d2f97b634a5928dfdc738",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "adb8ff6f478a41a0f1224d38",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "b4ea9afe34daf6da1bd0bbec",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "3b641fe682daf8e2820af43c",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "f33f72a3c1e1f02590e7c7ed",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "54d1b759b0b315f7395a8dfe",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "0ac7de90bc0fdb5e96853127",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "12e587a3f93f285949aa41f1",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "624a23d072949be73662d492",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "8cc0fe15fba04ff91d5317f7",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "115734b6533ca88534809265",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "30d31a34a6b231add9c8aae8",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "f47e8683feb5bab10ae9d6b8",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "696548244c290f62e525130a",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "32be5363344071ff2045394f",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "2c1187290fa6b6e92ed167b1",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "1cdf8a7f04eb2dd1f0e6e490",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "bbaf26a5f48bfe50c3cdb13c",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "2ef0e1a107e822f9106f8ce0",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "4104ba4ea460bf2c0bb60260",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "6865d9fd46b89ecfe337cd81",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "5a5f7aa513cd927354d41dcb",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "9d5249394474021c4f500c96",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "62818406192679984c0f354f",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "4b887bb572af6a0f70a9f423",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "745bd4d61d52cac7dd9d7fc5",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "320fd4e74341e4345391c406",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "d577b43681830a281a5d57fd",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "083aa09342d69bcbede7f74b",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "67c18eaf0cf24f72cf4dd837",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "dbe0fa9d054442f77deb6693",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "4740908d21d71981622a6b96",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "5cc27a2e9b93ee195b0d0bd9",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "ddfa58617f49a9fb814f1e15",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "e252d70afd5d26564f15b0bb",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "339e8cd05b53fed2ec0a12bd",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "fc668300116b99686728759a",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "627c669fd16e94be34719d98",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "8fcde23297d4f99f705ee2d8",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "057032a4570ecf2ec77fa8f3",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "c7843f47dcc7fda2feb8edd0",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "3e2a63b6d5bd7e8f3741d5fa",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "0851c9a830f1f399a69ae536",
+   "same_claim": true,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:09",
+   "source": "agreement",
+   "andreea": true,
+   "petrut": true
+  },
+  {
+   "id": "219dc6c22037013c73288a61",
+   "same_claim": false,
+   "seconds": 0.0,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:21:10",
+   "source": "agreement",
+   "andreea": false,
+   "petrut": false
+  },
+  {
+   "id": "6b8f41d15872e048b8719a66",
+   "same_claim": true,
+   "seconds": 29.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:21:48",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "83d7587705ff4cc90fdd1ee7",
+   "same_claim": true,
+   "seconds": 13.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:22:01",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "9f351f7c5523e11e03727d5b",
+   "same_claim": false,
+   "seconds": 37.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:22:39",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "6023a9a5dd631784ae67e7e4",
+   "same_claim": true,
+   "seconds": 18.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:22:58",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "21307864f5b01684f4f3e90c",
+   "same_claim": true,
+   "seconds": 5.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:23:03",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "78799dbc19a6c14d241e3c80",
+   "same_claim": true,
+   "seconds": 15.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:23:19",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "305205edf357f5cba96fbcee",
+   "same_claim": true,
+   "seconds": 11.7,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:23:31",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "b13315533f9b4b35b7f680de",
+   "same_claim": true,
+   "seconds": 9.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:23:57",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "2578f62df4ae1beab0a4f3e0",
+   "same_claim": true,
+   "seconds": 6.9,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:24:04",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "0f327b743bc392f3fbb46211",
+   "same_claim": true,
+   "seconds": 10.2,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:24:14",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "6fc78db0d58bb675ae0ed7db",
+   "same_claim": false,
+   "seconds": 20.0,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:24:34",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "71f26de940acb18f275e617a",
+   "same_claim": true,
+   "seconds": 15.9,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:24:50",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "28ebe46576cb4d5c6e9ae137",
+   "same_claim": true,
+   "seconds": 29.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:25:20",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "8ac6b3dd8a1af3f38a705464",
+   "same_claim": true,
+   "seconds": 6.3,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:25:26",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "360da30ff02aee17d954d50d",
+   "same_claim": true,
+   "seconds": 7.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:25:33",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "1e42fc657e7704e79e853708",
+   "same_claim": true,
+   "seconds": 4.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:25:38",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "9ada6011c904665b8386dee0",
+   "same_claim": true,
+   "seconds": 32.3,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:26:10",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "702d2579ad5d5831763b52b3",
+   "same_claim": false,
+   "seconds": 28.0,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:26:38",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "98f0a3f45364055dbf290159",
+   "same_claim": true,
+   "seconds": 14.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:26:53",
+   "source": "adjudication",
+   "andreea": null,
+   "petrut": true
+  },
+  {
+   "id": "70e4ad0b748914889e000345",
+   "same_claim": false,
+   "seconds": 15.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:27:08",
+   "source": "adjudication",
+   "andreea": null,
+   "petrut": false
+  },
+  {
+   "id": "cadca3983e42b909ab32d778",
+   "same_claim": true,
+   "seconds": 6.1,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:27:14",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "d19ed4a860fdb47e814a3b50",
+   "same_claim": false,
+   "seconds": 9.7,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:27:24",
+   "source": "adjudication",
+   "andreea": null,
+   "petrut": false
+  },
+  {
+   "id": "12ce4ab811b5526ee2996167",
+   "same_claim": true,
+   "seconds": 11.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:27:36",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "93f589ba2f25063f25fbe5a6",
+   "same_claim": false,
+   "seconds": 49.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:28:25",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "22afb0028baac3a416c46e53",
+   "same_claim": true,
+   "seconds": 7.1,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:28:32",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "f48e7a0a28ec94e7c12901ff",
+   "same_claim": true,
+   "seconds": 9.2,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:28:41",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "aeb052db4cb18d3d916c61c6",
+   "same_claim": true,
+   "seconds": 7.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:28:49",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "676792bbd10b2eb65b77e645",
+   "same_claim": true,
+   "seconds": 36.0,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:29:25",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "b0ffdf4cdbf6c65f10a5b784",
+   "same_claim": true,
+   "seconds": 5.7,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:29:31",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "68017c24a81aeb0b8aed4cb6",
+   "same_claim": true,
+   "seconds": 9.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:29:40",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "46a41e12249123896584bc9e",
+   "same_claim": false,
+   "seconds": 21.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:30:02",
+   "source": "adjudication",
+   "andreea": null,
+   "petrut": false
+  },
+  {
+   "id": "5b3a27f08d28e0b0db39ff9d",
+   "same_claim": true,
+   "seconds": 9.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:30:11",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "a1687191fcadefc5d0a5f49a",
+   "same_claim": false,
+   "seconds": 20.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:30:32",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "de96530048d072419ad6ba0d",
+   "same_claim": false,
+   "seconds": 89.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:32:02",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "176f5bc201ed9658eb78fff5",
+   "same_claim": true,
+   "seconds": 15.9,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:32:18",
+   "source": "adjudication",
+   "andreea": null,
+   "petrut": true
+  },
+  {
+   "id": "70cdd81203da44e3bbc6b4d4",
+   "same_claim": true,
+   "seconds": 12.7,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:32:31",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "a8a86474de43865de46d26d9",
+   "same_claim": true,
+   "seconds": 20.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:32:51",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "3cc4e541528a286a9fee9905",
+   "same_claim": true,
+   "seconds": 8.0,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:32:59",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "0a39bed61603f6fd2741f329",
+   "same_claim": true,
+   "seconds": 10.9,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:33:10",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "e2c13e559ac2323d19a1a227",
+   "same_claim": false,
+   "seconds": 13.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:33:24",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "f8e3069783a76a204e24c74a",
+   "same_claim": true,
+   "seconds": 34.1,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:33:58",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "0517f4a172da1f07a245c3d6",
+   "same_claim": true,
+   "seconds": 9.7,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:34:08",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "285c508ec7dace7f4213d380",
+   "same_claim": true,
+   "seconds": 6.2,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:34:14",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "5ee79f5de1e89b725686f55b",
+   "same_claim": true,
+   "seconds": 7.6,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:34:22",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "e85a08645aca02c5ae507033",
+   "same_claim": true,
+   "seconds": 9.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:34:31",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "a719a485cf1951a4d63a6b03",
+   "same_claim": true,
+   "seconds": 5.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:34:36",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "15ae69af10ad5daeb76d656e",
+   "same_claim": true,
+   "seconds": 0.9,
+   "fast": true,
+   "labelled_at": "2026-12-02T23:34:56",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "01884e331b52e432b4abc176",
+   "same_claim": true,
+   "seconds": 16.2,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:35:12",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "eb838bf4b2781e2b4e62a811",
+   "same_claim": false,
+   "seconds": 26.5,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:35:39",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "44de91c36a4981ead80b8720",
+   "same_claim": true,
+   "seconds": 8.2,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:35:47",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "1bdc16de86767d3563851411",
+   "same_claim": true,
+   "seconds": 5.4,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:35:52",
+   "source": "adjudication",
+   "andreea": false,
+   "petrut": true
+  },
+  {
+   "id": "10421d7767dec653c9b10866",
+   "same_claim": true,
+   "seconds": 9.8,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:36:02",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  },
+  {
+   "id": "3c33684b13a23a31ce3424f0",
+   "same_claim": false,
+   "seconds": 21.3,
+   "fast": false,
+   "labelled_at": "2026-12-02T23:36:24",
+   "source": "adjudication",
+   "andreea": true,
+   "petrut": false
+  }
+ ]
+}

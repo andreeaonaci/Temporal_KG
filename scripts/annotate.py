@@ -39,17 +39,19 @@ TASKS = {
         "key": "same_claim",
         "question": "Do A and B report the same real-world claim or event?",
         "options": [("Same claim", True), ("Different", False), ("Unsure", None)],
-        "guide": "Same claim: the same event or statement, possibly in other words, from another outlet, "
-        "or with a different site name at the end. Different: other people, other dates, another "
-        "meeting or event, or unrelated text, even if the wording is similar.",
+        "guide": "Same claim: the same people or organisations doing the same thing at the same time, in any "
+        "wording, from any outlet, with or without a site name at the end. Different: another meeting, date, "
+        "delegation or company, or unrelated text, even if the wording is almost identical. "
+        "Full rules and examples: data/evaluation/GUIDELINES.md.",
     },
     "contradiction": {
         "key": "contradiction",
         "question": "Do A and B contradict each other about the same event?",
         "options": [("Contradiction", True), ("No contradiction", False), ("Unsure", None)],
-        "guide": "Contradiction: both are about the same event and cannot both be true (12 vs. 2 injured; "
-        "signed vs. collapsed; confirmed vs. denied). Not a contradiction: paraphrases, duplicates, "
-        "complementary details, different events, or unrelated text.",
+        "guide": "Step 1: is it the same event (same participants, occasion and time)? If not, answer No "
+        "contradiction, however different the details. Step 2: if it is, can both be true at once? If not "
+        "(12 vs. 2 injured; signed vs. collapsed; confirmed vs. denied), answer Contradiction. "
+        "Full rules and examples: data/evaluation/GUIDELINES.md.",
     },
     "relation": {
         "key": "relation",
@@ -87,10 +89,11 @@ class Store:
             self.data = json.loads(path.read_text(encoding="utf-8"))
         self.by_id = {i["id"]: i for i in self.data["items"]}
 
-    def save(self, ids: list[str], key: str, value, seconds: float) -> None:
+    def save(self, ids: list[str], key: str, value, seconds: float, extra: dict | None = None) -> None:
         for pid in ids:
             item = {"id": pid, key: value, "seconds": round(seconds, 1),
-                    "fast": seconds < FAST_SECONDS, "labelled_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                    "fast": seconds < FAST_SECONDS, "labelled_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                    **(extra or {})}
             if key == "relation":
                 item["contradiction"] = None if value is None else value == "contradiction"
             self.by_id[pid] = item
@@ -139,6 +142,7 @@ function render(){const done=S.units.filter(u=>u.done).length;
  c.innerHTML='<p class="q">'+esc(S.question)+'</p>'+
   '<div class="s"><b>A'+(S.dates?d(u.date_a):'')+'</b>'+esc(u.a)+'</div>'+
   '<div class="s"><b>B'+(S.dates?d(u.date_b):'')+'</b>'+esc(u.b)+'</div>'+
+  (u.note?'<p class="muted"><b>Earlier answers:</b> '+esc(u.note)+'</p>':'')+
   '<div class="opts">'+S.options.map((o,i)=>'<button data-i="'+i+'"'+(u.value_index===i?' style="border-color:var(--accent)"':'')+'><kbd>'+(i+1)+'</kbd>'+esc(o)+'</button>').join('')+'</div>'+
   '<p class="muted">Pair '+(pos+1)+' of '+S.units.length+(u.done?' (already labelled, choose again to change)':'')+'</p>';
  c.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));shown=performance.now();}
@@ -176,7 +180,7 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
                     item = store.by_id.get(u["ids"][0])
                     done = item is not None and task["key"] in item
                     state.append({"uid": u["uid"], "a": u["a"], "b": u["b"], "date_a": u["date_a"],
-                                  "date_b": u["date_b"], "done": done,
+                                  "date_b": u["date_b"], "done": done, "note": u.get("note"),
                                   "value_index": values.index(item[task["key"]]) if done else None})
                 body = {"title": title, "question": task["question"], "guide": task["guide"],
                         "options": [label for label, _ in task["options"]], "units": state,
@@ -191,7 +195,7 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
                 req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0))
                 unit = units[int(req["uid"])]
                 value = values[int(req["option"])]
-                store.save(unit["ids"], task["key"], value, float(req.get("seconds", 0)))
+                store.save(unit["ids"], task["key"], value, float(req.get("seconds", 0)), unit.get("extra"))
             except (ValueError, KeyError, IndexError, TypeError) as exc:
                 return self._send(400, f"bad request: {exc}".encode(), "text/plain")
             self._send(200, b"ok", "text/plain")
@@ -199,15 +203,47 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
     return Handler
 
 
+def first_pass(path: Path, key: str) -> dict:
+    """Each annotator's first, independent answer (a later one-sided re-check is not used)."""
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    return {i["id"]: i.get("first_label", i.get(key)) for i in items}
+
+
+def prepare_adjudication(units: list[dict], store: Store, task: dict, names: list[str], labels: list[dict]) -> list[dict]:
+    """Keep agreed pairs as they are; return only the pairs the two annotators disagree on."""
+    shown = {v: label for label, v in task["options"]}
+    todo = []
+    for u in units:
+        la, lb = (lab.get(u["ids"][0]) for lab in labels)
+        extra = {"source": "agreement" if la == lb and la is not None else "adjudication", names[0]: la, names[1]: lb}
+        if extra["source"] == "agreement":
+            if u["ids"][0] not in store.by_id:
+                store.save(u["ids"], task["key"], la, 0.0, extra)
+            continue
+        u["extra"] = extra
+        u["note"] = f"{names[0]}: {shown.get(la, 'not labelled')}  \u00b7  {names[1]}: {shown.get(lb, 'not labelled')}"
+        todo.append(u)
+    for i, u in enumerate(todo):
+        u["uid"] = i
+    return todo
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--annotator", required=True, help="your short name, e.g. ana (letters, digits, - or _)")
+    ap.add_argument("--annotator", help="your short name, e.g. ana (letters, digits, - or _)")
+    ap.add_argument("--adjudicate", choices=sorted(POOL_TASK), metavar="POOL",
+                    help="reconciliation round: show only the pairs two annotators disagree on")
+    ap.add_argument("--annotators", nargs=2, metavar=("A", "B"), help="with --adjudicate: the two annotators")
     ap.add_argument("--pool", choices=sorted(POOL_TASK), help="one of the released pools in data/evaluation/")
     ap.add_argument("--pairs", type=Path, help="any pairs file instead of --pool")
     ap.add_argument("--task", choices=sorted(TASKS), help="required with --pairs")
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
-    if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", args.annotator):
+    if args.adjudicate:
+        if not args.annotators:
+            ap.error("--adjudicate needs --annotators A B")
+        args.annotator, args.pool = "adjudicated", args.adjudicate
+    if not args.annotator or not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", args.annotator):
         ap.error("--annotator: use letters, digits, '-' or '_' only")
     if bool(args.pool) == bool(args.pairs):
         ap.error("give exactly one of --pool or --pairs")
@@ -223,6 +259,14 @@ def main() -> None:
     units = load_units(pairs, args.annotator)
     store = Store(out, args.annotator, task_name, str(pairs))
     title = f"{name} · {args.annotator}"
+    if args.adjudicate:
+        files = [EVAL / "human" / f"{name}__{n}.json" for n in args.annotators]
+        missing = [str(f.relative_to(ROOT)) for f in files if not f.exists()]
+        if missing:
+            ap.error("no labels yet: " + ", ".join(missing))
+        units = prepare_adjudication(units, store, task, args.annotators,
+                                     [first_pass(f, task["key"]) for f in files])
+        title = f"{name} · reconciliation ({args.annotators[0]} + {args.annotators[1]})"
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, task_name == "relation"))
     done = sum(1 for u in units if u["ids"][0] in store.by_id)
     print(f"{len(units)} pairs ({done} already labelled). Open http://127.0.0.1:{args.port}  (Ctrl-C to stop)")

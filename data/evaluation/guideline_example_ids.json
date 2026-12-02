@@ -1,0 +1,28 @@
+{
+ "note": "Pairs shown as worked examples in GUIDELINES.md; left out when scoring LLM judges that saw them.",
+ "ids": {
+  "nli_ablation": [
+   "cb201302b42d0e2bcec096de",
+   "24b37472bc763c6fcf17a131",
+   "bdbe56394a5561a7e846f14f",
+   "01b381d5aa75d4858fb84804",
+   "2b45ad553d1908513fabf02a",
+   "8f4c00bfb22f96de1dcef5ec",
+   "ed6c3af025b60031f4959af5",
+   "c920d65a76a0943e50cfc57e"
+  ],
+  "semantic_ablation": [
+   "1a1b74a988e6f00cc3d7e2fa",
+   "67c18eaf0cf24f72cf4dd837"
+  ],
+  "mined_pairs": [
+   "c65b7698408591cef9e4e78c",
+   "06d0a5c08f610f23b1838314",
+   "90f1b860644af92ff197c24b",
+   "885bf13e798e06b615410760",
+   "40e03019e4c0fcbdfd8c9978",
+   "7806d5073b8e092ce29698fa",
+   "e78dfe72f3ae26572588e1e2"
+  ]
+ }
+}

@@ -53,6 +53,15 @@ TASKS = {
         "(12 vs. 2 injured; signed vs. collapsed; confirmed vs. denied), answer Contradiction. "
         "Full rules and examples: data/evaluation/GUIDELINES.md.",
     },
+    "relation_review": {
+        "key": "relation",
+        "question": "Same story with a different aspect (one says something, the other reports an action), or a different story?",
+        "options": [("Unrelated: different story", "unrelated"), ("Consistent: same story, different aspect", "consistent"),
+                    ("Unsure: keep for discussion", None)],
+        "guide": "Rule added after reconciliation and applied to every pair labelled Unrelated: if both texts are "
+        "about the same story and can both be true (for instance one is a statement, the other an action), the "
+        "label is Consistent. Unrelated is only for genuinely different stories. See data/evaluation/GUIDELINES.md.",
+    },
     "relation": {
         "key": "relation",
         "question": "How do A and B relate, given their dates?",
@@ -66,7 +75,7 @@ TASKS = {
     },
 }
 POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
-             "relation_pool": "relation"}
+             "relation_pool": "relation", "relation_review": "relation_review"}
 FAST_SECONDS = 3.0  # an answer faster than this is kept but marked, see label_pairs.py history
 
 
@@ -285,7 +294,7 @@ def main() -> None:
         units = prepare_adjudication(units, store, task, args.annotators,
                                      [first_pass(f, task["key"]) for f in files])
         title = f"{name} · reconciliation ({args.annotators[0]} + {args.annotators[1]})"
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, task_name == "relation"))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, task_name.startswith("relation")))
     done = sum(1 for u in units if u["ids"][0] in store.by_id)
     print(f"{len(units)} pairs ({done} already labelled). Open http://127.0.0.1:{args.port}  (Ctrl-C to stop)")
     print(f"Labels are saved to {out.relative_to(ROOT)}")

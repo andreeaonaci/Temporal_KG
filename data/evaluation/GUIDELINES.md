@@ -47,6 +47,11 @@ of the two articles. Pick one:
 - **Consistent**: on reflection, both can be true together.
 - **Unrelated**: on reflection, different stories.
 
+**Rule added after the first reconciliation** (applied to every pair then labelled Unrelated):
+if both texts are about the same story and both can be true, for instance one reports a
+statement and the other an action, the label is **Consistent**. **Unrelated** is only for
+genuinely different stories.
+
 Publication dates are a proxy for when the reported facts hold; use the text when it states a
 different time ("last year", "in 2019").
 

@@ -1,0 +1,175 @@
+{
+ "annotator": "joint",
+ "task": "relation_review",
+ "source": "/mnt/g/Temporal_KG/data/evaluation/relation_review_blind.json",
+ "items": [
+  {
+   "id": "24b37472bc763c6fcf17a131",
+   "relation": "unrelated",
+   "seconds": 43.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:45:31",
+   "contradiction": false
+  },
+  {
+   "id": "cb201302b42d0e2bcec096de",
+   "relation": "unrelated",
+   "seconds": 27.5,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:45:58",
+   "contradiction": false
+  },
+  {
+   "id": "5e2c2faf846504b72bb81d19",
+   "relation": "unrelated",
+   "seconds": 11.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:46:10",
+   "contradiction": false
+  },
+  {
+   "id": "8217e28760f1853a87fb69d0",
+   "relation": "consistent",
+   "seconds": 8.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:46:19",
+   "contradiction": false
+  },
+  {
+   "id": "622c62af43739ee4c267ac4a",
+   "relation": "consistent",
+   "seconds": 4.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:46:23",
+   "contradiction": false
+  },
+  {
+   "id": "f1f617a5f849b1510bc1131b",
+   "relation": "consistent",
+   "seconds": 6.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:46:29",
+   "contradiction": false
+  },
+  {
+   "id": "ed6c3af025b60031f4959af5",
+   "relation": "consistent",
+   "seconds": 19.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:46:49",
+   "contradiction": false
+  },
+  {
+   "id": "f1afab4b1dad0d22baadf416",
+   "relation": "unrelated",
+   "seconds": 14.5,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:04",
+   "contradiction": false
+  },
+  {
+   "id": "ec537e8e512dc36e421d6c81",
+   "relation": "consistent",
+   "seconds": 4.2,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:08",
+   "contradiction": false
+  },
+  {
+   "id": "8f4c00bfb22f96de1dcef5ec",
+   "relation": "unrelated",
+   "seconds": 10.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:18",
+   "contradiction": false
+  },
+  {
+   "id": "ed446d0eb365a6624fa7a08c",
+   "relation": "consistent",
+   "seconds": 6.0,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:24",
+   "contradiction": false
+  },
+  {
+   "id": "a9d0f94662c2054eca72f0a4",
+   "relation": "consistent",
+   "seconds": 4.3,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:28",
+   "contradiction": false
+  },
+  {
+   "id": "4cdbe11c7bf96af12628daad",
+   "relation": "consistent",
+   "seconds": 3.6,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:32",
+   "contradiction": false
+  },
+  {
+   "id": "9de02627ee74ed8ca2cca5e1",
+   "relation": "consistent",
+   "seconds": 2.5,
+   "fast": true,
+   "labelled_at": "2026-12-03T00:47:34",
+   "contradiction": false
+  },
+  {
+   "id": "566cfadc96de81058f20d7b5",
+   "relation": "consistent",
+   "seconds": 2.5,
+   "fast": true,
+   "labelled_at": "2026-12-03T00:47:37",
+   "contradiction": false
+  },
+  {
+   "id": "5f2cca47b6bf09da090b4132",
+   "relation": "consistent",
+   "seconds": 3.9,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:41",
+   "contradiction": false
+  },
+  {
+   "id": "410b053c48e6c98015d8b42b",
+   "relation": "consistent",
+   "seconds": 3.8,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:45",
+   "contradiction": false
+  },
+  {
+   "id": "e485586be38afdacc6d57de8",
+   "relation": "unrelated",
+   "seconds": 12.4,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:47:57",
+   "contradiction": false
+  },
+  {
+   "id": "2d8c136fe99537878cdc2c63",
+   "relation": "consistent",
+   "seconds": 3.5,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:48:12",
+   "contradiction": false
+  },
+  {
+   "id": "bbeb82b12e7cbec393ae40a3",
+   "relation": "consistent",
+   "seconds": 7.3,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:48:19",
+   "contradiction": false
+  },
+  {
+   "id": "d6f7ad4b7f029f7e69ae535c",
+   "relation": "consistent",
+   "seconds": 4.1,
+   "fast": false,
+   "labelled_at": "2026-12-03T00:48:24",
+   "contradiction": false
+  }
+ ]
+}

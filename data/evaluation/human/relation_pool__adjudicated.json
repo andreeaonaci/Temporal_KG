@@ -5,14 +5,16 @@
  "items": [
   {
    "id": "566cfadc96de81058f20d7b5",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:40",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "f9dcf5b38abce0ca961613f4",
@@ -60,14 +62,16 @@
   },
   {
    "id": "5f2cca47b6bf09da090b4132",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "bdbe56394a5561a7e846f14f",
@@ -93,36 +97,42 @@
   },
   {
    "id": "f1f617a5f849b1510bc1131b",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "d6f7ad4b7f029f7e69ae535c",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "410b053c48e6c98015d8b42b",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "261af7289c6baf85261ae0ed",
@@ -137,14 +147,16 @@
   },
   {
    "id": "8217e28760f1853a87fb69d0",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "1972e95760168d057fcc6871",
@@ -159,25 +171,29 @@
   },
   {
    "id": "ed446d0eb365a6624fa7a08c",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "ec537e8e512dc36e421d6c81",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "cb201302b42d0e2bcec096de",
@@ -188,29 +204,35 @@
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "622c62af43739ee4c267ac4a",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 0.0,
    "fast": true,
    "labelled_at": "2026-12-03T00:25:41",
    "source": "agreement",
    "andreea": "unrelated",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "a9d0f94662c2054eca72f0a4",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 14.8,
    "fast": false,
    "labelled_at": "2026-12-03T00:27:00",
    "source": "adjudication",
    "andreea": "contradiction",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "7e8b5c05830b3aa0f35b0217",
@@ -265,7 +287,9 @@
    "source": "adjudication",
    "andreea": "contradiction",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "e485586be38afdacc6d57de8",
@@ -276,18 +300,22 @@
    "source": "adjudication",
    "andreea": "evolution",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "2d8c136fe99537878cdc2c63",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 160.0,
    "fast": false,
    "labelled_at": "2026-12-03T00:32:14",
    "source": "adjudication",
    "andreea": "unrelated",
    "petrut": "consistent",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "f1afab4b1dad0d22baadf416",
@@ -298,7 +326,9 @@
    "source": "adjudication",
    "andreea": "consistent",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "f2a81a4bf3f23cf2baf777fb",
@@ -313,25 +343,29 @@
   },
   {
    "id": "bbeb82b12e7cbec393ae40a3",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 11.3,
    "fast": false,
    "labelled_at": "2026-12-03T00:33:59",
    "source": "adjudication",
    "andreea": "unrelated",
    "petrut": "consistent",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "ed6c3af025b60031f4959af5",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 52.6,
    "fast": false,
    "labelled_at": "2026-12-03T00:34:52",
    "source": "adjudication",
    "andreea": "evolution",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "d59438dabe65373fb7dd87b4",
@@ -353,7 +387,9 @@
    "source": "adjudication",
    "andreea": "evolution",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "5e2c2faf846504b72bb81d19",
@@ -364,29 +400,36 @@
    "source": "adjudication",
    "andreea": "evolution",
    "petrut": "unrelated",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "unrelated"
   },
   {
    "id": "9de02627ee74ed8ca2cca5e1",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 17.8,
    "fast": false,
    "labelled_at": "2026-12-03T00:37:56",
    "source": "adjudication",
    "andreea": "unrelated",
    "petrut": "consistent",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   },
   {
    "id": "4cdbe11c7bf96af12628daad",
-   "relation": "unrelated",
+   "relation": "consistent",
    "seconds": 21.0,
    "fast": false,
    "labelled_at": "2026-12-03T00:38:17",
    "source": "adjudication",
    "andreea": "unrelated",
    "petrut": "consistent",
-   "contradiction": false
+   "contradiction": false,
+   "before_rule_review": "unrelated",
+   "rule_review": "consistent"
   }
- ]
+ ],
+ "note": "Pairs labelled unrelated were reviewed jointly under the rule in GUIDELINES.md (statement vs action in the same story, both possible = consistent); before_rule_review keeps the earlier label."
 }

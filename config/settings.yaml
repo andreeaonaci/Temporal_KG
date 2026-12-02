@@ -319,10 +319,11 @@ credibility:
     threshold: 0.3  # Jaccard token-overlap cutoff -- see evaluate_corroboration.py --baseline lexical
   contradiction_nli:
     enabled: true  # pairwise contradiction check within a corroboration group
-    # argument | nli | filtered | hybrid -- see src/credibility/argument_check.py and
-    # scripts/evaluate_argument_check.py. "argument" compares numbers, negations and
-    # participants; plain "nli" flagged 81 false contradictions on the mined pool.
-    mode: argument
+    # nli | argument | filtered | hybrid -- see src/credibility/argument_check.py and
+    # scripts/evaluate_argument_check.py. "nli" is the method the paper evaluates: on the
+    # reconciled human labels it has recall 0.81 / precision 0.52, while the rule-based
+    # "argument" check (built on LLM-judge labels) reaches recall 0.06.
+    mode: nli
     model: "cross-encoder/nli-deberta-v3-xsmall"
     threshold: 0.5  # contradiction probability; see evaluate_contradiction.py
     min_relevance_similarity: 0.15  # skip NLI for topically-unrelated pairs (see evaluate_contradiction.py --gate;

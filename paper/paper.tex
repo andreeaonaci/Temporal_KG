@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+    \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
 
 % ── Packages ────────────────────────────────────────────────────────────────
@@ -90,13 +90,17 @@ uses the exact Allen relation between the claims' time intervals, together
 with per-event-type lifecycle models, to separate genuine contradictions from
 ordinary claim evolution. On a hand-labeled set, the Allen-relation gate
 classifies all 12 pairs correctly, against 11 for a time-bucket baseline from
-prior fact-checking work. Evaluated on larger pools mined from real text,
-semantic grouping is precise (29/29) but misses 31\% of duplicates, and raw
-NLI contradiction detection fails entirely (0 of 81 flagged pairs are true
-contradictions). A 2023 corpus of 18,002 articles shows that country
-co-occurrence is a weak relevance signal at scale: only 3 of 40 audited
-``relevant'' articles concern the bilateral relationship. We report these
-negative results as findings and describe the corrections under way.
+prior fact-checking work. On real report pairs labelled by two annotators and
+reconciled, semantic grouping is precise (0.94) but conservative (recall
+0.65), and NLI finds 81\% of the pairs judged incompatible at precision 0.52.
+Shown the publication dates, the annotators kept only 2 of 34 such pairs as
+contradictions; the Allen gate reclassified all 5 evolution pairs that NLI
+had flagged. LLM judges given the same guideline flagged almost no
+contradictions, which disagrees with dateless human labels but matches the
+dated ones: contradiction annotation without time context overstates how
+often news reports contradict each other. A 2023 corpus of 18,002 articles
+shows that country co-occurrence is a weak relevance signal at scale: only 3
+of 40 audited ``relevant'' articles concern the bilateral relationship.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -141,13 +145,14 @@ This paper addresses that gap with three contributions:
         of Allen's interval algebra~\cite{allen1983interval}, and
         per-event-type lifecycle state machines, so that claim evolution is not
         reported as contradiction (Section~\ref{sec:credibility}).
-  \item \textbf{An evaluation that reports where the system fails}, not only
-        where it succeeds: component ablations with confusion counts and
-        confidence intervals, a comparison with a time-bucket baseline from
-        prior fact-checking work~\cite{allein2023implicit}, large-pool
-        validation that exposes a failure of off-the-shelf NLI on formulaic
-        news text, and a relevance audit of an 18,002-article corpus
-        (Sections~\ref{sec:setup}--\ref{sec:discussion}).
+  \item \textbf{A human-validated evaluation}: component ablations with
+        confusion counts and confidence intervals, a comparison with a
+        time-bucket baseline from prior fact-checking
+        work~\cite{allein2023implicit}, real report pairs labelled by two
+        annotators under a written guideline and reconciled, a dated pool
+        that tests the temporal gate on real news, a comparison of LLM judges
+        with the human labels, and a relevance audit of an 18,002-article
+        corpus (Sections~\ref{sec:setup}--\ref{sec:discussion}).
 \end{enumerate}
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -714,24 +719,38 @@ Three hand-labeled sets validate the adjudication components: 10 sentence
 pairs for contradiction (5 contradictory), 10 for semantic grouping (5 same
 claim), and 12 dated pairs for contradiction versus evolution (5
 contradictions, 7 evolutions). Small sets show whether a mechanism works but
-not how well it generalises, so we also mined two larger pools from
-Corpus~A: 134 pairs for semantic grouping, stratified from 2,132 real
+not how well it generalises, so we also mined three pools of real report
+pairs from Corpus~A: 134 pairs for semantic grouping, stratified from 2,132
 comparisons (54 predicted matches, 50 non-matches closest to the threshold,
-30 random non-matches), and 142 pairs for contradiction, stratified from all
-334 within-group comparisons.
+30 random non-matches); 142 pairs for contradiction (127 distinct),
+stratified from all 334 comparisons within claim groups; and 203 pairs of
+merged claims, used for agreement only.
 
-\paragraph*{Judges}
-A second human annotator could not be secured for this version. The large
-pools were therefore labelled by two LLM judges, each a separate instance of
-Claude Sonnet~5 (\texttt{claude-sonnet-5}, run through Claude Code~2.1.247 on
-31~August~2026) with no shared context. Each judge received only a file of
-sentence pairs, without source, date or the system's prediction, a binary
-question (``same claim?'' or ``contradiction?''), and an instruction not to
-read any other file. Pairs on which both judges agree form the consensus gold
-standard. The prompts are released verbatim with the labels.
-We report inter-judge agreement as Cohen's $\kappa$ and interpret it on the
-Landis--Koch scale~\cite{landiskoch1977kappa}. LLM agreement is weaker evidence
-than human agreement, and we treat it as such.
+\paragraph*{Annotation}
+Two of the authors labelled every pool independently and blind: the
+annotation tool showed only the two texts, without source, date or system
+output. We report agreement on these first-pass labels as Cohen's $\kappa$,
+read on the Landis--Koch scale~\cite{landiskoch1977kappa}. The annotators then
+wrote a guideline (a contradiction requires the same event, and only then
+incompatible facts; worked examples from the pools) and reconciled the pairs
+on which they disagreed (53 for grouping, 46 distinct for contradiction). The
+reconciled labels are the gold standard.
+
+A fourth, dated pool tests the temporal gate on real news: the 35 pairs (34
+distinct) that both annotators had judged incompatible, shown again with the
+publication dates of both articles and labelled \emph{contradiction},
+\emph{evolution}, \emph{consistent} or \emph{unrelated}, independently and
+then reconciled. After reconciliation one rule was made explicit and applied
+to all 21 pairs then labelled unrelated: a statement and an action in the same
+story that can both be true are consistent (15 labels changed).
+
+For comparison, the contradiction and grouping pools were also labelled by
+LLM judges: two instances of Claude Sonnet~5 (Claude Code~2.1.247, August
+2026) given a one-line question, and two instances of Claude Sonnet~5.5 given
+the written guideline. Each judge had no shared context and no access to the
+human labels; pairs shown as worked examples in the guideline are excluded
+when scoring the latter. The guideline, the prompts, all labels and the
+annotation tool are released.
 
 \paragraph*{Baselines and metrics}
 For the temporal gate we compare four configurations: dates only (a
@@ -907,11 +926,12 @@ Grouping, MiniLM ($n{=}10$)            & 5 & 0 & 0 & 5 & 1.00 & 1.00 & 1.00 \\
 \quad NLI + time buckets~\cite{allein2023implicit} & 4 & 0 & 1 & 7 & 1.00 & 0.80 & 0.89 \\
 \quad NLI + Allen gate                 & 5 & 0 & 0 & 7 & 1.00 & 1.00 & 1.00 \\
 \midrule
-\multicolumn{8}{@{}l}{\textit{Mined pools, LLM-judge consensus}} \\
-Grouping ($98/134$, $\kappa{=}0.46$)       & 29 & 0 & 13 & 56 & 1.00 & 0.69 & 0.82 \\
-Contradiction ($141/142$, $\kappa{=}0.80$) & 0 & 81 & 2 & 58 & 0.00 & 0.00 & 0.00 \\
+\multicolumn{8}{@{}l}{\textit{Real pairs, reconciled human labels}} \\
+Grouping, MiniLM ($n{=}134$)       & 51 & 3 & 27 & 53 & 0.94 & 0.65 & 0.77 \\
+Contradiction, NLI ($n{=}127$)     & 39 & 36 & 9 & 43 & 0.52 & 0.81 & 0.63 \\
+\quad + duplicate filter          & 38 & 25 & 10 & 54 & 0.60 & 0.79 & 0.68 \\
 \bottomrule
-\multicolumn{8}{@{}l}{\scriptsize Pools: consensus pairs / mined pairs; contradiction row is NLI without the gate.}
+\multicolumn{8}{@{}l}{\scriptsize Contradiction rows: distinct pairs, labelled without dates; NLI without the gate.}
 \end{tabular}
 \end{table}
 
@@ -940,64 +960,78 @@ on top of NLI.}
 \label{fig:ablation}
 \end{figure}
 
-\paragraph*{Mined pools}
-Semantic grouping is precise on real text: none of its 29 merges is wrong
-(95\% CI for precision 0.88--1.00), but it misses 13 of 42 true duplicates
-($R=0.69$, 95\% CI 0.54--0.81), so $\tau_m=0.75$ is conservative. The judges'
-agreement is only moderate here ($\kappa=0.46$), as expected for a pool
-deliberately concentrated near the decision threshold.
+\paragraph*{Real pairs}
+Semantic grouping holds up against human labels: 51 of its 54 merges are
+correct ($P=0.94$, 95\% CI 0.85--0.98), but it misses 27 of 78 duplicates
+($R=0.65$, 0.54--0.75), so $\tau_m=0.75$ is conservative. Before
+reconciliation the annotators agreed only fairly ($\kappa=0.27$; 0.42 on the
+203 merged pairs): deciding whether two differently worded reports describe
+the same occurrence is hard for people too.
 
-Raw NLI contradiction detection fails on real text. The judges agree well
-($\kappa=0.80$), and of the 81 pairs the model flags, none is a contradiction;
-the two real contradictions (on Huawei's role in Romania's 5G network) are
-missed. The errors follow two patterns that the hand-made set, whose negative
-pairs were unrelated sentences, could not reveal: near-identical headlines
-that differ only in the site name appended to them (scored 0.996), and
-press-release sentences built from the same template but reporting different
-meetings (scored above 0.995). The model reads ``same template, different
-details'' as contradiction. Fig.~\ref{fig:nlifp} breaks the 81 false alarms down. The similarity pre-filter does not help, because
-such pairs are similar by construction.
-
-The temporal gate limits the damage when the two sentences carry different
-dates, as the template-based meeting reports do: by Eq.~\ref{eq:gate} they
-become evolution. It cannot help for same-day pairs, such as the duplicated
-headlines. Some of the 16 groups labelled contradictory in Corpus~A
-(Section~\ref{sec:res-cq}) are therefore likely false alarms of this kind;
-they have not yet been verified individually. We could not mine a real pool
-for contradiction versus evolution: only one claim group in Corpus~A has
-more than one date window, and it is off topic.
-
+Without dates, the annotators judged 48 of the 127 distinct pairs
+incompatible ($\kappa=0.47$ before reconciliation). NLI finds 81\% of them
+($R=0.81$, 0.68--0.90) at precision 0.52 (0.41--0.63); raising the threshold
+to 0.9 lowers recall without improving precision. Eleven of its 36 false
+alarms are the same headline with a different site name appended, and
+discarding pairs that are identical once site names are removed raises
+precision to 0.60 at almost no cost in recall.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
-\def\u{0.098}% cm per pair
-\fill[lC!60] (0,0) rectangle (12*\u,0.42);
-\fill[evtF] (12*\u,0) rectangle (49*\u,0.42);
-\fill[clmF] (49*\u,0) rectangle (81*\u,0.42);
-\draw[gC, line width=0.4pt] (0,0) rectangle (81*\u,0.42) (12*\u,0) -- (12*\u,0.42) (49*\u,0) -- (49*\u,0.42);
-\node at (6*\u,0.21) {\textbf{12}}; \node[text=evtC] at (30.5*\u,0.21) {\textbf{37}}; \node[text=clmC] at (65*\u,0.21) {\textbf{32}};
-\node[anchor=north, align=center, text=gC] at (6*\u,-0.06) {duplicate\\headline};
-\node[anchor=north, align=center, text=evtC] at (30.5*\u,-0.06) {same template,\\different event};
-\node[anchor=north, align=center, text=clmC] at (65*\u,-0.06) {no conflicting\\argument};
-\node[anchor=south west, inner sep=0pt] at (0,0.52) {81 pairs flagged by NLI\quad
-  \textcolor{badC}{\textbf{0}} are contradictions\quad median $d=0.96$};
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar=0.8pt, scale only axis, width=5.0cm, height=2.5cm, bar width=5pt,
+  xmin=0, xmax=21, xtick={0,5,10,15,20},
+  symbolic y coords={unrelated,consistent,evolution,contradiction},
+  ytick=data, yticklabels={{unrelated (6)},{consistent (19)},{evolution (8)},{contradiction (2)}},
+  yticklabel style={font=\scriptsize}, enlarge y limits=0.2,
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);},
+  xlabel={Pairs called contradiction}]
+\addplot[fill=lC, draw=gC] coordinates {(6,unrelated) (17,consistent) (5,evolution) (1,contradiction)};
+\addplot[fill=badC!80, draw=badC] coordinates {(2,unrelated) (16,consistent) (0,evolution) (1,contradiction)};
+\legend{NLI alone, NLI + Allen gate}
+\end{axis}
 \end{tikzpicture}
-\caption{Why raw NLI fails on the mined pool: the 81 false alarms, grouped by
-comparing what the two sentences assert (numbers, negations, dates,
-participants). Duplicates differ only in the appended site name; ``different
-event'' pairs share a press-release template but report other meetings or
-dates.}
-\label{fig:nlifp}
+\caption{The temporal gate on real news: the 35 pairs both annotators had
+judged incompatible without dates, grouped by the label they gave once the
+publication dates were shown (pair counts in brackets). The gate removes every
+evolution pair NLI had flagged and most unrelated ones, but not the
+compatible same-day reports.}
+\label{fig:relpool}
 \end{figure}
 
-\paragraph*{Judge reliability}
-On a third pool of 203 mined pairs (``do these sentences state the same
-claim?''), the judges agreed on 88.7\% of pairs ($\kappa=0.73$). All 23
-disagreements go in one direction, with judge A accepting pairs that judge B
-rejects, which indicates a systematic difference in leniency rather than
-random noise. The disputed pairs lie slightly closer to the grouping threshold
-(median cosine 0.79, versus 0.80 overall).
+\paragraph*{The temporal gate on real news}
+Shown the publication dates, the annotators split the 35 pairs ($\kappa=0.31$
+before reconciliation) into 2 contradictions, 8 evolutions, 19 consistent
+pairs and 6 unrelated ones (Fig.~\ref{fig:relpool}). NLI calls 29 of them
+contradictions. The Allen gate (Eq.~\ref{eq:gate}, with publication dates as
+event times) reclassifies all 5 evolution pairs that NLI flagged, and 4 of the
+6 unrelated pairs, which were published on different days, while keeping the
+one real contradiction NLI finds: two same-day reports of a company's annual
+turnover in Romania, giving RON 200 million and RON 3 billion. The gate cannot
+help with 16 flagged consistent pairs: these are same-day reports in which
+one text states a position and the other reports an action, and NLI reads the
+difference as conflict. The second real contradiction, on Huawei's role in
+Romania's 5G network, is missed by NLI altogether ($d=0.17$). With two
+contradictions the pool cannot support precision or recall estimates; it
+shows which errors the gate removes and which remain.
+
+\paragraph*{LLM judges versus people}
+On contradiction, all four LLM judges, with or without the guideline, flag
+only the Huawei pair (2 of 142 pairs), and their agreement with the
+reconciled dateless labels is near chance ($\kappa\approx0.05$). The dated
+pool explains the gap: what the annotators judged incompatible without dates
+was mostly evolution, consistency or a different story, and once dates were
+shown only 2 of 34 distinct pairs remained contradictions, close to the
+judges' count. Annotating contradiction without time context therefore
+overstates how often news reports contradict each other. It also changes
+conclusions: scored against the LLM judges, NLI would appear to find no
+contradiction at all (none of its 81 flags). On grouping, judges and people
+are closer: the consensus of the August judges agrees with the human
+consensus on 97\% of pairs ($\kappa=0.93$), while the guideline judges apply
+``same claim'' more strictly than the annotators did ($\kappa\approx0.37$ with
+the reconciled labels).
 
 \subsection{Competency Questions (Corpus A)}
 \label{sec:res-cq}
@@ -1096,7 +1130,9 @@ unresolved share reflects the size of Corpus~A (most claims have not yet been
 reported a second time), not a property of the method. Publisher-network
 mapping changes the diversity of 2 groups; it matters little in a corpus in
 which 95\% of groups have a single source, and is expected to matter more in
-wire-heavy corpora such as B.
+wire-heavy corpora such as B. Given Section~\ref{sec:res-adjudication}, most
+of the 16 contradictory groups are likely compatible or evolving reports; they
+have not been verified individually.
 
 \paragraph*{CQ5}
 The 45 research-collaboration events include genuine cases (e.g.\ a
@@ -1110,35 +1146,37 @@ event-extraction precision, so CQ counts measure coverage, not correctness.
 \label{sec:discussion}
 
 \paragraph*{What the results support}
-The temporal gate does what it is designed to do: on a set built to contain
-both phenomena, it separates contradiction from evolution where NLI alone and
-a distance-bucket representation do not. Semantic grouping is safe to apply
-(it does not merge distinct claims) and could use a lower threshold. The graph
-answers all five competency questions, and the event-level join makes the
-answers far stricter than article-level co-occurrence.
+The temporal gate does what it is designed to do, on a set built to contain
+both phenomena and on real news: every evolution pair that NLI mistook for a
+contradiction was reclassified. Semantic grouping is safe to apply (it rarely
+merges distinct claims) and could use a lower threshold. NLI is a useful first
+signal for incompatibility (recall 0.81). The graph answers all five
+competency questions, and the event-level join makes the answers far stricter
+than article-level co-occurrence.
 
 \paragraph*{What they do not support}
-The gate is only as good as the contradiction signal it filters, and an
-off-the-shelf NLI model is not a usable contradiction detector for news
-headlines and press releases. Two corrections follow directly from the error
-analysis: stripping site attributions before scoring, and comparing the
-extracted arguments of two template-identical sentences (participants, dates,
-numbers) rather than the sentences as a whole. Fine-tuning NLI on in-domain
-contradictions is the longer-term remedy. At scale, co-occurrence relevance
-also fails (8\% precision on Corpus~B); a same-sentence requirement or a
-learned relevance classifier must precede extraction on Corpus~B, and the
-\texttt{ro} alias must be removed.
+Real contradictions are rare in grouped news reports (2 of 34 incompatible
+pairs), and the remaining errors after the gate are compatible same-day
+reports that NLI reads as conflicting, typically a statement against an
+action. Fixing them needs an event-identity and stance check rather than a
+temporal one. A rule-based comparison of extracted arguments that we built on
+the LLM-labelled pool reached a recall of only 0.06 on the human labels, and
+is not used. At scale, co-occurrence relevance also fails (8\% precision on
+Corpus~B); a same-sentence requirement or a learned relevance classifier must
+precede extraction on Corpus~B, and the \texttt{ro} alias must be removed.
 
 \paragraph*{Threats to validity}
-\emph{Internal.} The thresholds $\tau_m$ and $\tau_n$ were chosen on the same
-small gold sets on which they are evaluated, which favours the system; the
-mined pools, which were not used for tuning, partly address this.
-\emph{Construct.} The large pools rely on LLM judges, not humans. Both
-judges are instances of the same model, so their errors are likely
-correlated and $\kappa$ overstates the agreement two independent annotators
-would reach; their agreement on semantic grouping is nonetheless only
-moderate, and they show a consistent leniency difference. CQ counts measure what the graph contains, not whether
-it is correct. \emph{External.} The study covers one bilateral domain; Corpus~A
+\emph{Internal.} The thresholds $\tau_m$ and $\tau_n$ were chosen on the small
+gold sets on which they are evaluated; the real pools were not used for
+tuning. The annotators are authors of the system. They labelled blind, without
+seeing any system output, but they were not independent of the project; the
+reconciliation was done by the same two people, its grouping decisions
+followed one annotator in 46 of 53 cases, and one rule of the dated pool was
+made explicit after reconciliation (it is documented and applied to every
+pair of the category). \emph{Construct.} The dated pool uses publication dates
+as event times and contains only two contradictions. The LLM judges come from
+one model family. CQ counts measure what the graph contains, not whether it
+is correct. \emph{External.} The study covers one bilateral domain; Corpus~A
 is small and mostly English, and Corpus~B covers one year. Translation errors,
 especially NLLB-200 on Chinese, propagate to every later stage; storing the
 original text in the rebuild makes them auditable.
@@ -1159,9 +1197,10 @@ failures appeared only when the system was scaled up.
 
 \paragraph*{Reproducibility and data}
 Code, configuration, schema migrations, the hand-labeled gold sets
-(\texttt{tests/fixtures/}), the mined pools with both judges' labels and
-prompts (\texttt{data/evaluation/}) and a script that recomputes
-Table~\ref{tab:ablations} from them are released with the paper.
+(\texttt{tests/fixtures/}), the real pools with every human and LLM label,
+the reconciled gold, the guideline, the judge prompts and the annotation and
+scoring tools (\texttt{data/evaluation/}, \texttt{scripts/}) are released
+with the paper.
 Dependencies are pinned, and a test suite of 186 tests runs offline. Article texts are copyrighted and are not redistributed;
 we release URLs, from which the corpora can be rebuilt with the released
 pipeline. The scraper identifies itself as a research bot.
@@ -1174,13 +1213,15 @@ We presented a pipeline that builds and maintains a temporal knowledge graph
 of China--Romania relations from a multilingual news stream, and a
 claim-adjudication layer that uses exact interval relations and lifecycle
 models to keep claim evolution apart from contradiction. The temporal gate
-outperforms a time-bucket baseline on a hand-labeled set; at the same time,
-real-data validation shows that off-the-shelf NLI is not a reliable
-contradiction signal for news text, and that country co-occurrence is not a
-reliable relevance signal at scale. Next steps are an argument-level
-contradiction check, a learned relevance filter, completion of the corpus
-rebuild, human-annotated evaluation sets of realistic size, and lifecycle
-models grounded in domain literature.
+outperforms a time-bucket baseline on a hand-labeled set and, on real news
+labelled by two annotators, reclassifies every evolution pair that NLI took
+for a contradiction. The human evaluation also shows that real contradictions
+are rare, that the remaining errors are compatible reports of a statement and
+an action, and that judging contradiction without dates, as LLM judges and
+people do when no time is shown, gives a misleading picture. Next steps are an
+event-identity and stance check before contradiction scoring, a larger dated
+pool from the corpus rebuild, a learned relevance filter, and lifecycle models
+grounded in domain literature.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \balance
@@ -1304,12 +1345,6 @@ J.~R.~Landis and G.~G.~Koch,
 ``The Measurement of Observer Agreement for Categorical Data,''
 \textit{Biometrics}, vol.~33, no.~1, pp.~159--174, 1977.
 [Online]. Available: \url{https://www.jstor.org/stable/2529310}
-
-\bibitem{ross2024visled}
-R.~Greer, B.~Antoniussen, A.~M{\o}gelmose, and M.~Trivedi,
-``Language-Driven Active Learning for Diverse Open-Set 3D Object Detection,''
-\textit{arXiv preprint}, 2024.
-[Online]. Available: \url{https://arxiv.org/abs/2404.12856}
 
 \end{thebibliography}
 \end{document}

@@ -78,9 +78,9 @@ class CorroborationAnalyzer:
         self._use_nli_contradiction = bool(
             settings("credibility.contradiction_nli.enabled", True)
         )
-        # "argument" (default): argument-level check; "nli": the original NLI-only
-        # detector, which failed on the mined pool (paper, Sec. IX-B). See argument_check.py.
-        self._contradiction_mode = str(settings("credibility.contradiction_nli.mode", "argument"))
+        # "nli" (default, the method the paper evaluates) or the argument-level variants in
+        # argument_check.py, which did not hold up on the reconciled human labels.
+        self._contradiction_mode = str(settings("credibility.contradiction_nli.mode", "nli"))
         self._min_contradiction_relevance = float(
             settings("credibility.contradiction_nli.min_relevance_similarity", 0.15)
         )

@@ -77,3 +77,44 @@ For each component, compare with what is established in open source, on the **hu
 
 - ✅ 8a. (compiled, 10 pages; full test suite not re-run after the new scripts) Tests, compile, commit (local).
 - ✅ 8b. `docs/NIGHT_RESULTS.md`: what was done, numbers, commands, what you need to do.
+
+---
+
+# Part 2 (same night): reviewer bottlenecks, novelty, paper split, cleanup
+
+## Bottleneck tracker (from the reviewer-style critique, in order of severity)
+
+| # | Bottleneck | Status | What was done / what remains |
+|---|---|---|---|
+| B1 | Tiny real-data evidence for the gate (35 pairs, 2 contradictions, 8 evolutions) | 🔄 | `relation_pool2` (158 pairs, recall side) ready for labels; try a dated pool from **Corpus B** tonight; rebuild pool after the server run |
+| B2 | Extraction quality never measured | ⏳ | pools + scorer ready (`extract_events/times/entities`); needs your labels |
+| B3 | Lifecycle verification never evaluated | ⏳ | pool + scorer ready (`lifecycle_states`); if results are weak, move it to "proposed mechanism" |
+| B4 | Annotators are the authors; κ 0.27–0.47 | 📝 | disclosed; LLM judges as an external check; plan an external annotator on a 20% subset |
+| B5 | No modern baselines | ✅ | NLI models, encoders, LLM detector (Table V) |
+| B6 | Paper does too much; title misses the main result | 🔄 | title/intro refocused; **split into two papers** (see `docs/PAPER_SPLIT.md`) |
+| B7 | Partial results (old Corpus B build, small Corpus A) | ⛔ | waits for the server rebuild |
+| B8 | The gate is a simple rule | 🔄 | position the contribution as evaluation + task framing; novelty check below |
+
+## Part 2 steps
+
+- ✅ P1. (198 passed) Full test suite after tonight's scripts.
+- ✅ P2. (see docs/PAPER_SPLIT.md §1: FactTrack/Tsytsarau/ConflictBank/PaTeCon already have the gate idea) Novelty check: search for prior work on contradiction vs. update/evolution between
+      news reports, temporal knowledge conflicts, and time-aware contradiction annotation.
+- ✅ P3. `docs/PAPER_SPLIT.md`: two papers (conference + workshop), what goes where, the
+      novelty claim of each, and the venue fit.
+- [ ] P4. B1: build a dated pool from Corpus B (2023) if extraction can run locally tonight.
+- [x] P5. Code cleanup: 4 review passes (reuse, simplification, efficiency, altitude), then:
+  - new `scripts/eval_common.py`: one label loader (first-pass answer, Unsure dropped, guideline examples
+    excluded for every `llm_*` judge), one gold rule (reconciled, else agreed), one kappa / P-R-F1 / Wilson;
+    used by score_judge_pools, score_relation_pool, score_extraction, baseline_nli, baseline_embeddings,
+    evaluate_argument_check, annotate (adjudication), mine_dated_pairs.
+  - `src/temporal/reasoner.py`: `SEQUENTIAL_RELATIONS` + `is_sequential()` — the gate's rule now lives in one
+    place (was copied in 4 scripts + corroboration).
+  - `argument_check.contradicts`: mode `nli` (the default) skips argument analysis; month-prefix set built once.
+  - annotate: agreed pairs written once at reconciliation start (was one rewrite per pair); dates shown when
+    the units carry dates (not by task name); llm_judge_prompt derives its pools from annotate.POOL_TASK.
+  - Verified: every scorer's output byte-identical before/after (8 commands), reconciliation file and server
+    state identical, judge prompts identical, 198 tests pass.
+  - Skipped (would change outputs or files): renaming the August judge files, embedding de-duplication in
+    the (cached) baseline scripts, storing the task inside pool files.
+- [ ] P6. Wrap-up: tests, compile, commit, results file.

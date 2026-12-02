@@ -27,9 +27,13 @@ import hashlib
 import json
 import random
 import re
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.eval_common import load_file, pair_key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data" / "evaluation"
@@ -132,7 +136,7 @@ def load_units(pairs_path: Path, annotator: str) -> list[dict]:
     """Group identical pairs; shuffle with a per-annotator seed (order effects differ per person)."""
     units: dict[tuple, dict] = {}
     for p in json.loads(pairs_path.read_text(encoding="utf-8")):
-        key = tuple(sorted((p["sentence_a"].strip(), p["sentence_b"].strip())))
+        key = pair_key(p["sentence_a"], p["sentence_b"])
         unit = units.setdefault(key, {"ids": [], "a": readable(p["sentence_a"]), "b": readable(p["sentence_b"]),
                                        "date_a": p.get("date_a"), "date_b": p.get("date_b"),
                                        "choices": p.get("choices")})
@@ -152,7 +156,7 @@ class Store:
             self.data = json.loads(path.read_text(encoding="utf-8"))
         self.by_id = {i["id"]: i for i in self.data["items"]}
 
-    def save(self, ids: list[str], key: str, value, seconds: float, extra: dict | None = None) -> None:
+    def save(self, ids: list[str], key: str, value, seconds: float, extra: dict | None = None, write: bool = True) -> None:
         for pid in ids:
             item = {"id": pid, key: value, "seconds": round(seconds, 1),
                     "fast": seconds < FAST_SECONDS, "labelled_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -160,6 +164,10 @@ class Store:
             if key == "relation":
                 item["contradiction"] = None if value is None else value == "contradiction"
             self.by_id[pid] = item
+        if write:
+            self.write()
+
+    def write(self) -> None:
         self.data["items"] = list(self.by_id.values())
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -247,9 +255,10 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
                 for u in units:
                     item = store.by_id.get(u["ids"][0])
                     done = item is not None and task["key"] in item
-                    values = [v for _, v in unit_options(u, task)]
+                    opts = unit_options(u, task)
+                    values = [v for _, v in opts]
                     state.append({"uid": u["uid"], "a": u["a"], "b": u["b"], "date_a": u["date_a"],
-                                  "options": [label for label, _ in unit_options(u, task)],
+                                  "options": [label for label, _ in opts],
                                   "date_b": u["date_b"], "done": done, "note": u.get("note"),
                                   "value_index": values.index(item[task["key"]]) if done else None})
                 body = {"title": title, "question": task["question"], "guide": task["guide"],
@@ -274,26 +283,24 @@ def make_handler(units, store: Store, task: dict, title: str, show_dates: bool):
     return Handler
 
 
-def first_pass(path: Path, key: str) -> dict:
-    """Each annotator's first, independent answer (a later one-sided re-check is not used)."""
-    items = json.loads(path.read_text(encoding="utf-8"))["items"]
-    return {i["id"]: i.get("first_label", i.get(key)) for i in items}
-
-
 def prepare_adjudication(units: list[dict], store: Store, task: dict, names: list[str], labels: list[dict]) -> list[dict]:
     """Keep agreed pairs as they are; return only the pairs the two annotators disagree on."""
-    todo = []
+    todo, added = [], False
     for u in units:
         shown = {v: label for label, v in unit_options(u, task)}
         la, lb = (lab.get(u["ids"][0]) for lab in labels)
-        extra = {"source": "agreement" if la == lb and la is not None else "adjudication", names[0]: la, names[1]: lb}
-        if extra["source"] == "agreement":
+        agreed = la is not None and la == lb
+        extra = {"source": "agreement" if agreed else "adjudication", names[0]: la, names[1]: lb}
+        if agreed:
             if u["ids"][0] not in store.by_id:
-                store.save(u["ids"], task["key"], la, 0.0, extra)
+                store.save(u["ids"], task["key"], la, 0.0, extra, write=False)
+                added = True
             continue
         u["extra"] = extra
         u["note"] = f"{names[0]}: {shown.get(la, 'not labelled')}  \u00b7  {names[1]}: {shown.get(lb, 'not labelled')}"
         todo.append(u)
+    if added:
+        store.write()  # once, not once per agreed pair
     for i, u in enumerate(todo):
         u["uid"] = i
     return todo
@@ -336,9 +343,9 @@ def main() -> None:
         if missing:
             ap.error("no labels yet: " + ", ".join(missing))
         units = prepare_adjudication(units, store, task, args.annotators,
-                                     [first_pass(f, task["key"]) for f in files])
+                                     [load_file(f, task["key"]) for f in files])
         title = f"{name} · reconciliation ({args.annotators[0]} + {args.annotators[1]})"
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, task_name.startswith("relation")))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(units, store, task, title, any(u.get("date_a") for u in units)))
     done = sum(1 for u in units if u["ids"][0] in store.by_id)
     print(f"{len(units)} pairs ({done} already labelled). Open http://127.0.0.1:{args.port}  (Ctrl-C to stop)")
     print(f"Labels are saved to {out.relative_to(ROOT)}")

@@ -25,20 +25,8 @@ from src.extraction.pipeline_utils import (
 )
 from src.graph.graph_loader import KnowledgeGraphLoader
 from src.temporal.lifecycle import LifecycleStateClassifier, verify_sequence
-from src.temporal.reasoner import compare_ranges
+from src.temporal.reasoner import is_sequential
 from src.utils.config import settings
-
-# Allen relations meaning "these two intervals don't share any point in
-# time" -- i.e. one strictly precedes or touches the other. An NLI
-# contradiction between two claims whose event dates fall in one of these
-# relations is evidence of *claim evolution* (a lifecycle transition:
-# proposed -> signed -> rejected), not a genuine contradiction, since the
-# two reports aren't describing the same instant. Everything else --
-# equals/overlaps/during/contains/starts/finishes and their inverses --
-# means the claims share time, so an NLI contradiction between them is a
-# real disagreement about the same fact.
-_TEMPORALLY_SEQUENTIAL_RELATIONS = frozenset({"before", "after", "meets", "met_by"})
-
 
 @dataclass
 class EvidenceRecord:
@@ -390,8 +378,9 @@ class CorroborationAnalyzer:
         """
         if not self._use_nli_contradiction:
             return False, False
-        if self._contradiction_mode != "argument" and not self._contradiction_detector.available():
-            return False, False
+        detector = self._contradiction_detector
+        # Without the model, NLI-based modes never fire (contradicts() gets None).
+        nli_score = detector.contradiction_score if detector.available() else None
         distinct: dict[str, EvidenceRecord] = {}
         for item in items:
             if item.sentence:
@@ -413,11 +402,7 @@ class CorroborationAnalyzer:
                     if relevance < self._min_contradiction_relevance:
                         continue
                 if not contradicts(
-                    self._contradiction_mode,
-                    sentences[i],
-                    sentences[j],
-                    self._contradiction_detector.contradiction_score,
-                    self._contradiction_detector.threshold,
+                    self._contradiction_mode, sentences[i], sentences[j], nli_score, detector.threshold
                 ):
                     continue
 
@@ -426,10 +411,7 @@ class CorroborationAnalyzer:
                     continue
 
                 left, right = distinct[sentences[i]], distinct[sentences[j]]
-                relation = compare_ranges(
-                    left.start_date, left.end_date, right.start_date, right.end_date
-                )
-                if relation in _TEMPORALLY_SEQUENTIAL_RELATIONS:
+                if is_sequential(left.start_date, left.end_date, right.start_date, right.end_date):
                     found_evolution = True
                 else:
                     # "unknown" (missing dates) and every temporally-coincident

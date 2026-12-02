@@ -13,58 +13,27 @@ human/<pool>__adjudicated.json when it exists).
 from __future__ import annotations
 
 import json
-import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-D = Path(__file__).resolve().parent.parent / "data" / "evaluation"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.eval_common import D, gold, kappa, labels, wilson  # noqa: E402
+
 CHECK_POOLS = {"extract_events": "event_type", "extract_times": "kind", "extract_entities": "entity_type"}
 
 
-def wilson(x: int, n: int, z: float = 1.96) -> str:
-    if n == 0:
-        return "n/a"
-    p = x / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return f"{p:.2f} [{c - h:.2f}, {c + h:.2f}]"
-
-
-def kappa(a: list, b: list) -> float:
-    n = len(a)
-    if n == 0:
-        return float("nan")
-    po = sum(x == y for x, y in zip(a, b)) / n
-    cats = set(a) | set(b)
-    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in cats)
-    return (po - pe) / (1 - pe) if pe < 1 else 1.0
-
-
-def labels(pool: str, name: str, key: str) -> dict:
-    f = D / "human" / f"{pool}__{name}.json"
-    return {i["id"]: i.get(key) for i in json.loads(f.read_text())["items"]} if f.exists() else {}
-
-
-def gold(pool: str, names: list[str], key: str) -> tuple[dict, str]:
-    adj = labels(pool, "adjudicated", key)
-    if adj:
-        return {i: v for i, v in adj.items() if v is not None}, "reconciled"
-    sets = [labels(pool, n, key) for n in names]
-    if len(sets) == 1:
-        return {i: v for i, v in sets[0].items() if v is not None}, names[0]
-    a, b = sets
-    return {i: a[i] for i in a if a[i] is not None and a[i] == b.get(i)}, "agreed items"
+def report_kappa(pool: str, key: str, names: list[str]) -> None:
+    if len(names) == 2:
+        a, b = labels(pool, names[0], key), labels(pool, names[1], key)
+        both = [i for i in a if i in b]
+        print(f"{pool}: kappa {kappa([a[i] for i in both], [b[i] for i in both]):.2f} on {len(both)} items")
 
 
 def main(names: list[str]) -> None:
     for pool, by in CHECK_POOLS.items():
         meta = {m["id"]: m for m in json.loads((D / f"{pool}_pairs_full.json").read_text())}
-        if len(names) == 2:
-            a, b = labels(pool, names[0], "verdict"), labels(pool, names[1], "verdict")
-            both = [i for i in a if a[i] is not None and b.get(i) is not None]
-            print(f"{pool}: kappa {kappa([a[i] for i in both], [b[i] for i in both]):.2f} on {len(both)} items")
+        report_kappa(pool, "verdict", names)
         g, src = gold(pool, names, "verdict")
         if not g:
             print(f"{pool}: no labels yet")
@@ -78,10 +47,7 @@ def main(names: list[str]) -> None:
             print(f"    {str(k):24s} {sum(vs):3d}/{len(vs):<3d} {wilson(sum(vs), len(vs))}")
 
     meta = {m["id"]: m for m in json.loads((D / "lifecycle_states_pairs_full.json").read_text())}
-    if len(names) == 2:
-        a, b = labels("lifecycle_states", names[0], "state"), labels("lifecycle_states", names[1], "state")
-        both = [i for i in a if a[i] is not None and b.get(i) is not None]
-        print(f"lifecycle_states: kappa {kappa([a[i] for i in both], [b[i] for i in both]):.2f} on {len(both)} items")
+    report_kappa("lifecycle_states", "state", names)
     g, src = gold("lifecycle_states", names, "state")
     if not g:
         print("lifecycle_states: no labels yet")

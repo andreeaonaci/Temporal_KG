@@ -18,10 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from src.temporal.reasoner import compare_ranges  # noqa: E402
-
-SEQ = {"before", "after", "meets", "met_by"}
-D = ROOT / "data" / "evaluation"
+from scripts.eval_common import D, example_ids, kappa, prf  # noqa: E402
+from src.temporal.reasoner import is_sequential  # noqa: E402
 
 
 def main() -> None:
@@ -36,30 +34,24 @@ def main() -> None:
     rows = []
     for pid, rel in gold.items():
         m = meta[pid]
-        allen = compare_ranges(m["date_a"], m["date_a"], m["date_b"], m["date_b"])
         if m["nli_score"] < args.tau:
             pred = "consistent"
         else:
-            pred = "evolution" if allen in SEQ else "contradiction"
-        rows.append((rel, pred, allen))
+            pred = "evolution" if is_sequential(m["date_a"], m["date_a"], m["date_b"], m["date_b"]) else "contradiction"
+        rows.append((rel, pred))
     print(f"{len(rows)} labelled pairs; gold: " + ", ".join(f"{k} {sum(r[0] == k for r in rows)}" for k in ("contradiction", "evolution", "consistent", "unrelated")))
     for name, fn in [("NLI only (every NLI hit = contradiction)", lambda r: r[1] != "consistent"),
                      ("NLI + Allen gate", lambda r: r[1] == "contradiction")]:
         tp = sum(1 for r in rows if r[0] == "contradiction" and fn(r))
         fp = sum(1 for r in rows if r[0] != "contradiction" and fn(r))
         fn_ = sum(1 for r in rows if r[0] == "contradiction" and not fn(r))
-        p = tp / (tp + fp) if tp + fp else 0.0
-        rc = tp / (tp + fn_) if tp + fn_ else 0.0
+        p, rc, _ = prf(tp, fp, fn_)
         print(f"  {name:42s} TP {tp:2d} FP {fp:2d} FN {fn_:2d}  P {p:.2f}  R {rc:.2f}")
     evo = [r for r in rows if r[0] == "evolution"]
     print(f"  gold evolution pairs the gate recognises as evolution: {sum(r[1] == 'evolution' for r in evo)} of {len(evo)}")
 
     # LLM detectors given the dates (human/<pool>__llm_{A,B}.json), worked-example pairs excluded
-    seen = set()
-    ex = D / "guideline_example_ids.json"
-    if ex.exists():
-        for ids in json.loads(ex.read_text())["ids"].values():
-            seen |= set(ids)
+    seen = example_ids()
     labs = ("contradiction", "evolution", "consistent", "unrelated")
     for judge in ("llm_A", "llm_B"):
         f = D / "human" / f"{args.pool}__{judge}.json"
@@ -68,13 +60,11 @@ def main() -> None:
         pred = {i["id"]: i.get("relation") for i in json.loads(f.read_text())["items"]}
         ids = [i for i in gold if i in pred and pred[i] and i not in seen]
         acc = sum(pred[i] == gold[i] for i in ids) / len(ids)
-        n = len(ids)
-        pe = sum((sum(gold[i] == l for i in ids) / n) * (sum(pred[i] == l for i in ids) / n) for l in labs)
         tp = sum(1 for i in ids if gold[i] == "contradiction" and pred[i] == "contradiction")
         fp = sum(1 for i in ids if gold[i] != "contradiction" and pred[i] == "contradiction")
         fn = sum(1 for i in ids if gold[i] == "contradiction" and pred[i] != "contradiction")
         conf = {g: {p: sum(1 for i in ids if gold[i] == g and pred[i] == p) for p in labs} for g in labs}
-        print(f"  {judge} (n={n}, example pairs excluded): accuracy {acc:.2f}, kappa {(acc - pe) / (1 - pe):.2f}; "
+        print(f"  {judge} (n={len(ids)}, example pairs excluded): accuracy {acc:.2f}, kappa {kappa([gold[i] for i in ids], [pred[i] for i in ids]):.2f}; "
               f"contradiction TP {tp} FP {fp} FN {fn}")
         print("    gold -> predicted: " + "; ".join(f"{g}: " + ", ".join(f"{p[:4]} {c}" for p, c in conf[g].items() if c) for g in labs))
 

@@ -20,9 +20,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-D = Path(__file__).resolve().parent.parent / "data" / "evaluation"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.eval_common import D, kappa, labels, load_file, prf  # noqa: E402
 
 POOLS = [  # name, file prefix, label key, prediction key (None: agreement only)
     ("semantic grouping", "semantic_ablation", "same_claim", "predicted_merge"),
@@ -31,42 +33,26 @@ POOLS = [  # name, file prefix, label key, prediction key (None: agreement only)
 ]
 
 
-def kappa(a: list[bool], b: list[bool]) -> float:
-    n = len(a)
-    po = sum(x == y for x, y in zip(a, b)) / n
-    pa, pb = sum(a) / n, sum(b) / n
-    pe = pa * pb + (1 - pa) * (1 - pb)
-    return (po - pe) / (1 - pe) if pe < 1 else 1.0
-
-
-def label_files(prefix: str, human: list[str] | None) -> tuple[Path, Path]:
-    if human:
-        return tuple(D / "human" / f"{prefix}__{name}.json" for name in human)
-    if prefix == "mined_pairs":
-        return D / "mined_pairs_llm_judge_A.json", D / "mined_pairs_llm_judge_B.json"
-    return D / f"{prefix}_judge_A.json", D / f"{prefix}_judge_B.json"
+def august_judges(prefix: str, key: str) -> tuple[dict, dict]:
+    """The two LLM judges of August 2026 (the paper's first version), original file names."""
+    stem = "mined_pairs_llm_judge" if prefix == "mined_pairs" else f"{prefix}_judge"
+    return tuple(load_file(D / f"{stem}_{x}.json", key) for x in "AB")
 
 
 def score(prefix: str, key: str, pred: str | None, human: list[str] | None = None, gold: str | None = None) -> dict | None:
-    fa, fb = label_files(prefix, human)
-    if not (fa.exists() and fb.exists()):
+    ja, jb = (labels(prefix, n, key) for n in human) if human else august_judges(prefix, key)
+    if not (ja and jb):
         return None
-    load = lambda f: {i["id"]: i.get("first_label", i.get(key)) for i in json.loads(f.read_text())["items"]}  # noqa: E731
-    ja, jb = load(fa), load(fb)
-    if human and any(n.startswith("llm_") for n in human):
-        seen = set(json.loads((D / "guideline_example_ids.json").read_text())["ids"].get(prefix, []))
-        ja, jb = ({i: v for i, v in j.items() if i not in seen} for j in (ja, jb))
-    both = sorted(i for i in set(ja) & set(jb) if ja[i] is not None and jb[i] is not None)
+    both = sorted(set(ja) & set(jb))
     out = {"labelled_by_both": len(both), "agreement": round(sum(ja[i] == jb[i] for i in both) / len(both), 3) if both else None,
            "kappa": round(kappa([ja[i] for i in both], [jb[i] for i in both]), 3) if both else None}
     ref = None
     if gold:
-        fg = D / "human" / f"{prefix}__{gold}.json"
-        if not fg.exists():
+        ref = load_file(D / "human" / f"{prefix}__{gold}.json", key)
+        if not ref:
             return {**out, "gold": "(no gold file yet)"}
-        ref = {i["id"]: i.get(key) for i in json.loads(fg.read_text())["items"] if i.get(key) is not None}
         for name, j in zip(human or ["A", "B"], (ja, jb)):
-            ids = [i for i in ref if i in j and j[i] is not None]
+            ids = [i for i in ref if i in j]
             if ids:
                 out[f"{name}_vs_gold"] = {"n": len(ids), "agreement": round(sum(j[i] == ref[i] for i in ids) / len(ids), 3),
                                           "kappa": round(kappa([j[i] for i in ids], [ref[i] for i in ids]), 3)}
@@ -78,8 +64,7 @@ def score(prefix: str, key: str, pred: str | None, human: list[str] | None = Non
     for i, g in pairs:
         p = preds[i]
         c["TP" if g and p else "FP" if p else "FN" if g else "TN"] += 1
-    P = c["TP"] / (c["TP"] + c["FP"]) if c["TP"] + c["FP"] else 0.0
-    R = c["TP"] / (c["TP"] + c["FN"]) if c["TP"] + c["FN"] else 0.0
+    P, R, _ = prf(c["TP"], c["FP"], c["FN"])
     return {**out, **c, "consensus": sum(c.values()), "P": round(P, 3), "R": round(R, 3)}
 
 

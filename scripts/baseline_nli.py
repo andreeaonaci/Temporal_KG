@@ -22,9 +22,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-D = ROOT / "data" / "evaluation"
+from scripts.eval_common import D, load_file, pair_key, prf, wilson  # noqa: E402,F401  (wilson re-exported)
+from src.temporal.reasoner import is_sequential  # noqa: E402
+
 CACHE = D / "baselines"
-SEQ = {"before", "after", "meets", "met_by"}
 MODELS = [
     "cross-encoder/nli-deberta-v3-xsmall",  # the system's model
     "cross-encoder/nli-deberta-v3-base",
@@ -64,16 +65,6 @@ def score_model(name: str, pairs: list[dict]) -> dict[str, float]:
     return scores
 
 
-def wilson(x: int, n: int, z: float = 1.96) -> str:
-    if n == 0:
-        return "n/a"
-    p = x / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return f"{p:.2f} [{max(0, c - h):.2f},{min(1, c + h):.2f}]"
-
-
 def average_precision(y: list[bool], s: list[float]) -> float:
     order = sorted(range(len(s)), key=lambda i: -s[i])
     tp, ap, pos = 0, 0.0, sum(y)
@@ -92,26 +83,22 @@ def roc_auc(y: list[bool], s: list[float]) -> float:
 
 
 def main() -> None:
-    from src.temporal.reasoner import compare_ranges
-
     pairs = json.loads((D / "nli_ablation_pairs_full.json").read_text())
-    gold = {i["id"]: i["contradiction"] for i in json.loads((D / "human" / "nli_ablation__adjudicated.json").read_text())["items"]
-            if i["contradiction"] is not None}
+    gold = load_file(D / "human" / "nli_ablation__adjudicated.json", "contradiction")
     byid = {p["id"]: p for p in pairs}
     distinct, seen = [], set()
     for i in gold:
-        k = tuple(sorted((byid[i]["sentence_a"].strip(), byid[i]["sentence_b"].strip())))
+        k = pair_key(byid[i]["sentence_a"], byid[i]["sentence_b"])
         if k not in seen:
             seen.add(k)
             distinct.append(i)
     rel = {}
     for pool in ("relation_pool", "relation_pool2"):
-        f = D / "human" / f"{pool}__adjudicated.json"
-        if f.exists():
-            meta = {m["id"]: m for m in json.loads((D / f"{pool}_pairs_full.json").read_text())}
-            for it in json.loads(f.read_text())["items"]:
-                if it.get("relation"):
-                    rel[it["id"]] = (it["relation"], meta[it["id"]])
+        meta_file = D / f"{pool}_pairs_full.json"
+        labels = load_file(D / "human" / f"{pool}__adjudicated.json", "relation")
+        if labels:
+            meta = {m["id"]: m for m in json.loads(meta_file.read_text())}
+            rel.update({i: (lab, meta[i]) for i, lab in labels.items()})
 
     print(f"dateless: {len(distinct)} distinct pairs, {sum(gold[i] for i in distinct)} contradictions (reconciled)")
     print(f"dated:    {len(rel)} pairs with a reconciled relation label\n")
@@ -123,25 +110,22 @@ def main() -> None:
         tp = sum(1 for i in distinct if gold[i] and s[i] >= 0.5)
         fp = sum(1 for i in distinct if not gold[i] and s[i] >= 0.5)
         fn = sum(1 for i in distinct if gold[i] and s[i] < 0.5)
-        p = tp / (tp + fp) if tp + fp else 0.0
-        r = tp / (tp + fn) if tp + fn else 0.0
-        f1 = 2 * p * r / (p + r) if p + r else 0.0
+        p, r, f1 = prf(tp, fp, fn)
         by = {}
         for i, (lab, m) in rel.items():
             hit = s[i] >= 0.5
-            gate = hit and compare_ranges(m["date_a"], m["date_a"], m["date_b"], m["date_b"]) not in SEQ
+            gate = hit and not is_sequential(m["date_a"], m["date_a"], m["date_b"], m["date_b"])
             c = by.setdefault(lab, [0, 0, 0])
             c[0] += 1
             c[1] += hit
             c[2] += gate
-        rows.append((name, p, r, f1, average_precision(y, sc), roc_auc(y, sc), tp, fp, fn, by))
-        short = name.split("/")[-1]
-        print(f"{short:42s} P {wilson(tp, tp + fp)}  R {wilson(tp, tp + fn)}  F1 {f1:.2f}  AP {rows[-1][4]:.2f}  AUC {rows[-1][5]:.2f}")
+        row = {"model": name, "P": p, "R": r, "F1": f1, "AP": average_precision(y, sc), "AUC": roc_auc(y, sc),
+               "TP": tp, "FP": fp, "FN": fn, "dated": by}
+        rows.append(row)
+        print(f"{name.split('/')[-1]:42s} P {wilson(tp, tp + fp)}  R {wilson(tp, tp + fn)}  F1 {f1:.2f}  AP {row['AP']:.2f}  AUC {row['AUC']:.2f}")
         if by:
             print("    dated, flags alone -> after gate: " + "; ".join(f"{k} {v[1]}->{v[2]} of {v[0]}" for k, v in sorted(by.items())))
-    (D / "baselines" / "nli_summary.json").write_text(json.dumps(
-        [{"model": r[0], "P": r[1], "R": r[2], "F1": r[3], "AP": r[4], "AUC": r[5], "TP": r[6], "FP": r[7], "FN": r[8],
-          "dated": r[9]} for r in rows], indent=1))
+    (CACHE / "nli_summary.json").write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

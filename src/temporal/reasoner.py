@@ -46,6 +46,11 @@ ALLEN_RELATIONS = frozenset(
     }
 )
 
+# Relations in which two intervals share at most a boundary point: a disagreement
+# between claims standing in one of these is claim evolution, not contradiction
+# (the temporal gate, paper Eq. 3).
+SEQUENTIAL_RELATIONS = frozenset({"before", "after", "meets", "met_by"})
+
 # Collapses the 13-relation algebra down to the project's original 5-bucket
 # view, for callers that only need the coarse distinction.
 _COARSE_RELATION = {
@@ -205,3 +210,10 @@ def detect_temporal_inconsistencies(
                 }
             )
     return issues
+
+
+def is_sequential(
+    start_a: str | None, end_a: str | None, start_b: str | None, end_b: str | None
+) -> bool:
+    """True when the two date ranges stand in a sequential Allen relation."""
+    return compare_ranges(start_a, end_a, start_b, end_b) in SEQUENTIAL_RELATIONS

@@ -83,6 +83,7 @@ _MONTHS = (
     "january february march april may june july august september october november december "
     "jan feb mar apr jun jul aug sep sept oct nov dec"
 ).split()
+_MONTH_PREFIXES = frozenset(m[:3] for m in _MONTHS)
 _WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
 _DATE_RE = re.compile(
     r"\b(?:(?P<m1>" + "|".join(_MONTHS) + r")\.?\s+(?P<d1>\d{1,2})(?:st|nd|rd|th)?"
@@ -165,10 +166,10 @@ def _numbers(tokens: list[str]) -> dict[str, set[float]]:
         else:
             continue
         prev = tokens[i - 1] if i else ""
-        if prev[:3] in {m[:3] for m in _MONTHS}:
+        if prev[:3] in _MONTH_PREFIXES:
             continue  # "June 1"
         unit = next((t for t in tokens[i + 1 : i + 4] if t not in _STOPWORDS and t not in _NUMBER_WORDS and not t[0].isdigit()), None)
-        if unit and len(unit) > 1 and unit[:3] not in {m[:3] for m in _MONTHS}:
+        if unit and len(unit) > 1 and unit[:3] not in _MONTH_PREFIXES:
             found.setdefault(_stem(unit), set()).add(value)
     return found
 
@@ -216,7 +217,7 @@ def check_arguments(sentence_a: str, sentence_b: str) -> ArgumentVerdict:
     if shared:
         na, nb = _numbers(ta), _numbers(tb)
         for unit in set(na) & set(nb):
-            if na[unit] != nb[unit] and not (na[unit] <= nb[unit] and nb[unit] <= na[unit]):
+            if na[unit] != nb[unit]:
                 return ArgumentVerdict(CONFLICT, f"different numbers for '{unit}': {sorted(na[unit])} vs {sorted(nb[unit])}")
         cue_a, cue_b = _cue_near_shared(ta, shared), _cue_near_shared(tb, shared)
         if bool(cue_a) != bool(cue_b):
@@ -247,11 +248,13 @@ def contradicts(mode: str, sentence_a: str, sentence_b: str, nli_score, tau_n: f
     ``nli_score(a, b) -> float`` is only called by the modes that use NLI:
       nli       NLI >= tau_n (the original detector)
       filtered  NLI, minus pairs the argument check calls duplicate/different_event
-      argument  argument conflict only (default; NLI failed on real pools)
+      argument  argument conflict only (built on LLM-judge labels; weak on the human labels)
       hybrid    argument conflict, or NLI on pairs the argument check could not explain
     """
     if mode not in CONTRADICTION_MODES:
         raise ValueError(f"unknown contradiction mode {mode!r}; expected one of {CONTRADICTION_MODES}")
+    if mode == "nli":  # the default: no argument analysis needed
+        return nli_score is not None and (nli_score(sentence_a, sentence_b) or 0.0) >= tau_n
     verdict = check_arguments(sentence_a, sentence_b)
     if mode == "argument":
         return verdict.is_conflict

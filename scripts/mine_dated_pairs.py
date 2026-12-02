@@ -21,8 +21,11 @@ import glob
 import json
 from pathlib import Path
 
+import sys
+
 ROOT = Path(__file__).resolve().parent.parent
-D = ROOT / "data" / "evaluation"
+sys.path.insert(0, str(ROOT))
+from scripts.eval_common import D, pair_key as key  # noqa: E402
 
 
 def main() -> None:
@@ -39,7 +42,6 @@ def main() -> None:
         pub = ((d.get("source_article") or {}).get("published_at") or "")[:10]
         for e in d.get("events", []):
             dates.setdefault(e["sentence"].strip(), pub)
-    key = lambda a, b: tuple(sorted((a.strip(), b.strip())))  # noqa: E731
     skip = set()
     for pool in args.exclude:
         for p in json.loads((D / f"{pool}_blind.json").read_text(encoding="utf-8")):

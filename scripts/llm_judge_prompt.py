@@ -24,8 +24,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "data" / "evaluation"
-POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
-             "relation_pool": "relation", "relation_pool2": "relation"}
+import sys
+
+sys.path.insert(0, str(ROOT))
+from scripts.annotate import POOL_TASK as _ALL_POOLS  # noqa: E402
+
+POOL_TASK = {pool: task for pool, task in _ALL_POOLS.items() if task in ("contradiction", "same_claim", "relation")}
 QUESTION = {
     "contradiction": "Do A and B contradict each other? Follow the two steps of the 'Contradiction?' section.",
     "same_claim": "Do A and B report the same claim? Follow the 'Same claim?' section.",

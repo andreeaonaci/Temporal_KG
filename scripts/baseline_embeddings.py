@@ -19,9 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from scripts.baseline_nli import average_precision, roc_auc, wilson  # noqa: E402
+from scripts.baseline_nli import average_precision, roc_auc  # noqa: E402
+from scripts.eval_common import D, load_file, wilson  # noqa: E402
 
-D = ROOT / "data" / "evaluation"
 CACHE = D / "baselines"
 # name, pooling, text prefix
 MODELS = [
@@ -81,8 +81,7 @@ def prf(y: list[bool], s: list[float], t: float) -> tuple[int, int, int, float]:
 
 def main() -> None:
     pairs = json.loads((D / "semantic_ablation_pairs_full.json").read_text())
-    gold = {i["id"]: i["same_claim"] for i in json.loads((D / "human" / "semantic_ablation__adjudicated.json").read_text())["items"]
-            if i["same_claim"] is not None}
+    gold = load_file(D / "human" / "semantic_ablation__adjudicated.json", "same_claim")
     ids = [p["id"] for p in pairs if p["id"] in gold]
     y = [gold[i] for i in ids]
     print(f"semantic_ablation: {len(ids)} pairs, {sum(y)} same claim (reconciled)\n")

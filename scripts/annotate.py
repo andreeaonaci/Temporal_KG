@@ -58,12 +58,30 @@ TASKS = {
         "question": "How do A and B relate, given their dates?",
         "options": [("Contradiction", "contradiction"), ("Evolution", "evolution"),
                     ("Consistent", "consistent"), ("Unrelated", "unrelated"), ("Unsure", None)],
-        "guide": "Contradiction: same event, same time, incompatible facts. Evolution: the same process at "
-        "different times (proposed, then signed). Consistent: compatible reports. Unrelated: different events.",
+        "guide": "The dates are the publication dates of the two articles. Contradiction: the two statements are "
+        "about the same story at the same time and cannot both be true. Evolution: the same story at different "
+        "times, where the later statement updates the earlier one (a role, then an exclusion; proposed, then "
+        "signed). Consistent: compatible statements. Unrelated: different stories after all. "
+        "Full rules: data/evaluation/GUIDELINES.md.",
     },
 }
-POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim"}
+POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
+             "relation_pool": "relation"}
 FAST_SECONDS = 3.0  # an answer faster than this is kept but marked, see label_pairs.py history
+
+
+_MARKUP = re.compile(r"<[^>]*>?|https?://\S+|&[a-z]+;")
+
+
+def readable(text: str) -> str:
+    """Display form only: no HTML, links or blank runs. Ids and stored data are unchanged."""
+    lines = (re.sub(r"[ \t]+", " ", line).strip() for line in _MARKUP.sub(" ", text or "").splitlines())
+    out = "\n".join(line for line in lines if line)
+    if len(out.split()) < 5:
+        return (out + "\n[no readable text: answer Unsure]").strip()
+    if len(out) > 150 and re.search(r"[A-Za-z0-9,]$", out):
+        out += " [\u2026]"  # cut in the source, not by the page
+    return out
 
 
 def load_units(pairs_path: Path, annotator: str) -> list[dict]:
@@ -71,7 +89,7 @@ def load_units(pairs_path: Path, annotator: str) -> list[dict]:
     units: dict[tuple, dict] = {}
     for p in json.loads(pairs_path.read_text(encoding="utf-8")):
         key = tuple(sorted((p["sentence_a"].strip(), p["sentence_b"].strip())))
-        unit = units.setdefault(key, {"ids": [], "a": p["sentence_a"].strip(), "b": p["sentence_b"].strip(),
+        unit = units.setdefault(key, {"ids": [], "a": readable(p["sentence_a"]), "b": readable(p["sentence_b"]),
                                        "date_a": p.get("date_a"), "date_b": p.get("date_b")})
         unit["ids"].append(p["id"])
     out = list(units.values())

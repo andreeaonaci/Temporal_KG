@@ -36,6 +36,20 @@ Answer in two steps.
 **Unsure** only when the text does not let you decide step 1 or step 2, for instance a link or
 a site name with no content. Not when the case is merely hard.
 
+### Contradiction or evolution? (`relation_pool`)
+
+The pairs you both called incompatible in `nli_ablation`, now shown with the publication dates
+of the two articles. Pick one:
+
+- **Contradiction**: the same story at the same time, and both statements cannot be true.
+- **Evolution**: the same story at different times, where the later statement updates the
+  earlier one (Huawei had a role, later Romania excluded it; a deal proposed, later signed).
+- **Consistent**: on reflection, both can be true together.
+- **Unrelated**: on reflection, different stories.
+
+Publication dates are a proxy for when the reported facts hold; use the text when it states a
+different time ("last year", "in 2019").
+
 ## Worked examples (from the pools)
 
 | # | A | B | Answer | Why |
@@ -50,6 +64,10 @@ a site name with no content. Not when the case is merely hard.
 | 8 | Twelve people were injured in the June 1 drone strike | Only two people were injured in the June 1 drone strike | Contradiction | Same event, incompatible numbers |
 
 ## Procedure
+
+Relation pool (the temporal gate on real news): label `relation_pool` independently, then
+reconcile it the same way, then run `python scripts/score_relation_pool.py`.
+
 
 1. **Independent labels** (done, version 1): kept as they are and reported with Cohen's κ.
 2. **Agree on this file** (examples 4 and 5 especially).

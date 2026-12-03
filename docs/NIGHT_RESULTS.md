@@ -104,13 +104,31 @@ references); new Table V (comparison with established models); discussion names 
 coreference as the fix for the remaining errors. Compiles without errors, **10 pages** (needs
 trimming for an 8-page limit).
 
+## Corpus B dated pool (B1)
+
+- Corpus B (2,010 relevant 2023 articles): extraction run locally (37,659 events), then the claim
+  grouping, NLI and dated-pair mining. 14,790 within-group claim pairs; 3,311 flagged by NLI.
+- `relation_poolB`: 150 pairs, seeded stratified sample (`mine_dated_pairs.py --sample 150 --min-words 8`):
+  60 NLI-flagged on different days (the gate calls these evolution), 52 flagged on the same day
+  (the gate keeps them as contradictions), 38 not flagged (recall). At most 2 pairs per group: one
+  over-merged group alone held 8,001 of 12,503 candidates. Fragments, links, @handles and broken
+  encoding are filtered out.
+- Expect some boilerplate (paywall text, "forward-looking statements") → label it **Unrelated**, it
+  takes seconds. About half the pairs are real news updates (casualty counts revised, NATO before
+  and after Vilnius) — good evolution and contradiction material.
+- Scaling problems found on the way (S1–S3 in NIGHT_PLAN.md): two fixed, **S3 open, and it will hit
+  the server rebuild** (event-level NLI check, ~1.1M pairs on Corpus B).
+
 ## What you need to do
 
 1. Label, each person separately (≈15–40 min each):
    `python scripts/annotate.py --pool extract_events --annotator <name>` (also `extract_times`,
-   `extract_entities`, `lifecycle_states`, `relation_pool2`).
-2. Reconcile `relation_pool2` (`--adjudicate relation_pool2 --annotators andreea petrut`).
+   `extract_entities`, `lifecycle_states`, `relation_pool2`, `relation_poolB`).
+2. Reconcile the relation pools (`--adjudicate relation_pool2 --annotators andreea petrut`, same for
+   `relation_poolB`).
 3. Then: `python scripts/score_extraction.py andreea petrut` and
-   `python scripts/score_relation_pool.py --pool relation_pool2`; fill the commented
-   "Extraction and lifecycle accuracy" paragraph in paper.tex.
-4. Not done: full test-suite re-run after tonight's scripts; page trimming; server rebuild.
+   `python scripts/score_relation_pool.py --pool relation_pool2` (and `--pool relation_poolB`); fill the
+   commented "Extraction and lifecycle accuracy" paragraph in paper.tex.
+4. Decide S3 before the server rebuild reaches corroboration (batch NLI on GPU, or skip the
+   event-level check — the paper reports claims). The server also needs `git pull` for the S1/S2 fixes.
+5. Not done: page trimming; drafting the two papers as separate files (waits for your split decision).

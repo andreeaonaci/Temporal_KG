@@ -86,7 +86,7 @@ For each component, compare with what is established in open source, on the **hu
 
 | # | Bottleneck | Status | What was done / what remains |
 |---|---|---|---|
-| B1 | Tiny real-data evidence for the gate (35 pairs, 2 contradictions, 8 evolutions) | 🔄 | `relation_pool2` (158 pairs, recall side) ready for labels; try a dated pool from **Corpus B** tonight; rebuild pool after the server run |
+| B1 | Tiny real-data evidence for the gate (35 pairs, 2 contradictions, 8 evolutions) | 📝 | `relation_pool2` (158 pairs, recall side) ready for labels; `relation_poolB` (150, Corpus B) ready too; rebuild pool after the server run |
 | B2 | Extraction quality never measured | ⏳ | pools + scorer ready (`extract_events/times/entities`); needs your labels |
 | B3 | Lifecycle verification never evaluated | ⏳ | pool + scorer ready (`lifecycle_states`); if results are weak, move it to "proposed mechanism" |
 | B4 | Annotators are the authors; κ 0.27–0.47 | 📝 | disclosed; LLM judges as an external check; plan an external annotator on a 20% subset |
@@ -102,7 +102,7 @@ For each component, compare with what is established in open source, on the **hu
       news reports, temporal knowledge conflicts, and time-aware contradiction annotation.
 - ✅ P3. `docs/PAPER_SPLIT.md`: two papers (conference + workshop), what goes where, the
       novelty claim of each, and the venue fit.
-- [ ] P4. B1: build a dated pool from Corpus B (2023) if extraction can run locally tonight.
+- [x] P4. B1: `relation_poolB` (150 dated pairs from Corpus B, stratified, ready to label). See NIGHT_RESULTS.
 - [x] P5. Code cleanup: 4 review passes (reuse, simplification, efficiency, altitude), then:
   - new `scripts/eval_common.py`: one label loader (first-pass answer, Unsure dropped, guideline examples
     excluded for every `llm_*` judge), one gold rule (reconciled, else agreed), one kappa / P-R-F1 / Wilson;
@@ -118,3 +118,11 @@ For each component, compare with what is established in open source, on the **hu
   - Skipped (would change outputs or files): renaming the August judge files, embedding de-duplication in
     the (cached) baseline scripts, storing the task inside pool files.
 - [ ] P6. Wrap-up: tests, compile, commit, results file.
+
+### ⚠️ Scaling problems found on Corpus B (2,010 articles) — matter for the server rebuild
+
+| | Problem | Status |
+|---|---|---|
+| S1 | `embed_many` embedded a whole event-type bucket in one forward pass → **killed, out of memory** (7 GB) | ✅ fixed (`e551100`): batches of 64, identical embeddings |
+| S2 | semantic merge compared pairs in a pure-Python loop (~45M pairs for PolicyStatement alone) | ✅ fixed (`e551100`): block matrix products, identical pairs |
+| S3 | **event-level** contradiction check: every pair inside an event group goes through NLI one at a time on CPU. Corpus B has event groups of 1,235 / 516 / 337 sentences → **1.1M pairs, days**. Claim groups are small (largest 16, 2,886 pairs in total). | ⛔ open. Corpus B was run claims-only (the dated pools use claims). For the server: batch NLI on GPU and/or skip the event-level check (the paper reports claims). Decide in the morning — capping changes output. |

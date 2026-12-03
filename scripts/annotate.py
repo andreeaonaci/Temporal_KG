@@ -112,7 +112,7 @@ TASKS = {
     },
 }
 POOL_TASK = {"nli_ablation": "contradiction", "semantic_ablation": "same_claim", "mined_pairs": "same_claim",
-             "relation_pool": "relation", "relation_pool2": "relation", "relation_review": "relation_review",
+             "relation_pool": "relation", "relation_pool2": "relation", "relation_poolB": "relation", "relation_review": "relation_review",
              "extract_events": "extract_event", "extract_times": "extract_time",
              "extract_entities": "extract_entity", "lifecycle_states": "lifecycle_state"}
 FAST_SECONDS = 3.0  # an answer faster than this is kept but marked, see label_pairs.py history

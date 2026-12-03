@@ -99,22 +99,26 @@ class SemanticSimilarityScorer:
         torch = self._torch
         cleaned = [t if t and t.strip() else " " for t in texts]
         try:
-            with torch.no_grad():
-                encoded = self._tokenizer(
-                    cleaned,
-                    padding=True,
-                    truncation=True,
-                    max_length=128,
-                    return_tensors="pt",
-                )
-                output = self._model(**encoded)
-                token_embeddings = output.last_hidden_state
-                attention_mask = encoded["attention_mask"].unsqueeze(-1).float()
-                summed = (token_embeddings * attention_mask).sum(dim=1)
-                counts = attention_mask.sum(dim=1).clamp(min=1e-9)
-                pooled = summed / counts
-                normed = torch.nn.functional.normalize(pooled, p=2, dim=1)
-                return [row.tolist() for row in normed]
+            rows: list[list[float]] = []
+            # Batched: one forward pass over a whole corpus bucket ran out of memory (2,010 articles).
+            for start in range(0, len(cleaned), 64):
+                with torch.no_grad():
+                    encoded = self._tokenizer(
+                        cleaned[start : start + 64],
+                        padding=True,
+                        truncation=True,
+                        max_length=128,
+                        return_tensors="pt",
+                    )
+                    output = self._model(**encoded)
+                    token_embeddings = output.last_hidden_state
+                    attention_mask = encoded["attention_mask"].unsqueeze(-1).float()
+                    summed = (token_embeddings * attention_mask).sum(dim=1)
+                    counts = attention_mask.sum(dim=1).clamp(min=1e-9)
+                    pooled = summed / counts
+                    normed = torch.nn.functional.normalize(pooled, p=2, dim=1)
+                    rows.extend(row.tolist() for row in normed)
+            return rows
         except Exception as exc:  # pragma: no cover - environment dependent
             log.warning("Embedding batch failed (%s); skipping semantic match.", exc)
             return [None] * len(texts)
@@ -133,3 +137,25 @@ class SemanticSimilarityScorer:
 
     def is_match(self, a: list[float] | None, b: list[float] | None) -> bool:
         return self.cosine_similarity(a, b) >= self.threshold
+
+    def matching_pairs(self, embeddings: list[list[float] | None]) -> list[tuple[int, int]]:
+        """All (i, j), i < j, with is_match true; matrix products in row blocks.
+
+        Same decisions as calling is_match on every pair (float64, as Python
+        floats), but usable on buckets of ~10k sentences where the pure-Python
+        double loop would take days.
+        """
+        import numpy as np
+
+        idx = [k for k, e in enumerate(embeddings) if e is not None]
+        if len(idx) < 2:
+            return []
+        m = np.asarray([embeddings[k] for k in idx], dtype=np.float64)
+        out: list[tuple[int, int]] = []
+        for start in range(0, len(idx), 512):
+            sims = np.clip(m[start : start + 512] @ m.T, -1.0, 1.0)
+            for r, c in zip(*np.nonzero(sims >= self.threshold)):
+                i, j = start + int(r), int(c)
+                if i < j:
+                    out.append((idx[i], idx[j]))
+        return out

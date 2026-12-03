@@ -464,14 +464,8 @@ class CorroborationAnalyzer:
                 continue
             sentences = [representative_sentence[key] for key in bucket_keys]
             embeddings = self._semantic.embed_many(sentences)
-            for i in range(len(bucket_keys)):
-                if embeddings[i] is None:
-                    continue
-                for j in range(i + 1, len(bucket_keys)):
-                    if embeddings[j] is None:
-                        continue
-                    if self._semantic.is_match(embeddings[i], embeddings[j]):
-                        union(bucket_keys[i], bucket_keys[j])
+            for i, j in self._semantic.matching_pairs(embeddings):
+                union(bucket_keys[i], bucket_keys[j])
 
         components: dict[str, list[str]] = {}
         for key in keys:

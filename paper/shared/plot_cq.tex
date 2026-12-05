@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar=0.6pt, scale only axis, width=5.3cm, height=2.1cm, bar width=5pt,
+  xmode=log, xmin=1, xmax=4000, log basis x=10, xtick={1,10,100,1000}, xticklabels={1,10,100,1000},
+  symbolic y coords={CQ3 bilateral events, CQ2 institutions, CQ1 economic events},
+  ytick=data, yticklabel style={font=\scriptsize}, enlarge y limits=0.3,
+  nodes near coords, nodes near coords style={font=\scriptsize}, point meta=rawx,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);}, xlabel={Count (log scale)}]
+\addplot[fill=lC, draw=gC] coordinates {(1146,CQ3 bilateral events) (28,CQ2 institutions) (355,CQ1 economic events)};
+\addplot[fill=evtC, draw=evtC] coordinates {(297,CQ3 bilateral events) (3,CQ2 institutions) (88,CQ1 economic events)};
+\legend{article level, event level}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\def\u{0.0062}
+\fill[lC!60] (0,0) rectangle (851*\u,0.36);
+\fill[clmF] (851*\u,0) rectangle (874*\u,0.36);
+\fill[badF] (874*\u,0) rectangle (890*\u,0.36);
+\fill[timF] (890*\u,0) rectangle (898*\u,0.36);
+\draw[gC, line width=0.4pt] (0,0) rectangle (898*\u,0.36);
+\node at (425*\u,0.18) {unresolved (single source) \textbf{851}};
+\node[anchor=west, text=clmC] at (898*\u+0.08,0.33) {weakly supported \textbf{23}};
+\node[anchor=west, text=badC] at (898*\u+0.08,0.08) {contradictory \textbf{16}};
+\node[anchor=west, text=timC] at (898*\u+0.08,-0.17) {corroborated \textbf{8}};
+\node[anchor=south west, inner sep=0pt] at (0,0.44) {CQ4: verification labels of the 898 claim groups};
+\end{tikzpicture}

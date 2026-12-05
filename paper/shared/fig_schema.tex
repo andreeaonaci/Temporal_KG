@@ -1,0 +1,38 @@
+% Property-graph schema of the temporal KG as loaded into Neo4j
+% (src/graph/cypher.py). Node labels with their main properties; every edge
+% is created with MERGE. Uses the colours of macros.tex.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\scriptsize,
+  >={Stealth[length=3pt,width=2.6pt]},
+  lab/.style={draw=#1C, fill=#1F, line width=0.6pt, rounded corners=2pt,
+    align=left, inner sep=3pt, text width=3.05cm},
+  edge/.style={->, line width=0.55pt, draw=#1},
+  rel/.style={font=\fsix\ttfamily, fill=white, inner sep=1pt},
+]
+\node[lab=evt] (ev) at (0,0)
+  {\textbf{\color{evtC}:Event}\\[1pt]
+   {\fsix id, type (11 types), trigger,\\ sentence, confidence,\\ event\_key, start\_date, end\_date}};
+\node[lab=ent] (en) at (-4.6,0)
+  {\textbf{\color{entC}:Entity}\\[1pt]
+   {\fsix id, name, canonical\_name,\\ type, aliases}};
+\node[lab=tim] (te) at (4.6,0)
+  {\textbf{\color{timC}:TemporalExpression}\\[1pt]
+   {\fsix text, kind, normalized\_value,\\ granularity, resolved,\\ start\_date, end\_date}};
+\node[draw=gC, fill=bgF, line width=0.6pt, rounded corners=2pt,
+  align=left, inner sep=3pt, text width=3.05cm] (ar) at (0,-3.0)
+  {\textbf{:Article}\\[1pt]
+   {\fsix id, url, title, published\_at,\\ language, source\_domain}};
+\node[lab=clm] (cl) at (0,2.75)
+  {\textbf{\color{clmC}:Claim}\\[1pt]
+   {\fsix id, claim\_key, event\_key, text,\\ event\_type, temporal\_id}};
+
+\draw[edge=entC] (ev) -- node[rel, above] {INVOLVES} node[rel, below] {\{role\}} (en);
+\draw[edge=timC] (ev) -- node[rel, above] {HAS\_TIME} (te);
+\draw[edge=clmC] (cl) -- node[rel, right] {RELATED\_TO} (ev);
+\draw[edge=gC] (ev) -- node[rel, right, pos=0.45] {REPORTED\_IN} (ar);
+\draw[edge=gC] (en.south) |- node[rel, pos=0.25, left] {REPORTED\_IN} ([yshift=3pt]ar.west);
+\draw[edge=gC] (ar.west) ++(0,-3pt) -| node[rel, pos=0.75, right] {MENTIONS} ([xshift=6pt]en.south);
+\draw[edge=gC] (te.south) |- node[rel, pos=0.25, right] {REPORTED\_IN} (ar.east);
+\draw[edge=gC] (cl.east) -- ++(5.6,0) |- node[rel, pos=0.12, right] {REPORTED\_IN} ([yshift=-6pt]ar.east);
+\draw[edge=entC] (en.north) ++(-0.6,0) -- ++(0,0.55) -| node[rel, pos=0.25, above] {RELATED\_TO \{relation\}} ([xshift=0.6cm]en.north);
+\end{tikzpicture}

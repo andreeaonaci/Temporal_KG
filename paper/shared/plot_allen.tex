@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \r/\as/\ae/\bs/\be/\col [count=\i] in {
+  before/0/0.9/1.5/2.7/timC, meets/0/1.2/1.2/2.6/timC,
+  overlaps/0/1.6/1.0/2.6/evtC, starts/0/1.0/0/2.4/evtC, during/0.8/1.8/0/2.6/evtC,
+  finishes/1.5/2.6/0/2.6/evtC, equals/0/2.2/0/2.2/evtC}{
+  \pgfmathsetmacro\y{-0.46*\i}
+  \node[anchor=east, text=\col] at (1.75,\y) {\emph{\r}};
+  \fill[\col] (2.0+\as,\y+0.06) rectangle (2.0+\ae,\y+0.15);
+  \fill[\col!35] (2.0+\bs,\y-0.13) rectangle (2.0+\be,\y-0.04);
+}
+\draw[timC, line width=0.6pt] (4.85,-0.3) -- ++(0.08,0) |- (4.85,-1.08);
+\node[anchor=west, text=timC, align=left, font=\scriptsize] at (5.0,-0.69) {$\mathrm{SEQ}$: at most a shared\\boundary $\Rightarrow$ \textbf{evolution}};
+\draw[evtC, line width=0.6pt] (4.85,-1.22) -- ++(0.08,0) |- (4.85,-3.38);
+\node[anchor=west, text=evtC, align=left, font=\scriptsize] at (5.0,-2.3) {$\mathrm{COIN}$: the intervals\\coincide $\Rightarrow$\\\textbf{contradiction}};
+\end{tikzpicture}

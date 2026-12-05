@@ -1,0 +1,1249 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% Full paper: the whole system (construction, ontology, adjudication) and its
+% evaluation, as one self-contained paper (target 12 pages, hard limit 15).
+% Build:  latexmk -pdf full_paper.tex   (runs pdflatex + bibtex)
+
+\usepackage{iftex}
+\ifXeTeX % Times clone when compiled with XeTeX/Tectonic; pdfLaTeX keeps IEEEtran's Times
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{balance}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\input{../shared/macros}
+\graphicspath{{../figures/}}
+
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\title{Contradiction or Evolution? A Temporal Knowledge Graph of\\
+China--Romania News with Time-Aware Claim Adjudication}
+
+\author{
+\IEEEauthorblockN{Andreea-Maria Onaci}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{Technical University of Cluj-Napoca}\\
+Cluj-Napoca, Romania\\
+andreea.onaci@campus.utcluj.ro}
+\and
+\IEEEauthorblockN{Petruț-Betuel Paul}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{Technical University of Cluj-Napoca}\\
+Cluj-Napoca, Romania\\
+petrut.paul@campus.utcluj.ro}
+}
+
+\maketitle
+
+\begin{abstract}
+News about a bilateral relationship arrives in several languages, repeats
+itself across outlets and changes over time: an agreement is proposed, then
+signed, then ratified. We present a system that turns such a stream into a
+temporal knowledge graph (TKG) and decides what to make of reports that
+disagree, with China--Romania relations as the testbed. The graph follows an
+explicit ontology (11 event types aligned with CAMEO and IPTC, an OWL-Time
+compatible time model, a lifecycle per event type, and a claim layer for
+provenance) and is built by an incremental, multilingual pipeline. Reports
+of the same claim are grouped with sentence embeddings, their disagreement is
+scored with natural language inference (NLI), and a disagreement is labelled
+\emph{evolution} rather than \emph{contradiction} when the two reports' time
+intervals stand in a sequential Allen relation. Two annotators labelled real
+report pairs blind and reconciled them under a written guideline. Of 34
+pairs both judged incompatible without dates, only 2 remained contradictions
+once the publication dates were shown; LLM judges that agree with the dateless
+human labels only at chance level flag exactly these two pairs. The Allen
+gate reclassifies every evolution pair NLI flagged; the errors that remain
+are compatible same-day reports, an event-identity problem. At scale, the
+weakest link is relevance: only 3 of 40 audited articles that mention both
+countries concern the relationship.
+\end{abstract}
+
+\begin{IEEEkeywords}
+temporal knowledge graph, event ontology, contradiction detection, natural
+language inference, Allen interval algebra, annotation, LLM-as-a-judge, news
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Economic, diplomatic and cultural ties between China and Romania have grown
+since the Belt and Road Initiative reached Central and Eastern Europe.
+Coverage of this relationship is spread across state-aligned outlets (e.g.\
+Xinhua, CGTN), the Romanian business and political press and international
+wires, in at least three languages. An analyst who asks \emph{what happened,
+when, and how certain we are} cannot answer by keyword search: the same event
+is reported many times, reports are translated and republished, and later
+reports legitimately update earlier ones.
+
+Temporal knowledge graphs attach a time to every
+fact~\cite{trivedi2019dyrep,gottschalk2019eventkg} and suit this task.
+Building one from a news stream, however, requires decisions that general
+resources do not make for a specific domain (which event types, how partial
+times are represented, how a report is kept apart from the event it
+reports), and it raises a problem that storing a time per fact does not
+solve: what to do when reports disagree. ``Romania and China are negotiating
+an energy agreement'' (March) and ``Romania and China signed an energy
+agreement'' (June) are incompatible as sentences, and an NLI model says so;
+as reports they are consistent, because they describe two stages of one
+process. A system that counts such pairs as contradictions reports a
+contested relationship where there is only progress.
+
+We ask four research questions. \textbf{RQ1:} How can a TKG of a bilateral
+relationship be specified and built from multilingual news so that every
+fact stays traceable to its source and time? \textbf{RQ2:} Can the exact
+qualitative relation between two reports' time intervals separate
+contradiction from evolution, and how does it compare with the time-distance
+representation of prior fact-checking work? \textbf{RQ3:} How do the
+adjudication components behave on real news as judged by people, and how
+much do the human labels themselves depend on knowing when each report was
+made? \textbf{RQ4:} Where does the pipeline fail at scale?
+
+Our contributions are:
+\begin{enumerate}
+  \item an \textbf{event ontology for bilateral relations}, derived from
+        competency questions and realised as a Neo4j property graph with
+        provenance on every node (Section~\ref{sec:ontology});
+  \item an \textbf{incremental construction pipeline} that keeps the
+        original text, the translation and the source of every fact
+        (Section~\ref{sec:system});
+  \item a \textbf{time-aware claim adjudication} method combining semantic
+        grouping, NLI, a gate over the 13 Allen
+        relations~\cite{allen1983interval} and lifecycle verification
+        (Section~\ref{sec:adjudication});
+  \item a \textbf{human-validated evaluation} that measures how time context
+        changes contradiction labels, explains a disagreement between LLM
+        judges and people, compares each component with established models,
+        and audits relevance on an 18,002-article corpus
+        (Sections~\ref{sec:setup}--\ref{sec:discussion}).
+\end{enumerate}
+The pipeline itself is conventional. The findings we consider new concern
+the labels: contradiction annotation without time context overcounts
+contradictions between news reports, and the agreement between LLM judges
+and people depends on the time context given to both.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph*{Temporal knowledge graphs and event resources}
+Most TKG research addresses representation learning and completion over
+existing graphs~\cite{trivedi2019dyrep,jain2020timeplex,dasgupta2018hyte,garcia2018tkge,kazemi2020dynamic},
+or derives validity times for facts already in a graph~\cite{leblay2018validity};
+general knowledge bases attach validity qualifiers to
+facts~\cite{hoffart2013yago2,vrandecic2014wikidata}.
+EventKG~\cite{gottschalk2019eventkg} integrates events and temporal relations
+from encyclopedic sources, and the Simple Event Model~\cite{vanhage2011sem}
+describes events by actors, places and times with few commitments.
+GDELT~\cite{leetaru2013gdelt} and ICEWS~\cite{boschee2015icews} extract
+event records from worldwide news with the CAMEO
+taxonomy~\cite{gerner2002cameo}, which codes interactions between political
+actors; machine-coded event data are known to contain many false and
+duplicated events~\cite{hammond2014gdelt}. Through its search API GDELT
+provides no article text and no fine-grained time normalisation, so we use
+it for discovery only. NewsReader~\cite{vossen2016newsreader} builds
+event-centric knowledge graphs from news with a full NLP
+pipeline~\cite{rospocher2016eckg}, the closest system to ours in scope. Our
+ontology is narrower than these resources: it fixes the event types of one
+relationship and adds lifecycles and a claim layer.
+
+\paragraph*{Time and provenance}
+OWL-Time~\cite{cox2017owltime} models instants, intervals and their
+relations; TIMEX3~\cite{pustejovsky2003timebank} is the annotation standard
+for time expressions, produced in normalised form by
+HeidelTime~\cite{strotgen2010heideltime} or SUTime~\cite{chang2012sutime};
+temporal relations between events are annotated and evaluated in
+TempEval-3~\cite{uzzaman2013tempeval3} and MATRES~\cite{ning2018matres}.
+PROV-O~\cite{lebo2013provo} models the derivation of data from sources.
+Ontologies are commonly specified and evaluated through competency
+questions~\cite{gruninger1995ontology,noy2001ontology,ren2014cq,bezerra2013cq}.
+
+\paragraph*{Graph construction from news}
+Construction from text~\cite{zhong2023kgcsurvey,hofer2024kgconstruction}
+ranges from open information extraction~\cite{fader2011reverb} and distant
+alignment with knowledge bases~\cite{elsahar2018trex} to LLM-based builders
+of time-stamped graphs from news~\cite{singhania2024neon,lairgi2025atom}.
+Event extraction follows the trigger-and-argument scheme of
+ACE~\cite{doddington2004ace,ahn2006stages}; rule- and lexicon-based
+extractors remain common in decision-support settings~\cite{hogenboom2016survey}.
+We use trafilatura~\cite{barbaresi2021trafilatura} for boilerplate
+removal~\cite{kohlschutter2010boilerplate}, spaCy~\cite{honnibal2020spacy}
+for parsing and NLLB-200~\cite{nllb2022} for translation.
+
+\paragraph*{Contradiction and time}
+De Marneffe \emph{et al.}~\cite{demarneffe2008contradictions} define
+contradiction as two texts that are extremely unlikely to be true at the
+same time and show that it presupposes deciding whether both describe the
+same event, the task of cross-document event
+coreference~\cite{cybulska2014ecbplus}. Contradiction was studied early as a by-product of textual
+entailment~\cite{dagan2005rte,harabagiu2006negation}, with functional
+relations~\cite{ritter2008contradiction}, and for rumours~\cite{lendvai2016contradiction}.
+Current detectors are NLI cross-encoders trained on
+SNLI~\cite{bowman2015snli} and MNLI~\cite{williams2018mnli} and, for
+robustness, on FEVER~\cite{thorne2018fever}, ANLI~\cite{nie2020anli} and
+WANLI~\cite{liu2022wanli}; models trained on such data are known to rely on
+annotation artefacts and lexical
+heuristics~\cite{gururangan2018artifacts,mccoy2019hans}. Cross-document
+event coreference has progressed with joint and predicted-mention
+models~\cite{barhom2019revisiting,cattan2021crossdoc}, and stance
+detection~\cite{ferreira2016emergent,hardalov2022stance} addresses whether a
+text supports or denies a claim. That a disagreement between statements valid at
+different times is a change rather than a contradiction is established:
+Tsytsarau \emph{et al.}~\cite{tsytsarau2010contradictions} separate
+simultaneous contradictions from changes of opinion,
+FactTrack~\cite{lyu2025facttrack} calls a conflict between story facts a
+contradiction only if their validity intervals overlap,
+ConflictBank~\cite{su2024conflictbank} treats temporal conflicts as a
+category of knowledge conflicts, and PaTeCon~\cite{chen2023patecon} mines
+interval constraints to find conflicting TKG facts. Our gate is therefore not
+new as an idea; it applies the principle with all 13 Allen relations and
+lifecycle models to cross-outlet news. In fact-checking, Allein \emph{et
+al.}~\cite{allein2023implicit} encode the distance between claim and
+evidence as a learned time-bucket embedding, which we compare against, and
+TACV~\cite{barik2024timematters} retrieves evidence from the period a claim
+refers to; VitaminC~\cite{schuster2021vitaminc} builds contrastive evidence
+from revisions of the same article, and time-sensitive question answering
+shows that the correct answer depends on the time of the
+question~\cite{dhingra2022timeaware,zhang2021situatedqa}. Credibility
+assessment more broadly ranges from source
+reputation~\cite{baly2018factuality} and truth
+discovery~\cite{li2016truthdiscovery,dong2015kbt} to cross-document
+evidence~\cite{shu2017fakenews,popat2018credeye}; see Guo \emph{et
+al.}~\cite{guo2022survey} for a survey of automated fact-checking.
+
+\paragraph*{LLM judges and agreement}
+LLMs are widely used as judges and annotators and often agree well with
+people~\cite{zheng2023judging,gilardi2023chatgpt,chiang2023llmeval,tan2024annotation}.
+Agreement is measured with Cohen's $\kappa$~\cite{cohen1960kappa}, read on
+the Landis--Koch scale~\cite{landis1977kappa}; Artstein and
+Poesio~\cite{artstein2008agreement} discuss its use in computational
+linguistics;
+$\kappa$ is low when one class is rare even if raw agreement is
+high~\cite{feinstein1990kappa}.
+
+% =============================================================================
+\section{Problem Definition}
+\label{sec:problem}
+
+\paragraph*{Articles, events and claims}
+An \emph{article} has a URL, a publication time $p$, a source domain $d$,
+its original text and language, and an English translation. An \emph{event}
+is an occurrence of one of the ontology's event types with a trigger word,
+participating entities and a time interval $I=[b,e]$ ($b=e$ for a single
+date); $I$ is \emph{unknown} when no time expression could be linked to the
+event. A \emph{claim} is one sentence of one article that reports an event,
+\begin{equation}
+  c=(s,\ \tau,\ I,\ p,\ d),
+  \label{eq:claim}
+\end{equation}
+with sentence $s$, event type $\tau$, event interval $I$, publication time
+$p$ and source domain $d$. One real-world event normally gives rise to many
+claims. A \emph{claim group} $G$ is a set of claims that the system
+considers to report the same fact.
+
+\paragraph*{Allen relations}
+Two known intervals stand in exactly one of Allen's 13 relations $\Allen$
+(before, meets, overlaps, starts, during, finishes, their six inverses, and
+equals). For claims $a,b$, $\Rel(a,b)\subseteq\Allen$ is the set of relations
+consistent with their intervals: one relation if both are known, all of
+$\Allen$ otherwise. The \emph{sequential} relations
+$\SEQ=\{$before, after, meets, met-by$\}$ share at most a boundary point; the
+\emph{coinciding} relations $\COIN=\Allen\setminus\SEQ$ share more. For
+single-day intervals several relations hold at once, so the implementation
+resolves them in a fixed order: before/after, then equals, then
+meets/met-by, then shared start or end, then containment and overlap. Two
+reports of the same day are therefore \emph{equals}; a single-day report on
+the first day of a multi-day interval is \emph{meets}, i.e.\ sequential.
+
+\paragraph*{Task}
+Given a stream of articles, the system must (i)~keep the articles about both
+countries; (ii)~populate a TKG of entities, events, time expressions,
+articles and claims, each traceable to its article; (iii)~group the claims
+that report the same fact; (iv)~label every disagreeing pair in a group as
+\emph{contradiction} (same occurrence, same time, not both true) or
+\emph{evolution} (different stages of one process, the later updating the
+earlier); and (v)~give each group one of four verification labels,
+\emph{corroborated}, \emph{weakly supported}, \emph{contradictory} or
+\emph{unresolved}.
+
+\paragraph*{Assumptions}
+Reports are processed in English; other languages are machine translated and
+the original is kept. An event's time comes from a time expression in its own
+sentence; without one the interval is unknown and no temporal inference is
+drawn from it. In the human evaluation of the gate the publication date
+stands in for the event time (Section~\ref{sec:setup}).
+
+% =============================================================================
+\section{System and Construction Pipeline}
+\label{sec:system}
+
+The system has four stages (Fig.~\ref{fig:architecture}).
+\emph{Acquisition} turns a URL into a deduplicated, translated,
+relevance-checked article. \emph{Extraction} tags entities, events and time
+expressions and emits one claim per event mention. The \emph{temporal
+knowledge graph} stores the result in Neo4j and answers the competency
+questions in Cypher~\cite{francis2018cypher}. \emph{Claim adjudication}
+groups claims and labels them (Section~\ref{sec:adjudication}). All
+intermediate results are kept in SQLite, under numbered schema migrations,
+and as one JSON file per article, so each stage can be rerun alone; one YAML
+file, overridable by environment variables, holds the configuration. New
+articles are deduplicated against the store and processed without touching
+existing ones.
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{../shared/fig_system}}
+  \caption{Overview of the system on an illustrative running example (NLI scores
+  are schematic). Top: graph construction; articles in several languages
+  pass acquisition (counts: Corpus~B), each event mention in a relevant
+  sentence becomes a claim, and events, participants, times, articles and
+  claims are merged into the temporal knowledge graph. Bottom: claim
+  adjudication; four reports of the deal are grouped, NLI flags four pairs,
+  the Allen gate labels them evolution because each flagged pair is
+  sequential, the lifecycle path negotiating$\to$signed is legal, and the
+  group is corroborated (four articles, three publisher networks).}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{Acquisition}
+\label{sec:acquisition}
+
+Articles are discovered through the GDELT~2.0 DOC API (query
+\texttt{"China" AND "Romania"}; up to 250 stubs per request with URL, title
+and date), through the GDELT Global Knowledge Graph (GKG) in BigQuery for
+historical bulk selection, and through four RSS feeds (Google News, Radio
+Romania International, Radio Free Europe, Bursa.ro); Google News redirect
+links are resolved to the publisher's page. Each URL then passes seven steps.
+\begin{enumerate}
+  \item \emph{URL deduplication} by the SHA-256 hash of the URL.
+  \item \emph{Full-text scraping} with trafilatura (recall-oriented, without
+        comments and tables), by 16 parallel workers with a 1.5~s pause per
+        request and up to three attempts. The DOC API returns no text, so
+        without this step every later module would see headlines only. A body shorter than 500 characters (Chinese, Japanese and
+        Korean characters count three times) is treated as a cookie wall,
+        paywall stub or index page, and the article is kept with its title
+        only, as are pages that cannot be downloaded.
+  \item \emph{Language identification} with langdetect (seeded, on the
+        first 2,000 characters; texts under 50 characters are
+        \emph{unknown}), corrected by the domain: on a country-code domain
+        such as \texttt{.cn} or \texttt{.ro}, a non-English result the domain
+        does not allow is replaced by the domain's language.
+  \item \emph{Translation} to English with NLLB-200 (distilled, 600M
+        parameters), run locally on sentence-packed pieces of at most 400
+        characters with greedy decoding and no repeated trigrams. The
+        original is stored next to the translation; an article whose
+        translation fails is stored with an error status and not
+        processed further.
+  \item \emph{Content deduplication} by the hash of the normalised text,
+        which removes syndicated copies. Reports of one story by different
+        outlets are kept: they are the evidence for corroboration.
+  \item \emph{Relevance}: title and text must match a whole-word alias of
+        China (about 70, from \emph{Beijing} to \emph{Belt and Road}) and one
+        of Romania; an article from an RSS feed assigned to one country needs
+        only an alias of the other. Articles with a sports-competition marker
+        (federation acronyms, sports-section tags) are excluded, since sports
+        are outside the ontology.
+  \item \emph{Persistence} to SQLite and JSON.
+\end{enumerate}
+
+\subsection{Extraction}
+\label{sec:extraction}
+
+\paragraph*{Entities} Five rule passes recognise country aliases (e.g.\
+\emph{PRC}, \emph{România}), a gazetteer of Chinese and Romanian cities,
+persons introduced by a title (\emph{President}, \emph{Ambasadorul}),
+organisations identified by keywords (\emph{Ministry}, \emph{University}) or
+acronyms, and capitalised spans as person candidates, each with a fixed
+confidence from 0.99 for country aliases to 0.74 for capitalised spans.
+Mentions of the spaCy \texttt{en\_core\_web\_sm} recogniser (confidence
+0.85; demonyms ignored) are added, and duplicates are removed by character
+span and type.
+Entities have one of four types (Person, Organization, Location, Country) and
+a canonical name from an alias table; they are not linked to an external
+knowledge base.
+
+\paragraph*{Events} A trigger lexicon per event type (e.g.\ \emph{signed},
+\emph{invested}, \emph{met}) drives a dependency layer, which fires on verb
+lemmas and takes as participants the entities inside the trigger's core
+arguments (subject, object, prepositional object, agent) or, if there are
+none, all entities of the sentence; a regular-expression layer fills the
+(sentence, type) pairs the dependency layer missed and takes all entities of
+the sentence. Each event receives a stable identifier
+and an \emph{event key} built from its type, normalised trigger, participants
+and date.
+
+\paragraph*{Relations} Relations between entities of one sentence come from
+surface patterns (\emph{participated in}, \emph{located in}, \emph{announced
+by}, \emph{invested in}) and from dependency arcs. They are stored but not
+used by any result reported here.
+
+\paragraph*{Time} HeidelTime in news mode annotates TIMEX3 expressions and
+normalises them to ISO~8601, anchoring relative expressions (``last week'')
+at the publication date; a regular-expression normaliser, which also knows
+Romanian month names, is the fallback. Each expression gets a granularity
+(day, week, month, year) and an interval $[b,e]$: a month spans its first to
+its last day, a year 1~January to 31~December, and a duration gets no
+interval. An event is linked to the \emph{first} time expression of its own
+sentence.
+
+\subsection{Loading and Scaling}
+
+Records are loaded in batches with parameterised \texttt{UNWIND}/\texttt{MERGE}
+queries, so repeated loads never duplicate nodes or edges. Two adjudication
+steps did not scale to our larger corpus and were rewritten without changing
+their output: embedding all claims of an event type in one pass exhausted
+memory (7~GB), and the pairwise similarity loop reached about 45 million
+comparisons for one type; both now run in batches over block similarity
+matrices. The within-group NLI check grows quadratically with group size and
+remains open (Section~\ref{sec:limitations}).
+
+% =============================================================================
+\section{Ontology and Graph}
+\label{sec:ontology}
+
+\paragraph*{Requirements}
+The ontology was derived from five competency questions (CQs) fixed before
+construction (Table~\ref{tab:cqs}); an element that no CQ needs was not
+added. A further requirement is traceability: every event, entity mention,
+time expression and claim must point to the article that reported it, and
+the article must keep its original text next to the translation.
+
+\begin{table}[t]
+\caption{Competency Questions and the Elements They Require}
+\label{tab:cqs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.6cm}p{4.3cm}p{2.7cm}@{}}
+\toprule
+\textbf{CQ} & \textbf{Question} & \textbf{Requires} \\
+\midrule
+CQ1 & How did China--Romania economic relations evolve from 2020 to 2026? & economic event types, event time, participants \\
+CQ2 & Which Romanian institutions were most often connected to Chinese companies? & entity types, event participation \\
+CQ3 & Which bilateral trade, diplomatic, cultural or policy events were reported in a given period? & event types, time, both countries as participants \\
+CQ4 & Which claims were contradicted or remained unverified? Which sources produce low-credibility narratives? & claims, sources, publisher networks, verification labels \\
+CQ5 & Which research collaborations involve authors from both countries? & Technology- and EducationCooperation, persons \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Event types}
+Table~\ref{tab:taxonomy} lists the 11 event types. They cover the areas the
+CQs name (economy, diplomacy, culture and education, policy and security) at
+the granularity at which a bilateral event is usually reported in one
+sentence. Each type is aligned with a CAMEO code and an IPTC Media Topic, so
+the graph can be compared with GDELT and with newsroom classifications;
+types with non-state actors or without a CAMEO counterpart are mapped to the
+nearest code and marked.
+
+\begin{table*}[t]
+\caption{Event Types, Their Alignment, and Their Lifecycle States}
+\label{tab:taxonomy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Event type} & \textbf{CAMEO} & \textbf{IPTC Media Topic} & \textbf{Lifecycle states (terminal in italics)} \\
+\midrule
+DiplomaticMeeting      & 04 Consult & Politics/Diplomacy & scheduled, postponed, \emph{held}, \emph{cancelled} \\
+TradeAgreement         & 057 Sign agreement & Economy/Trade & proposed, negotiating, signed, \emph{ratified}, \emph{rejected} \\
+InvestmentProject      & 061 Econ.\ cooperation & Economy/Investment & announced, under construction, suspended, \emph{completed} \\
+InfrastructureProject  & 061 Econ.\ cooperation & Economy/Construction & planned, under construction, suspended, \emph{completed}, \emph{cancelled} \\
+CompanyActivity        & 061 Econ.\ cooperation$^{*}$ & Economy/Companies & announced, launched, expanded, \emph{closed}, \emph{cancelled} \\
+TechnologyCooperation  & 06 Material cooperation & Science/Research & proposed, agreed, implemented, \emph{discontinued} \\
+EducationCooperation   & 05 Diplomatic coop.$^{*}$ & Education & proposed, established, active, \emph{ended} \\
+CulturalExchange       & 05 Diplomatic coop.$^{*}$ & Arts/Culture & planned, postponed, \emph{held}, \emph{cancelled} \\
+PolicyStatement        & 01 Public statement & Politics & announced, reaffirmed, revised, \emph{retracted} \\
+SecurityStatement      & 01 Public statement & Defence & issued, reaffirmed, \emph{retracted} \\
+SanctionOrRestriction  & 163 Embargo, sanctions & Politics/Sanctions & proposed, imposed, extended, \emph{lifted} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize $^{*}$Nearest code; CAMEO has no direct equivalent.}
+\end{table*}
+
+\paragraph*{Time model}
+A \texttt{TemporalExpression} node stores one TIMEX3 expression as found in
+the text: surface form, kind (absolute date, relative date, interval,
+relative interval, deadline, duration), normalised value, granularity,
+whether it was resolved and whether it is ambiguous, the anchor date of a
+relative expression, a confidence, and the interval $[b,e]$ as
+\texttt{start\_date} and \texttt{end\_date}. An \texttt{Event} carries the
+interval of its linked expression in the same two properties. A degenerate
+interval corresponds to an OWL-Time \emph{Instant} and a proper one to an
+\emph{Interval} with \emph{hasBeginning} and \emph{hasEnd}; granularity
+corresponds to the unit of a \emph{DateTimeDescription}. A missing end is
+read as a point, a missing start as an unknown time. The correspondence is
+conceptual, since the graph is a property graph. Allen relations
+(Section~\ref{sec:problem}) are computed on demand, not stored as edges.
+Publication time is kept apart from event time, because a report can
+describe the past.
+
+\paragraph*{Lifecycles}
+Several event types describe processes: an agreement is proposed,
+negotiated, signed and ratified. Each type $\tau$ therefore has a
+finite-state lifecycle $(Q_\tau,E_\tau)$ of 3--5 states
+(Table~\ref{tab:taxonomy}) with legal transitions $E_\tau$ and, per state, a
+natural-language template (e.g.\ ``The trade agreement was signed.''). For
+TradeAgreement, $E_\tau$ is proposed$\to\{$negotiating, signed, rejected$\}$,
+negotiating$\to\{$signed, rejected$\}$, signed$\to\{$ratified,
+rejected$\}$. Self-loops are allowed where repetition is meaningful (a policy
+reaffirmed again, a meeting postponed twice). The lifecycles encode domain
+knowledge about the order in which reports of one process can appear; they
+are hand-authored and not yet validated against the literature on
+diplomatic or economic processes.
+
+\paragraph*{Claims, sources and provenance}
+An extracted event is an interpretation; the sentence in its article is the
+evidence. A \texttt{Claim} node keeps the two apart: it records the
+sentence, event type, event key, claim key (Section~\ref{sec:grouping}),
+participant identifiers and linked time expression, and points to the event
+it reports and to its article. Events, entities and time expressions also
+point to their article, so every fact can be traced to a URL, a publication
+time and a source domain, the information PROV-O expresses with
+\emph{wasDerivedFrom}. Each domain has a prior credibility and belongs to a
+\emph{publisher network} (Section~\ref{sec:prior}). Claim groups and their
+labels are stored next to the graph (SQLite, JSON) and joined with it to
+answer CQ4; they are not yet written into Neo4j.
+
+\paragraph*{Property-graph schema}
+Fig.~\ref{fig:schema} shows the schema. Events point to their participants
+(\texttt{INVOLVES}; its \texttt{role} property is currently always \emph{participant}) and to their time
+(\texttt{HAS\_TIME}); articles point to the entities they mention
+(\texttt{MENTIONS}); extracted relations link entities (\texttt{RELATED\_TO}
+with a \texttt{relation\_id}). Each label has a uniqueness constraint on its
+identifier, a stable hash of its content, and indexes cover publication time,
+source domain, entity type, event type and key, and the dates of time
+expressions. Every node and edge is written with \texttt{MERGE}, so loading
+the same data twice leaves the graph unchanged.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{../shared/fig_schema}}
+\caption{Property-graph schema in Neo4j with the main properties of each node
+label. Every node except \texttt{Article} points to its source article
+(\texttt{REPORTED\_IN}); a \texttt{Claim} links one sentence to the
+\texttt{Event} it reports (\texttt{RELATED\_TO}).}
+\label{fig:schema}
+\end{figure}
+
+% =============================================================================
+\section{Claim Adjudication}
+\label{sec:adjudication}
+
+Adjudication proceeds in five steps. Each step can only demote the verdict
+of the previous one, for a stated reason, so every label can be traced to
+the step that produced it.
+
+\subsection{Source Prior and Publisher Networks}
+\label{sec:prior}
+
+Each article inherits a prior credibility from its domain: 1.0 for a
+configured list of established independent outlets (e.g.\ Reuters, AP, BBC),
+0.65 for state-affiliated outlets (professionally run but not editorially
+independent of a government), 0.5 for any other domain, and a configured
+0.6--0.8 for each RSS feed. Counting distinct domains overstates independent
+support, because media groups republish the same copy under many
+language-specific domains, so each domain is mapped to its publisher network
+before diversity is counted; unmapped domains stand for themselves, so the
+mapping can only lower an inflated count. In the largest such group in our
+data, eight domains reduce to five independent sources, because five of
+them (e.g.\ \texttt{arabic.news.cn}, \texttt{spanish.peopledaily.com.cn})
+belong to Xinhua or People's Daily.
+
+\subsection{Grouping}
+\label{sec:grouping}
+
+Claims are first grouped by an exact \emph{claim key}: event type, event key
+and normalised sentence. Since the sentence is part of the key, this merges
+only identical sentences, typically syndicated copies. Groups of the same
+event type are then merged when the cosine similarity of their
+representative sentences, embedded with
+\texttt{all-MiniLM-L6-v2}~\cite{wang2020minilm,reimers2019sbert} (mean
+pooling over at most 128 tokens) and L2-normalised, reaches $\taum=0.75$. Merging is transitive (union--find with
+a deterministic tie-break) and never crosses event types.
+
+\subsection{Disagreement Score}
+
+Within a group, every pair of distinct sentences is scored by the NLI
+cross-encoder \texttt{nli-deberta-v3-xsmall}~\cite{he2023debertav3}, with
+inputs truncated at 128 tokens. NLI is
+directional, while two independent reports have no natural order, so
+\begin{equation}
+  d(a,b)=\max\bigl(P_{\text{contr}}(a\Rightarrow b),\,P_{\text{contr}}(b\Rightarrow a)\bigr).
+  \label{eq:d}
+\end{equation}
+Pairs with embedding similarity below 0.15 are not scored, because
+MNLI-trained models tend to call off-topic pairs contradictory. The floor is
+deliberately low: genuine contradictions can differ much in wording (``took
+place'' against ``was cancelled'' has similarity 0.19 in our development
+data).
+
+\subsection{Temporal Gate}
+
+A pair is labelled
+\begin{equation}
+  \ell(a,b)=
+  \begin{cases}
+    \textit{evolution}     & d(a,b)\geq\taun,\ \Rel(a,b)\subseteq\SEQ,\\
+    \textit{contradiction} & d(a,b)\geq\taun,\ \text{otherwise},\\
+    \textit{consistent}    & d(a,b)<\taun,
+  \end{cases}
+  \label{eq:gate}
+\end{equation}
+with $\taun=0.5$ (Fig.~\ref{fig:allen}). Since $\Rel(a,b)=\Allen$ when an
+interval is unknown, a pair without temporal evidence is conservatively kept
+as a contradiction.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_allen}
+\caption{Seven of Allen's 13 relations between claims $a$ (dark) and $b$
+(light); the other six are their inverses. A disagreement under a sequential
+relation is evolution, under a coinciding one a contradiction.}
+\label{fig:allen}
+\end{figure}
+
+\subsection{Lifecycle Verification}
+\label{sec:lifecycle}
+
+The gate accepts any sequential disagreement as evolution, including an
+implausible one such as a ratification reported before the signing. When a
+group contains an evolution pair and no contradiction pair, each of its
+claims is assigned the lifecycle state whose template it entails most
+strongly under the same NLI model, if that probability is at least 0.5;
+otherwise the claim stays unclassified. The classified claims, ordered by
+date, form a sequence $q_1,\dots,q_k$; claims without a state or a parseable
+date are skipped, and repeated states (two outlets reporting ``signed'') are
+never a violation. If two consecutive distinct states satisfy
+$(q_i,q_{i+1})\notin E_\tau$, the group is flagged as a lifecycle violation
+and treated as contradictory. The test checks \emph{adjacent} transitions,
+so a legal process whose intermediate stage was never reported (proposed,
+then ratified) is flagged; a test over the transitive closure $E_\tau^{+}$
+would accept it. Claims with the same date are ordered arbitrarily.
+
+\subsection{Verification Labels}
+\label{sec:grouplabels}
+
+A group is \emph{contradictory} if it contains a contradiction pair or a
+lifecycle violation, or if its claims carry more than one event type (a
+safeguard that cannot fire, since grouping never crosses types). Otherwise
+it is \emph{corroborated} with at least three supporting articles from at
+least two publisher networks, \emph{weakly supported} with at least two
+articles, and \emph{unresolved} with one. For ranking, each group also receives
+\begin{equation}
+\begin{split}
+  \mathrm{cred}(G)=\mathrm{clip}_{[0,1]}\bigl(&\bar\pi
+  + \min(0.3,\,0.08(n{-}1))\\
+  &+ \min(0.15,\,0.05(k{-}1)) - 0.35\,\chi\bigr),
+\end{split}
+\end{equation}
+where $\bar\pi$ is the mean prior of its articles, $n$ the number of
+supporting articles, $k$ the number of publisher networks and $\chi=1$ if
+the group is contradictory. The score is not evaluated in this paper.
+
+% =============================================================================
+\section{Evaluation Setup}
+\label{sec:setup}
+
+\paragraph*{Corpora}
+Table~\ref{tab:corpora} summarises the data. Corpus~A is the development
+corpus; all extraction, graph and adjudication results are computed on its
+snapshot of 26~August~2026. Corpus~B tests acquisition at scale: up to
+20,000 articles of 2023 selected from the GKG in which both \texttt{\#RO\#}
+and \texttt{\#CH\#} occur at least twice among the location codes and no
+sports theme is present. Its build took about 11~hours in five resumable
+runs. Three pipeline changes were made after it was built (storing the
+original text, the country-domain language prior, discarding short bodies);
+its counts come from the earlier build.
+
+\begin{table}[t]
+\caption{Corpora}
+\label{tab:corpora}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \textbf{A: development} & \textbf{B: GDELT 2023} \\
+\midrule
+Discovery              & DOC API, 4 RSS feeds & GKG (BigQuery) \\
+Publication period     & 2019--2026           & 2023 \\
+Candidate URLs         & --                   & 19,996 \\
+Articles stored        & --                   & 18,002 \\
+Relevant articles      & 181                  & 2,010 \\
+Main languages         & English              & ru, zh, ro, others \\
+Translation            & Google Translate     & NLLB-200 (600M) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Hand-built gold sets}
+Three small sets test whether each mechanism works as intended: 10 sentence
+pairs for contradiction (5 contradictory), 10 for grouping (5 same claim),
+and 12 dated pairs for contradiction versus evolution (5 contradictions, 7
+evolutions; two pairs have multi-day intervals, one containing the other). A
+development set of 25 Corpus~A sentences with a single, unadjudicated
+annotation of entities and events, including hard cases (a metaphorical
+\emph{build}, plural triggers), serves for extraction.
+
+\paragraph*{Real report pairs}
+Pools were mined from the claim groups of Corpus~A with fixed seeds
+(Table~\ref{tab:pools}). The grouping pool is stratified from 2,132
+comparisons: 54 predicted matches, the 50 non-matches closest to the
+threshold and 30 random non-matches. The contradiction pool is stratified
+from all 334 within-group comparisons and shown without dates. The dated
+pool contains the pairs both annotators had judged incompatible in the
+contradiction pool, shown again with both publication dates and four
+labels: contradiction, evolution, consistent, unrelated. The merged-claims
+pool is used for agreement only.
+
+\begin{table}[t]
+\caption{Real Report Pairs and First-Pass Human Agreement}
+\label{tab:pools}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Pool} & \textbf{Pairs} & \textbf{Question} & $\boldsymbol{\kappa}$ \\
+\midrule
+Grouping       & 134 & same claim? & 0.27 \\
+Contradiction  & 142 (127 dist.) & contradiction? (no dates) & 0.47 \\
+Dated          & 35 (34 dist.)  & contr./evol./cons./unrel. & 0.31 \\
+Merged claims  & 203 & same claim? & 0.42 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize $\kappa$: Cohen's kappa of the two
+independent first-pass labellings.}
+\end{table}
+
+\paragraph*{Annotation protocol}
+Two of the authors labelled every pool independently and blind, with a
+browser tool that shows only the two texts (and, for the dated pool, the two
+dates), without source, system score or the other annotator's answer, in a
+per-annotator random order. Identical pairs are shown once; answers given in
+under three seconds are kept but flagged. Agreement is computed on these
+first-pass labels; if a pair was later re-checked, the first answer is kept
+for agreement. The annotators then wrote a guideline and reconciled,
+together, only the pairs on which they disagreed (53 for grouping, 46
+distinct for contradiction); the reconciled labels are the gold standard.
+
+\paragraph*{Guideline}
+\emph{Same claim}: the same people or organisations doing the same thing at
+the same time; wording, outlet, language, extra detail and appended site
+names do not matter. \emph{Contradiction} is decided in two
+steps~\cite{demarneffe2008contradictions}: (1)~do both texts report the same
+event (participants, occasion, time window)? If not, there is no
+contradiction, however different the details. (2)~If so, can both be true at
+once? Different numbers for one quantity, different places for one occasion,
+or confirmed versus denied are contradictions; paraphrase, extra detail and
+duplicate headlines are not. In the dated pool, \emph{evolution} is the same
+story at different times with the later report updating the earlier,
+\emph{consistent} means both can be true, and \emph{unrelated} means
+different stories; a time stated in the text (``last year'') overrides the
+publication date. After the first reconciliation of the dated pool one rule
+was made explicit and applied, in a joint review, to all 21 pairs then
+labelled unrelated: a statement and an action of the same story that can
+both be true are consistent (15 labels changed). The guideline illustrates
+its rules with worked examples taken from the pools.
+
+\paragraph*{LLM judges}
+The grouping and contradiction pools were also labelled by two
+\emph{question-only} judges (independent instances of Claude Sonnet~5, run
+through Claude Code 2.1.247 on 31~August~2026, each given only the pairs, a
+one-line question and an instruction not to read other files) and two
+\emph{guideline} judges (independent instances of Claude Sonnet~5.5 given
+the pairs and the guideline). No judge had shared context or access to
+human labels or system output. Pairs used as worked examples in the
+guideline (17 pool entries) are excluded when scoring the guideline judges,
+which also labelled the dated pool with the dates shown. The prompts are
+released verbatim.
+
+\paragraph*{Baselines}
+For contradiction versus evolution we compare \emph{dates only} (a
+disagreement whenever the dates differ), \emph{NLI only}, NLI with a
+\emph{time-bucket gate} and NLI with the Allen gate. The time-bucket gate
+reproduces the representation of Allein \emph{et
+al.}~\cite{allein2023implicit} with rules instead of a learned embedding:
+the distance between the two start dates falls into one of five buckets
+(same day, $\leq$7, $\leq$31, $\leq$92 days, beyond), and a disagreement is
+a contradiction only in the same-day bucket, which for single dates
+corresponds to Allen's \emph{equals}; otherwise it is evolution. This isolates the temporal representation from their
+neural model. On the human labels we compare the system's NLI model with
+\texttt{nli-deberta-v3-base} and \texttt{-large} and with two adversarially
+trained models~\cite{laurer2024less}, all scored with Eq.~\eqref{eq:d} at
+0.5, and its encoder with
+\texttt{all-mpnet-base-v2}~\cite{song2020mpnet},
+\texttt{e5-large-v2}~\cite{wang2022e5}, \texttt{bge-large-en-v1.5} and
+\texttt{bge-m3}~\cite{xiao2024cpack}, each with its recommended pooling and
+prefix.
+
+\paragraph*{Metrics}
+We report precision, recall and $F_1$ of the positive class (same claim;
+contradiction) with confusion counts, 95\% Wilson
+intervals~\cite{wilson1927interval} for proportions, average precision (AP)
+and ROC AUC for ranking, and accuracy and $\kappa$ for the four-class dated
+pool. Unsure answers are left out of all scores. The graph is evaluated
+with the five CQs, run as Cypher queries on Neo4j~4.4.
+
+% =============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Controlled Gold Sets}
+\label{sec:res-gold}
+
+Table~\ref{tab:ablations} (top) shows that each mechanism works as designed.
+On the contradiction-versus-evolution set, dates alone are useless: a date
+difference does not indicate a contradiction. NLI alone finds all five
+contradictions but also flags five of the seven evolution pairs, since it has
+no notion of time. The time-bucket gate removes these false positives but
+misses one contradiction whose reports fall into different buckets although
+their intervals overlap (one \emph{contains} the other): comparing start
+dates cannot reveal an overlap. The Allen gate classifies all 12 pairs
+correctly. With five positives, perfect recall still has a 95\% interval of
+0.57--1.00; the sets show that the mechanism works, not how often it is
+right on new data, and a bucket variant aware of intervals would be a
+stricter baseline.
+
+\begin{table}[t]
+\caption{Component Results with Confusion Counts}
+\label{tab:ablations}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} & \textbf{P} & \textbf{R} & $\boldsymbol{F_1}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Hand-built gold sets}} \\
+Contradiction, NLI ($n{=}10$)          & 5 & 1 & 0 & 4 & 0.83 & 1.00 & 0.91 \\
+Grouping, MiniLM ($n{=}10$)            & 5 & 0 & 0 & 5 & 1.00 & 1.00 & 1.00 \\
+\multicolumn{8}{@{}l}{\quad Contradiction vs.\ evolution ($n{=}12$)} \\
+\quad Dates only                       & 1 & 6 & 4 & 1 & 0.14 & 0.20 & 0.17 \\
+\quad NLI only                         & 5 & 5 & 0 & 2 & 0.50 & 1.00 & 0.67 \\
+\quad NLI + time buckets~\cite{allein2023implicit} & 4 & 0 & 1 & 7 & 1.00 & 0.80 & 0.89 \\
+\quad NLI + Allen gate                 & 5 & 0 & 0 & 7 & 1.00 & 1.00 & 1.00 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Real pairs, reconciled human labels}} \\
+Grouping, MiniLM ($n{=}134$)       & 51 & 3 & 27 & 53 & 0.94 & 0.65 & 0.77 \\
+Contradiction, NLI ($n{=}127$)     & 39 & 36 & 9 & 43 & 0.52 & 0.81 & 0.63 \\
+\quad + duplicate filter          & 38 & 25 & 10 & 54 & 0.60 & 0.79 & 0.68 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize Contradiction on real pairs: distinct pairs,
+labelled without dates; NLI without the gate.}
+\end{table}
+
+\subsection{Real Pairs Without Dates}
+\label{sec:res-real}
+
+\paragraph*{Grouping} Semantic grouping is precise but conservative: 51 of
+its 54 merges are correct ($P$ 95\% CI 0.85--0.98), but it misses 27 of 78
+duplicates ($R$ CI 0.54--0.75). The annotators' fair first-pass agreement
+(Table~\ref{tab:pools}) shows that deciding whether two differently worded
+reports describe the same occurrence is hard for people too.
+
+\paragraph*{Contradiction} Without dates, the annotators judged 48 of the 127
+distinct pairs incompatible. NLI finds most of them ($R$ CI 0.68--0.90) at
+low precision ($P$ CI 0.41--0.63), and raising $\taun$ to 0.9 lowers recall
+without improving precision. Eleven of its 36 false alarms are one headline
+with different site names appended (``\dots{} \_ Current Affairs Channel \_
+Guangming.com''); discarding pairs that are identical once site names are
+removed gives the third row of Table~\ref{tab:ablations}.
+
+\subsection{The Same Pairs With Dates}
+\label{sec:res-dated}
+
+Shown the publication dates, the annotators split the 35 incompatible pairs
+into 2 contradictions, 8 evolutions, 19 consistent pairs and 6 unrelated
+ones (Fig.~\ref{fig:relpool}). \emph{Of the pairs people judge incompatible
+without time context, 94\% (32 of 34 distinct) are not contradictions once
+the time is known.} Most are consistent: one text reports a statement and
+the other an action of the same story, which out of context read as
+conflicting.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_relpool}
+\caption{The 35 pairs both annotators judged incompatible without dates,
+grouped by their label once the dates were shown (counts in brackets), and
+how many of each NLI calls a contradiction, alone and with the Allen gate
+(publication dates as event times).}
+\label{fig:relpool}
+\end{figure}
+
+NLI calls 29 of the 35 pairs contradictions. With publication dates standing
+in for event times, the gate reclassifies all 5 evolution pairs NLI flagged
+(the other 3 gold evolutions are not flagged) and 4 of the 6 unrelated
+pairs, which were published on different days, and keeps the one real
+contradiction NLI finds: two same-day reports of a company's turnover in
+Romania, RON~200 million against RON~3 billion. It cannot help with the 16
+flagged consistent pairs, all published on the same day. The second
+contradiction, on Huawei's role in Romania's 5G network, is missed by NLI
+($d=0.17$). Both contradictions are instructive. The turnover pair is
+borderline: the draft guideline had proposed reading it as two companies (a
+sales arm and a factory), but both annotators labelled it a contradiction
+once dated. The Huawei reports were published in 2020 and 2025, and the
+annotators judged that both describe the same state of affairs, which the
+publication dates do not show. With two contradictions the pool supports no
+precision or recall estimate; it shows which errors the gate removes and
+which remain.
+
+\subsection{LLM Judges Versus People}
+\label{sec:res-llm}
+
+On the contradiction pool the LLM judges flag almost nothing: three of the
+four flag only the Huawei pair (it occurs twice among the 142 pairs), and
+one question-only judge also flags the turnover pair. Their agreement with
+the reconciled dateless human labels is near chance ($\kappa\approx0.05$),
+which, read alone, suggests that the judges are unreliable. The dated pool
+reverses this reading: the two pairs the judges flag are exactly the two
+that people keep as contradictions once they know the dates. $\kappa$ is in
+any case uninformative here, since a rater who almost never assigns the
+positive class yields $\kappa$ near zero whatever the other
+does~\cite{feinstein1990kappa}.
+
+The choice of reference therefore changes the conclusions about the system.
+Against the dateless human labels NLI has recall 0.81; against the consensus
+of the two question-only judges it would appear to find no contradiction at
+all (none of its 81 flags on the 141 pairs where they agree). Neither
+reference is right: contradiction between reports is defined only relative
+to their times.
+
+On grouping, judges and people are closer. The consensus of the
+question-only judges agrees with the human consensus on 97\% of pairs
+($\kappa=0.93$), while the guideline judges apply ``same claim'' more
+strictly than the annotators did ($\kappa\approx0.37$ with the reconciled
+labels).
+
+\subsection{Comparison With Established Models}
+\label{sec:res-baselines}
+
+\begin{table*}[t]
+\caption{NLI Contradiction Detectors on the Human Labels}
+\label{tab:nli-baselines}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{\textbf{Dateless pool (127 distinct pairs, 48 contradictions)}} & \textbf{Dated pool (35 pairs)} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-7}
+\textbf{Model} & \textbf{P [95\% CI]} & \textbf{R [95\% CI]} & $\boldsymbol{F_1}$ & \textbf{AP} & \textbf{AUC} & \textbf{flags: NLI $\to$ after gate} \\
+\midrule
+nli-deberta-v3-xsmall (system) & 0.51 [0.40, 0.63] & 0.77 [0.63, 0.87] & \textbf{0.62} & 0.51 & 0.67 & 29 $\to$ 19 \\
+nli-deberta-v3-base            & 0.56 [0.42, 0.69] & 0.58 [0.44, 0.71] & 0.57 & \textbf{0.66} & \textbf{0.74} & 24 $\to$ 16 \\
+nli-deberta-v3-large           & 0.55 [0.41, 0.69] & 0.54 [0.40, 0.67] & 0.55 & \textbf{0.66} & 0.71 & 24 $\to$ 17 \\
+DeBERTa-v3-base, M+F+A         & 0.58 [0.42, 0.73] & 0.44 [0.31, 0.58] & 0.50 & 0.58 & 0.68 & 13 $\to$ 9 \\
+DeBERTa-v3-large, M+F+A+L+W    & 0.54 [0.38, 0.69] & 0.42 [0.29, 0.56] & 0.47 & 0.52 & 0.64 & 13 $\to$ \textbf{6} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\parbox{\textwidth}{\scriptsize M+F+A(+L+W): trained on MNLI, FEVER, ANLI
+(+LingNLI, WANLI). Inputs truncated at 256 tokens; with the 128 tokens of
+Table~\ref{tab:ablations} the system has P 0.52, R 0.81. Every after-gate
+count includes one true contradiction.}
+\end{table*}
+
+\paragraph*{NLI} Larger and adversarially trained models rank pairs better
+(Table~\ref{tab:nli-baselines}), but none is better at the 0.5 threshold on
+the dateless labels, because they become more conservative. Their value
+shows on the dated pool. After the gate the system's model leaves 18 false
+alarms (16 consistent, 2 unrelated pairs); the model trained on MNLI, FEVER,
+ANLI, LingNLI and WANLI leaves 5 (4 consistent, 1 unrelated), because it
+rarely calls compatible same-day reports contradictory, the one error type
+the gate cannot touch. That model flags both contradictions, but the gate
+then drops the Huawei pair: published five years apart, the reports look
+sequential. This is the publication-date proxy failing, not the relation
+logic.
+
+\paragraph*{LLM given the dates} The two guideline judges labelled the dated
+pool with the dates shown. On the 29 pairs that were not guideline examples
+(one contradiction among them), both find the contradiction and raise no
+false alarm; four-class accuracy is 0.86 and 0.79 ($\kappa$ 0.72 and 0.55)
+against the reconciled labels. Both label 4 of the 7 non-example evolution
+pairs consistent and never call an evolution pair a contradiction. Given the
+dates, an LLM is the strongest detector we tested.
+
+\begin{table}[t]
+\caption{Sentence Encoders for Grouping (134 Pairs, 78 Same Claim)}
+\label{tab:emb-baselines}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Encoder} & \textbf{AP} & \textbf{AUC} & \textbf{P@.75} & \textbf{R@.75} & \textbf{best $\boldsymbol{F_1}$ (thr.)} \\
+\midrule
+all-MiniLM-L6-v2 (system) & \textbf{0.93} & \textbf{0.92} & 0.94 & 0.65 & 0.87 (0.65) \\
+all-mpnet-base-v2         & 0.92 & 0.91 & 0.92 & 0.74 & 0.88 (0.65) \\
+bge-large-en-v1.5         & 0.88 & 0.87 & 0.85 & 0.68 & 0.88 (0.65) \\
+e5-large-v2               & 0.90 & 0.91 & 0.72 & 1.00 & 0.90 (0.87) \\
+bge-m3                    & 0.87 & 0.88 & 0.86 & 0.49 & 0.89 (0.64) \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize Cosine thresholds are model-specific; 0.75
+is a fair operating point only for MiniLM.}
+\end{table}
+
+\paragraph*{Encoders} The system's small encoder ranks pairs at least as well
+as the larger ones (Table~\ref{tab:emb-baselines}). What would help is a
+lower threshold: 0.65 gives $F_1=0.87$ instead of 0.77, an optimistic figure
+because it is chosen on the evaluation data. The pool was stratified on
+MiniLM scores (near-threshold pairs), which makes it harder for MiniLM in
+particular, so the comparison is not biased in its favour.
+
+\subsection{Competency Questions (Corpus A)}
+\label{sec:res-cq}
+
+Each event query requires China and Romania to be participants of the event
+itself (Fig.~\ref{fig:cq}). Accepting instead any event in an article that
+mentions both countries inflates the answers by a factor of 3.9 (CQ3, 1,146
+against 297 events), 4.0 (CQ1, 355 against 88) and 9.3 (CQ2, 28 against 3
+institutions). The extracted participants are the syntactic dependents of
+the trigger and often omit a country the article does name, so the gap
+measures both how loose article-level co-occurrence is and how much the
+event-level answer depends on argument extraction.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_cq}
+\caption{Competency questions on Corpus~A. Top: event-level participation
+(orange) against article-level co-occurrence (grey). Bottom: verification
+labels of the 898 claim groups (CQ4).}
+\label{fig:cq}
+\end{figure}
+
+The 88 economic events of 2020--2026 (CQ1) are CompanyActivity (27),
+InvestmentProject (26), InfrastructureProject (25) and TradeAgreement (10),
+reflecting the business focus of the RSS feeds. The 297 bilateral events of
+all periods (CQ3) are led by cultural exchanges (54) and policy statements
+(40); sanctions are the rarest type (2). Only three Romanian institutions
+appear as event participants with a Chinese company (CQ2). Of the 898 claim
+groups (CQ4), 851 (94.8\%) rest on a single report, 23 are weakly
+supported, 16 contradictory and 8 corroborated; exact signatures alone would
+give 1,087 groups, 99.4\% of them single-source, so semantic grouping is what
+makes CQ4 informative. Publisher-network mapping changes the diversity of 2
+groups, as expected in a corpus where most groups have one source. Given
+Section~\ref{sec:res-dated}, most of the 16 contradictory groups are likely
+compatible or evolving reports; they have not been verified individually.
+The 45 research-collaboration events (CQ5) include genuine cases (a
+technology transfer to Romania, a ministerial statement on IT cooperation)
+but also trigger words (\emph{research}, \emph{collaborate}) matched in the
+prose of a long analytical report. CQ answers measure what the graph
+contains, not whether it is correct.
+
+\subsection{Extraction Quality}
+
+On the 25-sentence development set, the hybrid entity recogniser reaches
+$F_1=0.869$ ($P=0.791$, $R=0.964$) against 0.769 for the rules alone, and
+event typing reaches $F_1=0.746$ with the dependency layer against 0.742
+with regular expressions alone: the dependency layer adds recall and costs
+precision. The set is small and singly annotated; blind samples are being
+labelled (Section~\ref{sec:limitations}).
+
+\subsection{Acquisition and Relevance at Scale (Corpus B)}
+\label{sec:res-scale}
+
+Of the 19,996 candidate URLs, 18,002 articles remain after deduplication
+(Fig.~\ref{fig:funnel}). Full text could be scraped for 8,438 (46.9\%); the
+other pages failed mostly with HTTP~403 (5,104), timeouts or connection
+errors (1,619), no extractable text (701) and HTTP~404 (629), and were kept
+with their titles. Only 54 articles (0.3\%) failed translation.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_funnel}
+\caption{Corpus~B through acquisition. \emph{Relevant}: both countries occur
+in the article; \emph{same sentence}: both occur in one sentence.
+Percentages are of stored articles.}
+\label{fig:funnel}
+\end{figure}
+
+Of the stored articles, 2,010 (11.2\%) mention both countries; most of the
+rest mention neither (11,391, of which 8,902 are title-only). Co-occurrence
+is a weak relevance signal. Only 693 relevant articles (34\%, CI 32--37\%)
+name both countries in one sentence, and in a manual audit of 40 randomly
+sampled relevant articles only 3 (8\%, CI 3--20\%) concern China--Romania
+relations (Fig.~\ref{fig:audit}). In 2023 the two countries co-occur mainly
+as actors around the war in Ukraine: 1,017 relevant articles mention Russia
+and 801 Ukraine, against 56 for the Belt and Road or 16+1 framework and 39
+for Huawei or 5G. The audit exposed three error sources: (i)~the short alias
+\texttt{ro} matches unrelated tokens (e.g.\ the Korean name Ro) and is the
+only Romania match in 180 relevant articles (9\%); (ii)~238 relevant
+articles contain chess, Olympic or tournament vocabulary that the sports
+markers miss; (iii)~NLLB-200 often produces fluent but unrelated
+translations of Chinese pages, while the Russian output we inspected was
+faithful.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_audit}
+\caption{Manual audit of 40 random ``relevant'' Corpus~B articles.}
+\label{fig:audit}
+\end{figure}
+
+On the 2,010 relevant articles, extraction produced 37,659 events and
+grouping 14,790 within-group claim pairs, of which NLI flags 3,311. One
+over-merged group alone held 8,001 of 12,503 candidate pairs: transitive
+merging can chain unrelated claims in large corpora.
+
+% =============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph*{What remains after the gate}
+Real contradictions are rare among grouped news reports. The errors that
+survive the gate are compatible same-day reports that NLI reads as
+conflicting, typically a statement against an action of the same story.
+Time cannot fix them; they call for an \emph{event-identity} check, i.e.\
+cross-document event coreference~\cite{cybulska2014ecbplus}, and a
+\emph{stance} check. A robust NLI model or an LLM given the dates already
+removes most of them. A rule-based comparison of extracted arguments
+(participants, numbers, places) that we developed on LLM-labelled data
+reached a recall of 0.06 on the human labels and is not used.
+
+\paragraph*{Publication dates are a weak proxy for event times}
+The Huawei pair shows the proxy failing for a report about the past. Event
+times extracted from the text would avoid this, but most event sentences
+carry no time expression (in an earlier run on 322 articles, 86\% of events
+had no linked time). In production the gate therefore mostly falls back to
+keeping the contradiction, and on Corpus~A it produced no evolution label.
+Linking events to times beyond their sentence (neighbouring sentences, the
+lead, a dated headline) is the most important step for making the gate
+effective in practice.
+
+\paragraph*{Implications for evaluation}
+Benchmarks of contradiction between news reports should show the time of
+each report. Without it the gold standard changes, and with it the verdict
+on a detector: the same NLI model looks good against one reference and
+useless against the other, and LLM judges look unreliable against labels
+that people themselves revise once dated.
+
+\paragraph*{Lessons for pipeline builders}
+Two failures were silent. Before full-text scraping was added, every module
+ran on headlines; under rate limiting, the free Google Translate endpoint
+returned its HTML error page as if it were a translation. Both produced
+plausible output, appeared only at scale, and were found because the
+original text is stored next to the translation and every fact next to its
+article. At scale, the bottleneck moved from extraction to relevance: a
+same-sentence requirement or a learned classifier trained on audited
+articles must precede extraction, the \texttt{ro} alias must go, and
+transitive merging needs a guard against chaining.
+
+\paragraph*{Threats to validity}
+\emph{Internal.} $\taum$ and $\taun$ were chosen on the small gold sets on
+which they are evaluated; the real pools were not used for tuning. The
+annotators are authors of the system; they labelled blind and without
+seeing system output, but were not independent of the project. They also
+reconciled, and the reconciled grouping labels followed one annotator in 46
+of 53 cases (first-pass $\kappa$ with the gold: 0.89 and 0.39 on grouping,
+0.78 and 0.68 on contradiction). One rule of the dated pool was made
+explicit after reconciliation and applied to every pair of its category.
+\emph{Construct.} The dated pool has two contradictions, one of them
+borderline; the LLM judges come from one model family; CQ answers measure
+content, not correctness. \emph{External.} The study covers one bilateral
+domain; Corpus~A is small and mostly English, and Corpus~B covers one year.
+Translation errors propagate to every later stage; storing the original
+makes them auditable.
+
+% =============================================================================
+\section{Limitations and Ongoing Work}
+\label{sec:limitations}
+
+Table~\ref{tab:pending} lists the experiments whose data and tools are ready
+but whose labels are not complete; each uses the protocol and scripts of
+Section~\ref{sec:setup}, so no methodological change is needed to add them.
+A rebuild of both corpora (18,212 URLs) with the current pipeline is
+running; it will change the Corpus~B counts but not the mechanisms behind
+them.
+
+\begin{table}[t]
+\caption{Prepared Experiments Awaiting Human Labels}
+\label{tab:pending}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrp{4.6cm}@{}}
+\toprule
+\textbf{Pool} & \textbf{Items} & \textbf{Purpose} \\
+\midrule
+Dated, Corpus~B & 150 & precision \emph{and} recall of NLI with and without the gate; 60 flagged pairs from different days, 52 from the same day, 38 unflagged; $\leq2$ pairs per group \\
+Dated, Corpus~A & 158 & recall side of the dated pool (LLM labels exist, kept as predictions only) \\
+Events          & 100 & event type, trigger and participant precision \\
+Time expr.      & 80  & TIMEX3 normalisation accuracy \\
+Entities        & 100 & entity mention precision \\
+Lifecycle states & 60 & coverage and precision of the zero-shot state classifier \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond the event-time linking discussed above, the main known limitations
+are the following. Lifecycle verification is implemented but has not been
+evaluated and never changed a label on real data; the adjacent test should
+become a reachability test over $E_\tau^{+}$, with an explicit
+\emph{undetermined} outcome for uncertain times. Relation extraction is
+rule-based and not evaluated. The within-group NLI check would need about
+1.1 million calls on Corpus~B and requires batched GPU inference or a cap on
+group size. Time expressions are assigned to sentences by a regular-expression
+splitter, while entities and events use spaCy's sentence segmentation;
+since events are linked to times by sentence index, the two can misalign
+(e.g.\ after an abbreviation such as \emph{U.S.}), which may contribute to
+the low linking rate. Domain normalisation strips a leading \texttt{www.}
+with a character-set operation that also removes leading \texttt{w} characters
+(\texttt{wenxuecity.com}), which can affect publisher-network resolution.
+The time-bucket baseline uses start dates only. Claim groups and pair labels
+are not yet written into Neo4j, and an RDF/OWL export aligned with OWL-Time,
+SEM and PROV-O is planned.
+
+\paragraph*{Ethics and availability}
+Article texts are copyrighted and not redistributed; we release URLs, from
+which the corpora can be rebuilt, and short sentence pairs for the pools.
+The scraper identifies itself as a research bot. The source priors encode a
+judgement about editorial independence and should be read as a configurable
+assumption, not a rating of outlets. Code, configuration, schema
+migrations, gold sets, all pools with every human (first-pass and
+reconciled) and LLM label, the guideline, the judge prompts and the
+annotation and scoring tools are released; dependencies are pinned and
+about 200 tests run offline.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built a temporal knowledge graph of China--Romania relations from
+multilingual news on an explicit ontology with a time model, lifecycles and
+provenance, and a claim adjudication method that uses exact interval
+relations to keep evolution apart from contradiction. The evaluation says
+more about the task than about the components: whether two news reports
+contradict each other cannot be judged without their times, for people,
+NLI models or LLM judges, and once time is accounted for, what remains is a
+question of event identity. At scale, the weak point of the pipeline is
+relevance, not extraction. The next steps are event times linked beyond the
+sentence, an event-identity and stance check before contradiction scoring,
+the larger dated pool now being annotated, and a learned relevance filter.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{../shared/refs}
+
+\end{document}

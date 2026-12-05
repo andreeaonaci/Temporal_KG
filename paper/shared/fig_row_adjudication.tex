@@ -1,0 +1,84 @@
+% Row: claim adjudication with the running example (no tikzpicture env).
+% Local canvas x 0..18, y 0..4.6. Scores are illustrative.
+\node[ov stage] at (0.05,4.6) {Claim group};
+\node[ov stage] at (4.05,4.6) {NLI disagreement};
+\node[ov stage] at (7.55,4.6) {Temporal gate};
+\node[ov stage] at (11.45,4.6) {Lifecycle check};
+\node[ov stage] at (15.15,4.6) {Verdict};
+\foreach \x in {3.9,7.4,11.3,15.0}{\draw[ov sep] (\x,0.1) -- (\x,4.55);}
+
+% ---- A: four claims from four articles
+\foreach \i/\d/\dom/\txt in {
+  1/12 Mar/agerpres.ro/{\dots{} are \textbf{negotiating} an energy deal},
+  2/03 Apr/news.cn/{\dots{} energy \textbf{talks} continue},
+  3/12 Jun/reuters.com/{\dots{} \textbf{signed} an energy deal},
+  4/12 Jun/xinhuanet.com/{\dots{} \textbf{signed} an energy agreement}}{
+  \pgfmathsetmacro\yy{3.95-0.78*(\i-1)}
+  \node[draw=clmC, fill=clmF, line width=0.45pt, rounded corners=1.2pt, minimum width=3.6cm, minimum height=0.62cm,
+    anchor=north west] (c\i) at (0.15,\yy) {};
+  \node[font=\fsix\bfseries, text=clmC, anchor=north west, inner sep=1.5pt] at (c\i.north west) {$c_\i$};
+  \node[font=\fontsize{4.8}{5.4}\selectfont, text=black!55, anchor=north east, inner sep=1.5pt] at (c\i.north east) {\d\ 2025 \textperiodcentered{} \dom};
+  \node[font=\fsix, anchor=south west, inner sep=1.5pt] at (c\i.south west) {\txt};
+}
+\node[ov note, anchor=north] at (1.95,0.75) {same event type; merged by\\MiniLM, $\cos\geq\taum$ (union--find)};
+
+% ---- B: pairwise NLI scores (upper triangle)
+\def\cs{0.55}
+\begin{scope}[shift={(4.75,1.45)}]
+  \foreach \r/\c/\v/\f in {1/2/0.12/0, 1/3/0.91/1, 1/4/0.88/1, 2/3/0.64/1, 2/4/0.60/1, 3/4/0.04/0}{
+    \pgfmathsetmacro\shade{int(8+70*\v)}
+    \fill[modC!\shade!white] ({(\c-1)*\cs},{(4-\r)*\cs}) rectangle ++(\cs,\cs);
+    \ifnum\f=1 \draw[line width=0.8pt, draw=badC] ({(\c-1)*\cs},{(4-\r)*\cs}) rectangle ++(\cs,\cs); \fi
+    \ifnum\f=1 \def\tc{white}\else \def\tc{black!70}\fi
+    \node[font=\fontsize{4.8}{5.4}\selectfont, text=\tc] at ({(\c-0.5)*\cs},{(4.5-\r)*\cs}) {\v};}
+  \foreach \k in {1,...,4}{
+    \draw[line width=0.3pt, draw=black!20] ({(\k-1)*\cs},{(4-\k)*\cs}) rectangle ++(\cs,\cs);
+    \node[font=\fsix, text=clmC] at ({(\k-0.5)*\cs},{4*\cs+0.12}) {$c_\k$};
+    \node[font=\fsix, text=clmC] at (-0.15,{(4.5-\k)*\cs}) {$c_\k$};}
+\end{scope}
+\node[ov note, anchor=north] at (5.85,1.25) {$d(a,b)=\max$ over both orders;\\\textcolor{badC}{red}: $d\geq\taun$, 4 pairs flagged};
+
+% ---- C: temporal gate on a time axis
+\begin{scope}[shift={(7.75,0)}]
+  \draw[line width=0.5pt, draw=black!60, ->, >={Stealth[length=2.4pt]}] (0,1.7) -- (3.35,1.7);
+  \foreach \x/\m in {0.15/Mar,1.15/Apr,2.15/May,3.1/Jun}{\draw[line width=0.4pt, draw=black!50] (\x,1.65) -- (\x,1.75);
+    \node[font=\fontsize{4.8}{5.4}\selectfont, text=black!55, below=1pt] at (\x,1.65) {\m};}
+  \foreach \x/\l/\y in {0.52/1/1.95, 1.18/2/1.95, 3.07/3/1.95, 3.07/4/2.25}{
+    \fill[clmC] (\x,\y) circle (1.7pt);
+    \node[font=\fontsize{4.8}{5.4}\selectfont, text=clmC, left=0.5pt] at (\x,\y) {$c_\l$};}
+  \draw[->, line width=0.6pt, draw=modC] (0.6,2.55) to[out=25, in=155] node[font=\fsix, text=modC, above]{$c_1$ \emph{before} $c_3$} (3.0,2.55);
+  \node[font=\fsix, align=left, anchor=north west] at (0,3.95)
+    {flagged pairs: $\Rel\subseteq\SEQ$\\$\Rightarrow$ \textbf{\color{modC}evolution}, not contradiction};
+  \node[ov note, anchor=north west, align=left] at (0,1.25)
+    {same day or overlapping, or unknown\\interval $\Rightarrow$ \textcolor{badC}{contradiction}};
+\end{scope}
+
+% ---- D: lifecycle FSM with the observed path
+\begin{scope}[shift={(11.5,0)}]
+  \foreach \n/\s/\x/\y in {P/proposed/0.45/2.8, N/negotiating/1.6/2.8, S/signed/2.75/2.8, R/ratified/2.75/1.6, X/rejected/1.6/1.6}{
+    \node[draw=black!50, fill=white, line width=0.45pt, rounded corners=4pt, inner xsep=2pt, inner ysep=1.2pt, font=\fsix] (\n) at (\x,\y) {\s};}
+  \draw[ov arr] (P) -- (N); \draw[ov arr] (S) -- (R); \draw[ov arr] (N) -- (X); \draw[ov arr] (S) -- (X);
+  \draw[ov arr] (P.south) to[out=-60, in=180] (X.west);
+  \draw[ov arr] (P.north) to[out=50, in=130, looseness=1.1] (S.north);
+  \node[draw=modC, fill=white, line width=0.8pt, rounded corners=4pt, inner xsep=2pt, inner ysep=1.2pt, font=\fsix\bfseries] at (N) {negotiating};
+  \node[draw=modC, fill=white, line width=0.8pt, rounded corners=4pt, inner xsep=2pt, inner ysep=1.2pt, font=\fsix\bfseries] at (S) {signed};
+  \draw[->, line width=0.9pt, draw=modC, >={Stealth[length=3pt]}] (N) -- (S);
+  \node[font=\fontsize{4.8}{5.4}\selectfont, text=modC, anchor=north east] at ([xshift=-2pt]N.south) {$c_1, c_2$};
+  \node[font=\fontsize{4.8}{5.4}\selectfont, text=modC, anchor=south west] at ([xshift=2pt,yshift=1pt]S.north) {$c_3, c_4$};
+  \node[ov note, anchor=north, align=center] at (1.6,1.2) {TradeAgreement; states by zero-shot\\entailment, ordered by date: legal};
+\end{scope}
+
+% ---- E: verdict
+\node[draw=clmC, line width=0.7pt, fill=white, rounded corners=1.5pt, anchor=north west, inner sep=3pt,
+  text width=2.55cm, align=left, font=\fsix] (vd) at (15.2,3.95)
+  {\textbf{\color{clmC}corroborated}\\[2pt]
+   4 articles\\
+   3 publisher networks\\
+   \textcolor{black!55}{(Xinhua counted once)}\\
+   no contradiction\\
+   \textcolor{modC}{evolution group}\\[2pt]
+   \textcolor{black!55}{rule: $\geq$3 articles from $\geq$2 networks}};
+\node[ov note, anchor=north] at (16.5,0.75) {other labels: weakly supported,\\contradictory, unresolved};
+
+% flow arrows between stages
+\foreach \a/\b in {3.75/4.2, 7.25/7.7, 11.15/11.55, 14.85/15.15}{\draw[ov flow] (\a,2.4) -- (\b,2.4);}

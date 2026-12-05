@@ -1,0 +1,775 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% Paper B of docs/PAPER_SPLIT.md: ontology, graph construction and relevance
+% at scale. Claim adjudication and its evaluation are in Paper A
+% (paper/conference) and are only referred to here. Target: 8 pages.
+% Build:  latexmk -pdf workshop.tex   (runs pdflatex + bibtex)
+
+\usepackage{iftex}
+\ifXeTeX % Times clone when compiled with XeTeX/Tectonic; pdfLaTeX keeps IEEEtran's Times
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{balance}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\input{../shared/macros}
+\graphicspath{{../figures/}}
+
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+
+\title{A Temporal Knowledge Graph of China--Romania News:\\
+Event Ontology, Construction Pipeline, and Relevance at Scale}
+
+\author{
+\IEEEauthorblockN{Andreea-Maria Onaci}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{Technical University of Cluj-Napoca}\\
+Cluj-Napoca, Romania\\
+andreea.onaci@campus.utcluj.ro}
+\and
+\IEEEauthorblockN{Petruț-Betuel Paul}
+\IEEEauthorblockA{\textit{Department of Computer Science}\\
+\textit{Technical University of Cluj-Napoca}\\
+Cluj-Napoca, Romania\\
+petrut.paul@campus.utcluj.ro}
+}
+
+\maketitle
+
+\begin{abstract}
+We describe the design, construction and evaluation of a temporal knowledge
+graph (TKG) of China--Romania relations built from a multilingual news
+stream. The graph rests on a small event ontology: 11 bilateral event types
+aligned with CAMEO and IPTC Media Topics, a time model following OWL-Time
+and TIMEX3, a finite-state lifecycle for each event type, and a claim layer
+that records which article reported which event. The schema is realised as a
+property graph in Neo4j and evaluated with five competency questions
+formulated before construction. An incremental pipeline collects articles
+from GDELT and RSS feeds, scrapes full text, translates it with a local
+NLLB-200 model while keeping the original, and extracts entities, events and
+time expressions with rules, spaCy and HeidelTime. On a 181-article
+development corpus the graph answers all five competency questions, and
+requiring both countries to be participants of an event, rather than
+co-occurring in its article, reduces the answers by a factor of 3.9 to 9.3.
+At scale the weakest link is relevance, not extraction: in an 18,002-article
+GDELT corpus of 2023, a manual audit finds that only 3 of 40 sampled
+articles mentioning both countries concern the bilateral relationship. We
+report the failure modes found on the way, several of them silent, and
+release the code, the configuration and the evaluation data.
+\end{abstract}
+
+\begin{IEEEkeywords}
+temporal knowledge graph, event ontology, knowledge graph construction,
+competency questions, GDELT, news, multilingual
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Economic, diplomatic and cultural ties between China and Romania have grown
+since the Belt and Road Initiative reached Central and Eastern Europe. News
+about them is spread across state-aligned outlets (e.g.\ Xinhua, CGTN), the
+Romanian business and political press and international wires, in at least
+three languages. An analyst who asks \emph{what happened, when, and who was
+involved} cannot answer by keyword search: the same event is reported many
+times, reports are translated and republished, and later reports update
+earlier ones. A temporal knowledge graph that attaches a time to every event
+and a source to every fact is a natural representation, but building one
+from a live news stream raises design questions that general resources
+answer only in part: which event types matter for a bilateral relationship,
+how partial times are represented, how one report is kept apart from the
+event it reports, and how the graph is checked against what users need to
+ask.
+
+This paper reports how we answered these questions and what we learned. Its
+contributions are:
+\begin{enumerate}
+  \item \textbf{an event ontology for bilateral relations}
+        (Section~\ref{sec:ontology}): 11 event types aligned with
+        CAMEO~\cite{gerner2002cameo} and IPTC Media Topics, a time model
+        following OWL-Time~\cite{cox2017owltime} and
+        TIMEX3~\cite{pustejovsky2003timebank}, a lifecycle per event type,
+        and a claim layer for provenance, derived from five competency
+        questions and realised as a Neo4j property graph;
+  \item \textbf{a reproducible, incremental construction pipeline}
+        (Section~\ref{sec:pipeline}), specified down to its thresholds and
+        fallbacks, that keeps the original text, the translation and the
+        source of every fact;
+  \item \textbf{an evaluation at two scales} (Section~\ref{sec:evaluation}):
+        the competency questions on a development corpus, and acquisition
+        and relevance on an 18,002-article corpus with a manual audit;
+  \item \textbf{lessons for builders of news TKGs}
+        (Section~\ref{sec:lessons}), including two silent failures that
+        appeared only at scale and a defect in event--time linking.
+\end{enumerate}
+How the graph adjudicates reports that disagree (contradiction versus
+evolution) is the subject of a companion paper and is not evaluated here.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph*{Event data and event-centric graphs}
+GDELT~\cite{leetaru2013gdelt} and ICEWS~\cite{boschee2015icews} extract
+event records from worldwide news with the CAMEO
+taxonomy~\cite{gerner2002cameo}, which codes interactions between political
+actors. Machine-coded event data offer broad coverage but contain many
+false, duplicated and mislocated events~\cite{hammond2014gdelt}, and GDELT's
+search API returns no article text; we use GDELT for discovery only.
+NewsReader~\cite{vossen2016newsreader} builds event-centric knowledge graphs
+from news with a cross-lingual NLP pipeline that separates mentions from
+instances~\cite{rospocher2016eckg}, the closest prior system to ours in
+spirit. The Simple Event Model~\cite{vanhage2011sem} describes events by
+actors, places and times with few commitments, and
+EventKG~\cite{gottschalk2019eventkg} integrates events and temporal
+relations from encyclopedic sources. Our ontology is narrower than all of
+these: it fixes the event types of one bilateral relationship and adds
+lifecycles and claims.
+
+\paragraph*{Temporal knowledge graphs}
+Most TKG research addresses representation learning and completion over
+existing
+graphs~\cite{trivedi2019dyrep,jain2020timeplex,dasgupta2018hyte,garcia2018tkge,kazemi2020dynamic}
+or derives validity times for existing facts~\cite{leblay2018validity};
+large knowledge bases attach validity qualifiers to
+facts~\cite{hoffart2013yago2,vrandecic2014wikidata}. Building the temporal
+facts from text in the first place is the step we address.
+
+\paragraph*{Time and provenance}
+OWL-Time~\cite{cox2017owltime} models instants and intervals and their
+relations. TIMEX3, introduced with TimeBank~\cite{pustejovsky2003timebank}
+and evaluated in TempEval-3~\cite{uzzaman2013tempeval3}, is the annotation
+standard for time expressions, produced in normalised form by rule-based
+taggers such as HeidelTime~\cite{strotgen2010heideltime} and
+SUTime~\cite{chang2012sutime}. PROV-O~\cite{lebo2013provo} models the
+derivation of data from sources; our claim layer records the same
+information in property-graph form.
+
+\paragraph*{Knowledge graph construction from text}
+Surveys~\cite{zhong2023kgcsurvey,hofer2024kgconstruction} describe
+construction as a sequence of acquisition, extraction, fusion and quality
+assurance. Extraction ranges from open information
+extraction~\cite{fader2011reverb} and distant alignment with knowledge
+bases~\cite{elsahar2018trex} to LLM-based builders of time-stamped graphs
+from news~\cite{singhania2024neon,lairgi2025atom}. Event extraction follows
+the trigger-and-argument scheme of ACE~\cite{doddington2004ace,ahn2006stages},
+and lexicon- and rule-based extractors remain common where transparency
+matters~\cite{hogenboom2016survey}. Our acquisition relies on boilerplate
+removal~\cite{kohlschutter2010boilerplate} as implemented in
+trafilatura~\cite{barbaresi2021trafilatura} and on exact-hash deduplication
+(near-duplicates~\cite{broder1997resemblance} are deliberately kept,
+Section~\ref{sec:pipeline}); extraction uses spaCy~\cite{honnibal2020spacy}
+and translation NLLB-200~\cite{nllb2022}.
+
+\paragraph*{Ontology specification and evaluation}
+Competency questions, the questions a knowledge base must be able to answer,
+are an established way to scope and evaluate an
+ontology~\cite{gruninger1995ontology,noy2001ontology,ren2014cq,bezerra2013cq}.
+We run them as Cypher queries~\cite{francis2018cypher} over a property
+graph~\cite{angles2018pgm}.
+
+% =============================================================================
+\section{Requirements}
+\label{sec:requirements}
+
+The ontology was derived from five competency questions (CQs) fixed with the
+project's domain requirements before construction (Table~\ref{tab:cqs}).
+Each CQ names the ontology elements it needs; an element that no CQ needs was
+not added. A further requirement is traceability: every event, entity
+mention, time expression and claim must point to the article that reported
+it, and the article must keep its original text next to the English
+translation, so that every extraction and translation can be audited.
+
+\begin{table}[t]
+\caption{Competency Questions and the Elements They Require}
+\label{tab:cqs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.6cm}p{4.3cm}p{2.7cm}@{}}
+\toprule
+\textbf{CQ} & \textbf{Question} & \textbf{Requires} \\
+\midrule
+CQ1 & How did China--Romania economic relations evolve from 2020 to 2026? & economic event types, event time, participants \\
+CQ2 & Which Romanian institutions were most often connected to Chinese companies? & entity types, event participation \\
+CQ3 & Which bilateral trade, diplomatic, cultural or policy events were reported in a given period? & event types, time, both countries as participants \\
+CQ4 & Which claims were contradicted or remained unverified? & claims, sources, verification labels \\
+CQ5 & Which research collaborations involve authors from both countries? & Technology- and EducationCooperation, persons \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{The Ontology}
+\label{sec:ontology}
+
+\subsection{Event Types}
+
+Table~\ref{tab:taxonomy} lists the 11 event types. They cover the four areas
+named by the CQs (economy, diplomacy, culture and education, policy and
+security) at the granularity at which a bilateral event is usually reported
+in one sentence. Each type is aligned with a CAMEO code and an IPTC Media
+Topic, so that the graph can be compared with GDELT and with newsroom
+classifications. CAMEO codes interactions between political actors; types
+with non-state actors (CompanyActivity) or without a CAMEO counterpart
+(EducationCooperation, CulturalExchange) are mapped to the nearest code and
+marked as such.
+
+\begin{table}[t]
+\caption{Event Types and Their Alignment}
+\label{tab:taxonomy}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Event type} & \textbf{CAMEO} & \textbf{IPTC Media Topic} \\
+\midrule
+DiplomaticMeeting      & 04 Consult & Politics/Diplomacy \\
+TradeAgreement         & 057 Sign formal agreement & Economy/Trade \\
+InvestmentProject      & 061 Cooperate economically & Economy/Investment \\
+InfrastructureProject  & 061 Cooperate economically & Economy/Construction \\
+CompanyActivity        & 061 Cooperate econ.$^{*}$ & Economy/Companies \\
+TechnologyCooperation  & 06 Material cooperation & Science/Research \\
+EducationCooperation   & 05 Diplomatic coop.$^{*}$ & Education \\
+CulturalExchange       & 05 Diplomatic coop.$^{*}$ & Arts/Culture \\
+PolicyStatement        & 01 Public statement & Politics \\
+SecurityStatement      & 01 Public statement & Defence \\
+SanctionOrRestriction  & 163 Embargo/sanctions & Politics/Sanctions \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize $^{*}$Nearest code; CAMEO has no direct
+equivalent.}
+\end{table}
+
+\subsection{Time Model}
+
+Time is represented at two levels. A \texttt{TemporalExpression} node stores
+one TIMEX3 expression as found in the text: its surface form, its kind
+(absolute date, relative date, interval, relative interval, deadline or
+duration), its normalised ISO~8601 value, its granularity, whether it was
+resolved and whether it is ambiguous, the anchor date used for a relative
+expression, a confidence, and the resulting interval $[b,e]$ as
+\texttt{start\_date} and \texttt{end\_date}. The interval follows the
+granularity: a day gives $b=e$, a month spans its first to its last day, a
+year 1~January to 31~December, and a duration (``for three years'') has no
+interval. An \texttt{Event} carries the interval of the expression linked to
+it in the same two properties.
+
+A degenerate interval corresponds to an OWL-Time \emph{Instant}, a proper one
+to an \emph{Interval} with \emph{hasBeginning} and \emph{hasEnd}, and
+granularity to the unit of a \emph{DateTimeDescription}. A missing end is
+read as a point and a missing start as an unknown time. The correspondence is
+conceptual, since the graph is a property graph. The qualitative relation
+between two events' intervals is computed on demand as one of Allen's 13
+relations~\cite{allen1983interval}, with a fixed resolution order for
+single-day intervals (before/after, equals, meets, shared start or end, then
+overlap and containment); it is not stored as an edge. Publication time is
+kept apart from event time, because a report can describe the past.
+
+\subsection{Lifecycles}
+
+Several event types describe processes rather than single occurrences: an
+agreement is proposed, negotiated, signed and ratified; a project is
+announced, built and completed. Each type $\tau$ therefore has a finite-state
+lifecycle $(Q_\tau,E_\tau)$ of 3--5 states (Table~\ref{tab:lifecycles}) with
+legal transitions $E_\tau$; for TradeAgreement,
+proposed$\to\{$negotiating, signed, rejected$\}$,
+negotiating$\to\{$signed, rejected$\}$ and signed$\to\{$ratified,
+rejected$\}$. A state without outgoing transitions is terminal, and
+self-loops are allowed where repetition is meaningful (a meeting postponed
+twice). Each state has a natural-language template (``The trade agreement
+was signed.''), so that a sentence can be mapped to a state by textual
+entailment. The lifecycles encode domain knowledge about the order in which
+reports of one process can appear and are used when reports of the same
+event disagree (companion paper). They are hand-authored and not yet
+validated against the literature on diplomatic or economic processes.
+
+\begin{table}[t]
+\caption{Lifecycle States per Event Type}
+\label{tab:lifecycles}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lp{5.0cm}@{}}
+\toprule
+\textbf{Event type} & \textbf{States (terminal states in italics)} \\
+\midrule
+DiplomaticMeeting     & scheduled, postponed, \emph{held}, \emph{cancelled} \\
+TradeAgreement        & proposed, negotiating, signed, \emph{ratified}, \emph{rejected} \\
+InvestmentProject     & announced, under construction, suspended, \emph{completed} \\
+InfrastructureProject & planned, under construction, suspended, \emph{completed}, \emph{cancelled} \\
+CompanyActivity       & announced, launched, expanded, \emph{closed}, \emph{cancelled} \\
+TechnologyCooperation & proposed, agreed, implemented, \emph{discontinued} \\
+EducationCooperation  & proposed, established, active, \emph{ended} \\
+CulturalExchange      & planned, postponed, \emph{held}, \emph{cancelled} \\
+PolicyStatement       & announced, reaffirmed, revised, \emph{retracted} \\
+SecurityStatement     & issued, reaffirmed, \emph{retracted} \\
+SanctionOrRestriction & proposed, imposed, extended, \emph{lifted} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Claims, Sources and Provenance}
+
+An event extracted from a sentence is an interpretation; the sentence in its
+article is the evidence. The ontology keeps the two apart. A \texttt{Claim}
+records one event mention: the sentence, the event type, the event key, the
+claim key, the participant identifiers and the linked time expression. It
+points to the event it reports (\texttt{RELATED\_TO}) and to its article
+(\texttt{REPORTED\_IN}). Events, entities and time expressions also point to
+their article, so every fact can be traced to a URL, a publication time and
+a source domain, the information PROV-O expresses with
+\emph{wasDerivedFrom}. Sources are described at two levels: each domain has
+a prior credibility, and each domain is mapped by suffix to a
+\emph{publisher network} (Xinhua, People's Daily and CGTN are configured),
+so that the language editions of one media group count as one source. Claims
+about the same event are grouped and labelled \emph{corroborated},
+\emph{weakly supported}, \emph{contradictory} or \emph{unresolved}; the
+groups and labels are stored next to the graph and joined with it to answer
+CQ4.
+
+\subsection{Property-Graph Schema}
+
+Fig.~\ref{fig:schema} shows the schema. The five node labels carry
+uniqueness constraints on their identifiers, and six indexes cover the
+article's publication time and source domain, the entity type, the event
+type and event key, and the pair (start, end) of time expressions.
+Identifiers are truncated SHA-256 hashes of their content (for an event:
+article, event type, sentence index and trigger), so the same input always
+yields the same node. Entities have one of four types (Person,
+Organization, Location, Country) and a canonical name resolved from an alias
+table (e.g.\ \emph{PRC}, \emph{România}). \texttt{MENTIONS} edges are keyed
+by mention, so an article that names an entity several times keeps every
+mention with its character offsets. \texttt{INVOLVES} carries a
+\texttt{role} property that the current loader always sets to
+\emph{participant}; the syntactic role is used during extraction but not yet
+stored.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{../shared/fig_schema}}
+\caption{Property-graph schema in Neo4j: node labels with their main
+properties and the edges between them. Every node except \texttt{Article}
+points to the article it was extracted from (\texttt{REPORTED\_IN}).}
+\label{fig:schema}
+\end{figure}
+
+% =============================================================================
+\section{Construction Pipeline}
+\label{sec:pipeline}
+
+Fig.~\ref{fig:system} shows the pipeline. Every stage reads and writes SQLite
+(two numbered schema migrations) and JSON files per article and stage, and
+the raw HTML of each page is archived, so any stage can be rerun alone and
+any result traced back. One YAML file, overridable by environment variables,
+holds all configuration. New articles are deduplicated against the store
+and processed without touching existing ones.
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{../shared/fig_construction}}
+  \caption{Graph construction on an illustrative running example. Articles in
+  several languages are discovered through GDELT and RSS feeds and pass the
+  acquisition steps (counts: Corpus~B, Section~\ref{sec:evaluation}); in
+  each relevant sentence, entities, the event trigger and its arguments and
+  the TIMEX3 expression are tagged, and each event mention becomes a claim;
+  events, participants, times, articles and claims are merged into the Neo4j
+  graph (grey: the rest of the graph).}
+  \label{fig:system}
+\end{figure*}
+
+\subsection{Acquisition}
+
+\paragraph*{Discovery}
+Articles are discovered through three channels. The GDELT~2.0 DOC API is
+queried in \texttt{artlist} mode for both country names (up to 250 article
+stubs per request, each with URL, title and date), with at least 6~s between
+requests, since the service allows one request every 5~s. The GDELT Global
+Knowledge Graph in BigQuery serves historical bulk selection by location
+codes and themes (Section~\ref{sec:evaluation}). Four RSS feeds (Google News
+with both country names, Radio Romania International, Radio Free Europe and
+the capital-markets feed of Bursa.ro) carry a configured prior credibility
+between 0.6 and 0.8 and a country assignment. Google News links are redirect
+wrappers; a resolver decodes them to the publisher's URL, without which every
+such article would carry the domain \texttt{news.google.com} and source
+diversity would collapse.
+
+\paragraph*{Processing}
+Each URL then passes seven steps.
+(1)~\emph{URL deduplication} by the SHA-256 hash of the URL against all
+stored articles.
+(2)~\emph{Full-text scraping}: 16 workers download pages ahead of processing,
+with a 1.5~s pause per request, a 10~s timeout and up to three attempts with
+increasing back-off; trafilatura extracts the main text in its
+recall-oriented mode, without comments and tables. The DOC API returns no
+text, so without this step every later module would see headlines only. A
+body shorter than 500 characters, with Chinese, Japanese and Korean
+characters counted three times, is treated as a cookie wall, paywall stub or
+index page, and the article is kept with its title only, as are pages that
+cannot be downloaded.
+(3)~\emph{Language identification} with langdetect, seeded for
+reproducibility and run on the first 2,000 characters (texts under 50
+characters are \emph{unknown}). On a country-code domain (34 are mapped,
+e.g.\ \texttt{.cn}, \texttt{.ro}, \texttt{.ru}), a non-English result that
+the domain does not allow, including \emph{unknown}, is replaced by the
+domain's language; English is always accepted, since many national outlets
+publish English editions.
+(4)~\emph{Translation} to English. For the 38 languages configured for
+NLLB-200, the distilled 600M model~\cite{nllb2022} runs locally (in half
+precision on a GPU): the text is split into sentences, packed into pieces of
+at most 400 characters, sorted by length to reduce padding and decoded
+greedily without repeated trigrams; a small glossary fixes Chinese names the
+model garbles (e.g.\ the Cernavodă nuclear plant). Other languages fall back
+to the free Google Translate endpoint, in chunks of at most 4,500
+characters, with a global spacing of 0.25~s between requests, two attempts
+per chunk, a circuit breaker that pauses 10 minutes (doubling up to one
+hour) after three consecutive failures, and a check that rejects an HTML
+error page returned as a translation. The original text is stored next to
+the translation. If translation fails, the article is stored with an error
+status and not processed further; pages of unknown language are not
+translated.
+(5)~\emph{Content deduplication} by the SHA-256 hash of the cleaned text,
+which removes syndicated copies. Near-duplicates are deliberately kept:
+reports of one story by different outlets are the evidence that
+corroboration needs.
+(6)~\emph{Relevance}: title and text must match whole-word aliases of both
+countries, 71 for China (from \emph{Beijing} and \emph{Xi Jinping} to
+\emph{Belt and Road} and \emph{Renminbi}) and about 60 for Romania. The
+Romanian list is broad: besides names, cities and institutions it contains
+\emph{Black Sea}, \emph{Danube}, \emph{Moldova} and short forms such as
+\emph{ro}, \emph{MAI} and \emph{AUR}. In the configured feed-aware mode, an
+article from a feed assigned to one country needs only an alias of the
+other. Articles that match a sports-competition marker (federation acronyms
+such as \emph{ITTF} or \emph{UEFA}, sports-section tags) are excluded, since
+sports results fit none of the event types. The reason for each decision is
+stored with the article.
+(7)~\emph{Persistence} to SQLite and JSON.
+
+\subsection{Extraction}
+
+\paragraph*{Entities}
+Text is segmented and parsed with spaCy's \texttt{en\_core\_web\_sm}. Five
+rule passes run on every sentence: country aliases (confidence 0.99), a
+gazetteer of 22 surface forms of Chinese and Romanian cities, persons
+introduced by a title such as \emph{President}, \emph{Prime Minister} or
+\emph{Ambasadorul} (0.93), organisations identified by keywords in English
+or Romanian such as \emph{Ministry}/\emph{Ministerul} or \emph{University}
+(0.9) or by all-capital acronyms (0.78), and capitalised spans as person
+candidates (0.74). Mentions of spaCy's statistical recogniser are added with
+confidence 0.85: PERSON, ORG, LOC and FAC are mapped to the four entity
+types, a GPE becomes a Country if it matches a country alias and a Location
+otherwise, and demonyms (NORP) are ignored. Leading determiners and
+possessives are stripped, so that \emph{the United Nations} and
+\emph{China's} land on their canonical forms, and exact duplicates are
+removed by character span and type.
+
+\paragraph*{Events}
+A trigger lexicon per event type has two parts: verb lemmas (e.g.\
+\emph{sign}, \emph{agree} for TradeAgreement; \emph{meet}, \emph{visit},
+\emph{discuss} for DiplomaticMeeting) and regular expressions, which also
+include Romanian triggers (\emph{semnat}, \emph{întâlnire}). A dependency
+layer fires on verbs whose lemma is a trigger, at most once per type and
+sentence, and takes as participants the entities inside the verb's core
+arguments (\texttt{nsubj}, \texttt{nsubjpass}, \texttt{dobj},
+\texttt{attr}, \texttt{agent}, \texttt{dative}, \texttt{oprd}, and objects
+of its prepositions) or, if there are none, all entities of the sentence. A
+regular-expression layer then fills the (sentence, type) pairs the
+dependency layer missed and takes all entities of the sentence. Confidence is
+heuristic: for the dependency layer $0.66+\min(0.24,0.05\,n)$, plus 0.08 with
+syntactic arguments and 0.04 with a time expression, capped at 0.97, where
+$n$ is the number of participants; for the regular-expression layer
+$0.62+\min(0.28,0.06\,n)$, plus 0.05 with a time expression.
+
+\paragraph*{Relations}
+Relations between entities of one sentence come from surface patterns
+(\emph{participated in}, \emph{located in}, \emph{announced by},
+\emph{invested in}) and from open \texttt{syntactic:<lemma>} relations read
+off dependency arcs. They are stored as \texttt{RELATED\_TO} edges between
+entities but not used by any CQ.
+
+\paragraph*{Time expressions}
+HeidelTime~\cite{strotgen2010heideltime} in news mode annotates TIMEX3
+expressions and normalises them to ISO~8601, using the publication date as
+document creation time, so that ``last week'' is resolved relative to the
+article. If HeidelTime or its tagger is unavailable, a regular-expression
+normaliser takes over; it recognises absolute dates, relative dates
+(``yesterday'', \emph{ieri}), relative intervals (``last month''),
+intervals (``from March to May''), deadlines (``by 2027'') and durations,
+including Romanian month names, with fixed confidences between 0.45 (an
+interval with an open start) and 0.96 (a relative day). An event is linked
+to the first time expression of its own sentence; without one its interval
+is unknown. Queries that need a date fall back to the publication date.
+
+\subsection{Loading and Querying}
+
+Records are loaded in batches of 500 with one parameterised
+\texttt{UNWIND}/\texttt{MERGE} query per node or edge type, so repeated
+loads never duplicate nodes or edges. Each event query requires China and
+Romania to be participants of the event itself: two \texttt{EXISTS}
+sub-queries ask for an \texttt{INVOLVES} edge to an entity whose canonical
+name contains \emph{china} and one whose name contains \emph{romania}. An
+event's date is \texttt{coalesce}(start, end, publication time). CQ2 is the
+loosest query: a ``Chinese company'' is an organisation whose canonical name
+contains \emph{china}, and a ``Romanian institution'' one whose name contains
+\emph{romania}, both participants of the same event.
+
+% =============================================================================
+\section{Evaluation}
+\label{sec:evaluation}
+
+\subsection{Corpora}
+
+Table~\ref{tab:corpora} summarises the data. Corpus~A, the development
+corpus, was collected through the DOC API and the RSS feeds; the graph and
+the CQs are evaluated on its snapshot of 26~August~2026, translated with
+Google Translate before the local model was introduced. Corpus~B tests
+acquisition at scale: up to 20,000 articles of 2023 selected from the GKG in
+which both \texttt{\#RO\#} and \texttt{\#CH\#} occur at least twice among
+the location codes and no sports theme is present. Its build took about
+11~hours in five resumable runs.
+
+\begin{table}[t]
+\caption{Corpora}
+\label{tab:corpora}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \textbf{A: development} & \textbf{B: GDELT 2023} \\
+\midrule
+Discovery              & DOC API, 4 RSS feeds & GKG (BigQuery) \\
+Publication period     & 2019--2026           & 2023 \\
+Candidate URLs         & --                   & 19,996 \\
+Articles stored        & --                   & 18,002 \\
+Relevant articles      & 181                  & 2,010 \\
+Main languages         & English              & ru, zh, ro, others \\
+Translation            & Google Translate     & NLLB-200 (600M) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Competency Questions on Corpus A}
+
+The graph answers all five CQs (Fig.~\ref{fig:cq}). Requiring both countries
+to be participants of the event, instead of accepting any event in an
+article that mentions both, reduces the answers by a factor of 3.9 (CQ3,
+1,146 to 297 events), 4.0 (CQ1, 355 to 88) and 9.3 (CQ2, 28 to 3
+institutions). Participants come from the event's own sentence, so a country
+the article names elsewhere is not a participant; the gap therefore measures
+both how loose article-level co-occurrence is and how much the event-level
+answer depends on argument extraction, and both counts should be reported.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_cq}
+\caption{Competency questions on Corpus~A. Top: event-level participation
+(orange) against article-level co-occurrence (grey). Bottom: verification
+labels of the 898 claim groups (CQ4).}
+\label{fig:cq}
+\end{figure}
+
+\paragraph*{CQ1 and CQ3}
+The 88 economic events of 2020--2026 are CompanyActivity (27),
+InvestmentProject (26), InfrastructureProject (25) and TradeAgreement (10),
+which reflects the business focus of the RSS feeds. Fig.~\ref{fig:eventtypes}
+breaks down the bilateral events of all periods by type.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_eventtypes}
+\caption{Bilateral events by type in the Corpus~A graph (CQ3 over all
+periods).}
+\label{fig:eventtypes}
+\end{figure}
+
+\paragraph*{CQ2}
+Only three Romanian institutions appear as event participants together with
+a Chinese company. The article-level count is mostly co-mention, and the
+name-based definition of both sides misses institutions whose names contain
+neither country.
+
+\paragraph*{CQ4}
+Of 898 claim groups, 851 (94.8\%) rest on a single report, 23 are weakly
+supported, 16 contradictory and 8 corroborated. Grouping by exact signature
+alone would give 1,087 groups, 99.4\% single-source; semantic grouping is
+what makes CQ4 informative. Mapping domains to publisher networks changes
+the source diversity of 2 groups here, and is expected to matter more in
+wire-heavy corpora: in the largest such group of our data, eight domains
+reduce to five independent sources. The 16 contradictory groups have not been
+verified individually; the companion paper shows that most automatically
+flagged contradictions between real reports are not contradictions.
+
+\paragraph*{CQ5}
+The 45 research-collaboration events include genuine cases (a technology
+transfer to Romania, a ministerial statement on IT cooperation) but also
+trigger words (\emph{research}, \emph{collaborate}) matched in the prose of a
+long analytical report. CQ answers measure what the graph contains, not
+whether it is correct.
+
+\subsection{Extraction Quality}
+
+On a development set of 25 Corpus~A sentences with a single, unadjudicated
+annotation and deliberately hard cases (a metaphorical \emph{build}, plural
+triggers), the hybrid entity recogniser reaches $F_1=0.869$ ($P=0.791$,
+$R=0.964$) against 0.769 for the rules alone, and event typing reaches
+$F_1=0.746$ with the dependency layer against 0.742 with the regular
+expressions alone: the dependency layer adds recall and costs precision.
+These are small, single-annotator numbers. Blind samples for a proper
+estimate, drawn with a fixed seed from Corpus~A (100 events, 80 time
+expressions, 100 entity mentions), are being labelled by two annotators.
+
+\subsection{Acquisition and Relevance at Scale (Corpus B)}
+
+Fig.~\ref{fig:funnel} traces the 19,996 candidate URLs. Deduplication leaves
+18,002 articles. Full text could be scraped for 8,438 (46.9\%); the other
+pages failed mostly with HTTP~403 (5,104), timeouts or connection errors
+(1,619), no extractable text (701) and HTTP~404 (629), and were kept with
+their titles. Only 54 articles (0.3\%) failed translation.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_funnel}
+\caption{Corpus~B through acquisition. \emph{Relevant}: both countries occur
+in the article; \emph{same sentence}: both occur in one sentence.
+Percentages are of stored articles.}
+\label{fig:funnel}
+\end{figure}
+
+\paragraph*{Relevance precision}
+Of the 18,002 stored articles, 2,010 (11.2\%) mention both countries; most of
+the rest mention neither (11,391), and 8,902 of those are title-only. Only 693
+relevant articles (34\%, 95\% CI 32--37\%) name both countries in one
+sentence. In a manual audit of 40 randomly sampled relevant articles, only 3
+(8\%, 95\% CI 3--20\%) concern China--Romania relations (Fig.~\ref{fig:audit});
+the others are mostly one-country stories that mention the other country in
+passing and lists of countries. In 2023 the two countries co-occur mainly as
+actors around the war in Ukraine: 1,017 relevant articles mention Russia and
+801 Ukraine, against 56 for the Belt and Road or 16+1 framework and 39 for
+Huawei or 5G. Relevant articles are spread over the whole year
+(Fig.~\ref{fig:monthly}), so the problem is not a burst of one story.
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_audit}
+\caption{Manual audit of 40 random ``relevant'' Corpus~B articles.}
+\label{fig:audit}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{../shared/plot_monthly}
+\caption{Relevant Corpus~B articles per month of 2023.}
+\label{fig:monthly}
+\end{figure}
+
+\paragraph*{Error sources}
+The audit exposed three. (i)~The short alias \texttt{ro} matches unrelated
+tokens (for instance the Korean name Ro) and is the only Romania match in 180
+relevant articles (9\%). (ii)~238 relevant articles contain chess, Olympic or
+tournament vocabulary that the sports markers do not cover. (iii)~NLLB-200
+often produces fluent but unrelated translations of Chinese pages, while the
+Russian output we inspected was faithful.
+
+\paragraph*{Extraction at scale}
+Run on the 2,010 relevant articles, extraction produced 37,659 events. Two
+claim-grouping steps did not scale and were rewritten without changing their
+output (identical embeddings and matched pairs): embedding all claims of an
+event type in one pass exhausted memory (7~GB), and the pairwise similarity
+loop reached about 45 million comparisons for one type; both now run in
+batches over block similarity matrices.
+
+% =============================================================================
+\section{Lessons Learned}
+\label{sec:lessons}
+
+\paragraph*{Silent failures appear at scale}
+Two failures produced plausible output and would have gone unnoticed without
+inspecting the data. First, before full-text scraping was added, every
+module ran on headlines, because the DOC API returns no text: all 303
+articles of an early corpus had an empty body. Second, once long bodies were
+sent to the free Google Translate endpoint without spacing, rate limiting
+began almost at once, and some ``successful'' translations were the
+service's HTML error page. Keeping the original text next to the
+translation, and the raw HTML next to both, is what made this class of error
+auditable.
+
+\paragraph*{Relevance is the bottleneck}
+Co-occurrence of two country names selects mostly articles that are not
+about the relationship, and broad aliases make it worse. A same-sentence
+requirement would be stricter, but its precision is not yet measured; a
+learned relevance classifier trained on audited articles is the better
+route, and the short and geographic Romanian aliases must go.
+
+\paragraph*{Event time is the weak link of a TKG from news}
+An event is linked only to a time expression in its own sentence, and most
+sentences that report an event carry none (in an earlier run on 322
+articles, 86\% of events had no linked time). Inspection of the linking code
+revealed a further defect: time expressions are assigned to sentences by a
+regular-expression splitter, while entities and events use spaCy's sentence
+segmentation, and events are linked to times by sentence index. Whenever the
+two segmentations differ (an abbreviation such as \emph{U.S.}, a decimal
+number), the indices drift and an event may receive another sentence's time
+or none. Every temporal feature of the graph depends on this link. Falling
+back to the publication date is easy but wrong for reports about the past;
+a single segmentation and linking to times in neighbouring sentences or the
+article's lead are the most valuable fixes to the extractor.
+
+% =============================================================================
+\section{Limitations and Availability}
+\label{sec:limitations}
+
+The study covers one bilateral domain. Corpus~A is small and mostly English;
+Corpus~B covers one year and was built before three pipeline changes
+(storing the original text, the country-domain language prior and
+discarding short bodies); a rebuild of both corpora (18,212 URLs) with the
+current pipeline is in progress. The ontology is realised as a property
+graph; an OWL/RDF serialisation with explicit mappings to OWL-Time, SEM and
+PROV-O is planned but not implemented, as is writing claim groups into
+Neo4j. Relation extraction is rule-based and has not been evaluated against
+gold labels, and entities are not linked to an external knowledge base. Two
+functions strip a leading \texttt{www.} with a character-set operation that
+also removes leading \texttt{w} characters (\texttt{wenxuecity.com}), which
+can affect publisher-network resolution.
+
+Code, configuration, schema migrations, the CQ queries, the audit sample and
+the extraction samples are released; article texts are copyrighted and are
+not redistributed, but the corpora can be rebuilt from the released URLs
+with the pipeline. Dependencies are pinned and about 200 unit tests run
+offline. The scraper identifies itself as a research bot.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an event ontology and a construction pipeline for a temporal
+knowledge graph of China--Romania news, specified and evaluated through five
+competency questions. The graph answers all five, but only event-level
+participation gives answers that mean what the questions ask. At scale,
+acquisition holds up while relevance does not, and silent failures are found
+only because every fact keeps its source and original text. The next steps
+are a learned relevance filter, a single sentence segmentation and event
+times linked beyond the sentence, blind extraction estimates, and an RDF
+serialisation aligned with OWL-Time and PROV-O.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{../shared/refs}
+
+\end{document}

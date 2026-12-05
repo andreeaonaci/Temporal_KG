@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar=0.8pt, scale only axis, width=5.0cm, height=2.5cm, bar width=5pt,
+  xmin=0, xmax=21, xtick={0,5,10,15,20},
+  symbolic y coords={unrelated,consistent,evolution,contradiction},
+  ytick=data, yticklabels={{unrelated (6)},{consistent (19)},{evolution (8)},{contradiction (2)}},
+  yticklabel style={font=\scriptsize}, enlarge y limits=0.2,
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2},
+  legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);},
+  xlabel={Pairs called contradiction}]
+\addplot[fill=lC, draw=gC] coordinates {(6,unrelated) (17,consistent) (5,evolution) (1,contradiction)};
+\addplot[fill=badC!80, draw=badC] coordinates {(2,unrelated) (16,consistent) (0,evolution) (1,contradiction)};
+\legend{NLI alone, NLI + Allen gate}
+\end{axis}
+\end{tikzpicture}

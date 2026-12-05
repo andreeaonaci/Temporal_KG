@@ -1,0 +1,80 @@
+% Row: graph construction with the running example (no tikzpicture env).
+% Local canvas x 0..18, y 0..4.6.
+\node[ov stage] at (0.05,4.6) {News stream};
+\node[ov stage] at (3.0,4.6) {Acquisition};
+\node[ov stage] at (6.6,4.6) {Extraction};
+\node[ov stage] at (12.85,4.6) {Temporal knowledge graph};
+\draw[ov sep] (2.85,0.1) -- (2.85,4.55);
+\draw[ov sep] (6.45,0.1) -- (6.45,4.55);
+\draw[ov sep] (12.7,0.1) -- (12.7,4.55);
+
+% ---- A: multilingual articles
+\foreach \dx/\dy/\lg/\dom [count=\i] in {0.5/0.5/zh/xinhuanet.com, 0.25/0.25/ro/agerpres.ro, 0/0/en/reuters.com}{
+  \begin{scope}[shift={(0.25+\dx,1.25+\dy)}]
+    \draw[ov card] (0,0) rectangle (1.85,1.55);
+    \fill[black!12] (0.12,1.22) rectangle (1.25,1.37);
+    \foreach \yy/\w in {1.0/1.55,0.84/1.4,0.68/1.6,0.52/1.2,0.36/1.5}{\draw[line width=0.9pt, draw=black!15] (0.12,\yy) -- (0.12+\w,\yy);}
+    \node[font=\fontsize{4.8}{5.4}\selectfont\bfseries, draw=black!45, rounded corners=1pt, inner sep=0.8pt, fill=white] at (1.7,1.33) {\lg};
+    \node[font=\fontsize{4.6}{5}\selectfont, text=black!55, anchor=south west, inner sep=0.5pt] at (0.1,0.05) {\dom};
+  \end{scope}}
+\node[ov note, anchor=north] at (1.35,1.1) {GDELT DOC API, GKG\\4 RSS feeds};
+\coordinate (cards) at (2.6,2.25);
+
+% ---- B: acquisition funnel with the Corpus B counts
+\coordinate (f1) at (3.05,4.05); \coordinate (f2) at (6.25,4.05);
+\coordinate (f3) at (5.75,1.05); \coordinate (f4) at (3.55,1.05);
+\fill[black!4] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
+\draw[line width=0.5pt, draw=black!60] (f1) -- (f2) -- (f3) -- (f4) -- cycle;
+\foreach \i/\t in {0/{URL deduplication},1/{full text (trafilatura)},2/{language ID, domain prior},3/{NLLB-200 translation},4/{content deduplication},5/{CN + RO relevance}}{
+  \pgfmathsetmacro\yy{4.05-(\i+0.5)*0.5}
+  \node[font=\fsix] at (4.65,\yy) {\t};
+  \ifnum\i<5
+    \pgfmathsetmacro\yl{4.05-(\i+1)*0.5}
+    \pgfmathsetmacro\xl{3.05+0.5*(4.05-\yl)/3.0}
+    \pgfmathsetmacro\xr{6.25-0.5*(4.05-\yl)/3.0}
+    \draw[line width=0.3pt, draw=black!25] (\xl,\yl) -- (\xr,\yl);
+  \fi}
+\node[ov note, anchor=north] at (4.65,1.0) {Corpus B: 19,996 URLs $\to$\\18,002 stored $\to$ 2,010 relevant};
+\draw[ov flow] (cards) -- (3.2,2.25);
+
+% ---- C: extraction on one sentence
+\node[ov tok] (w1) at (6.75,3.05) {Romania};
+\foreach \w/\p/\t in {w2/w1/and, w3/w2/China, w4/w3/signed, w5/w4/an, w6/w5/energy, w7/w6/deal, w8/w7/on, w9/w8/12, w10/w9/June, w11/w10/2025.}{
+  \node[ov tok] (\w) at ([xshift=1.2pt]\p.base east) {\t};}
+\begin{scope}[on background layer]
+  \foreach \w/\c in {w1/entF, w3/entF, w4/evtF}{\fill[\c, rounded corners=1pt] ([xshift=-0.4pt,yshift=-0.6pt]\w.south west) rectangle ([xshift=0.4pt,yshift=0.4pt]\w.north east);}
+  \fill[timF, rounded corners=1pt] ([xshift=-0.4pt,yshift=-0.6pt]w9.south west) rectangle ([xshift=0.4pt,yshift=0.4pt]w11.north east);
+\end{scope}
+\draw[->, line width=0.45pt, draw=evtC, >={Stealth[length=2.2pt]}] (w4.north) to[out=140, in=40, looseness=0.9] node[ov rel, above, pos=0.5]{nsubj} (w1.north);
+\draw[->, line width=0.45pt, draw=evtC, >={Stealth[length=2.2pt]}] (w4.north) to[out=125, in=55, looseness=1.6] (w3.north);
+\draw[->, line width=0.45pt, draw=timC, >={Stealth[length=2.2pt]}] (w4.north) to[out=45, in=135, looseness=0.6] node[ov rel, above, pos=0.5]{same sentence} (w10.north);
+\node[ov tag, text=entC] at ([yshift=-1pt]w1.south) {ENTITY};
+\node[ov tag, text=entC] at ([yshift=-1pt]w3.south) {ENTITY};
+\node[ov tag, text=evtC] at ([yshift=-1pt]w4.south) {EVENT};
+\node[ov tag, text=timC] at ($([yshift=-1pt]w9.south west)!0.5!([yshift=-1pt]w11.south east)$) {2025-06-12};
+\node[ov tool, anchor=north west] (t1) at (6.75,2.35) {rules + spaCy};
+\node[ov tool, anchor=north west] (t2) at ([xshift=4pt]t1.north east) {trigger lexicon + parse};
+\node[ov tool, anchor=north west] (t3) at ([xshift=4pt]t2.north east) {HeidelTime};
+\node[draw=clmC, fill=clmF, line width=0.55pt, rounded corners=1.5pt, inner sep=2.5pt, font=\fsix, align=left, anchor=north west] (cl0) at (6.75,1.75)
+  {\textbf{\color{clmC}claim} $c=(s,\ \tau{=}\text{TradeAgreement},\ I{=}[\text{2025-06-12}],\ p,\ d)$\\
+   \textcolor{black!55}{event key and claim key: content hashes, used for exact grouping}};
+\node[ov note, anchor=north west, align=left] at (6.75,0.95) {Event time = first TIMEX3 of the same sentence; none $\Rightarrow I$ unknown.};
+\draw[ov flow] (6.27,2.25) -- (6.65,2.25);
+
+% ---- D: graph snippet
+\node[ov node=evt] (ev) at (15.2,2.55) {\textbf{Event}\\TradeAgreement};
+\node[ov node=ent] (ro) at (13.55,3.7) {Entity\\Romania};
+\node[ov node=ent] (cn) at (13.55,1.4) {Entity\\China};
+\node[ov node=tim] (tx) at (16.95,3.7) {TIMEX3\\2025-06-12};
+\node[ov node=g, draw=black!55, fill=white] (ar) at (16.95,1.4) {Article\\reuters.com};
+\node[ov node=clm] (cl) at (15.2,0.55) {Claim};
+\draw[ov arr, draw=entC] (ev) -- node[ov rel, sloped, above]{INVOLVES} (ro);
+\draw[ov arr, draw=entC] (ev) -- node[ov rel, sloped, below]{INVOLVES} (cn);
+\draw[ov arr, draw=timC] (ev) -- node[ov rel, sloped, above]{HAS\_TIME} (tx);
+\draw[ov arr] (ev) -- node[ov rel, sloped, below]{REPORTED\_IN} (ar);
+\draw[ov arr, draw=clmC] (cl) -- node[ov rel, left]{RELATED\_TO} (ev);
+\draw[ov arr] (cl) -- (ar);
+\foreach \p/\q in {{(12.95,2.55)}/ro, {(12.95,2.55)}/cn, {(17.75,2.55)}/tx, {(17.75,2.55)}/ar}{
+  \node[ov ctx] (x) at \p {}; \draw[line width=0.35pt, draw=black!20] (x) -- (\q);}
+\node[ov note, anchor=north] at (15.2,0.2) {Neo4j; CQ1--CQ5 in Cypher};
+\draw[ov flow] (cl0.east) -- (cl0.east -| 12.95,0);

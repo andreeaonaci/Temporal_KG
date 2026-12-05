@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[resultplot, xbar, scale only axis, width=4.3cm, height=2.9cm, bar width=5.5pt,
+  xmin=0, xmax=16.5, xtick={0,5,10,15},
+  symbolic y coords={Alias false positive,US politics,Sports or chess missed,About China--Romania relations,Calendars and currency tables,Lists of countries,One-country story},
+  ytick={Alias false positive,US politics,Sports or chess missed,About China--Romania relations,Calendars and currency tables,Lists of countries,One-country story},
+  yticklabel style={font=\scriptsize}, enlarge y limits=0.1,
+  nodes near coords, nodes near coords style={font=\scriptsize}, xlabel={Articles (of 40)}]
+\addplot[fill=lC, draw=gC, bar shift=0pt] coordinates {(1,Alias false positive) (2,US politics) (3,Sports or chess missed) (4,Calendars and currency tables) (13,Lists of countries) (14,One-country story)};
+\addplot[fill=entC, draw=entC, bar shift=0pt] coordinates {(3,About China--Romania relations)};
+\end{axis}
+\end{tikzpicture}

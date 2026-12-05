@@ -1,0 +1,78 @@
+% Shared macros, colours and plot styles for the three papers.
+% Needs: xcolor, amsmath, tikz/pgfplots (loaded by each paper before \input).
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{shapes.geometric,arrows.meta,fit,backgrounds,calc,positioning}
+
+% Greyscale-safe result plots in the paper's fonts.
+\pgfplotsset{
+  resultplot/.style={
+    width=\linewidth, axis lines*=left, tick align=outside,
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    legend style={font=\scriptsize, draw=none, fill=none},
+    every axis plot/.append style={line width=0.4pt},
+  },
+}
+
+% One colour per type, used in every figure: entity, event, time, claim,
+% learned model, decision, contradiction, greys.
+\definecolor{entC}{HTML}{2F6DB5}\definecolor{entF}{HTML}{DDE9F8}
+\definecolor{evtC}{HTML}{D27A22}\definecolor{evtF}{HTML}{FCE8D2}
+\definecolor{timC}{HTML}{2E8B57}\definecolor{timF}{HTML}{DCF0E3}
+\definecolor{clmC}{HTML}{7A55A8}\definecolor{clmF}{HTML}{EDE5F6}
+\definecolor{modC}{HTML}{3E4C9A}\definecolor{modF}{HTML}{E2E6F6}
+\definecolor{decC}{HTML}{A9790F}\definecolor{decF}{HTML}{FFF4D6}
+\definecolor{badC}{HTML}{C0392B}\definecolor{badF}{HTML}{F9DFDC}
+\definecolor{gC}{HTML}{6B6B6B}\definecolor{lC}{HTML}{C9C9C9}\definecolor{bgF}{HTML}{F5F6F8}
+\providecommand{\fsix}{\fontsize{6.2}{7.2}\selectfont}
+\providecommand{\ffive}{\fontsize{5.4}{6.2}\selectfont}
+
+% Notation
+\newcommand{\SEQ}{\mathrm{SEQ}}
+\newcommand{\COIN}{\mathrm{COIN}}
+\newcommand{\Allen}{\mathcal{A}}
+\newcommand{\Rel}{\mathcal{R}}
+\newcommand{\taum}{\tau_m}
+\newcommand{\taun}{\tau_n}
+
+% Shared style of the architecture figures (fig_system, fig_construction,
+% fig_adjudication): greyscale, grey fill = learned model, one accent (modC)
+% for the temporal adjudication steps, red for contradiction outcomes.
+\providecommand{\fdet}[1]{{\fsix\color{black!60}#1}}
+\tikzset{
+  af flow/.style={->, line width=0.55pt, draw=black!80, >={Stealth[length=3pt,width=2.6pt]}},
+  af arr/.style={->, line width=0.45pt, draw=black!55, >={Stealth[length=3pt,width=2.6pt]}},
+  af line/.style={line width=0.45pt, draw=black!55},
+  af stage/.style={draw=black!70, fill=white, line width=0.5pt, rounded corners=1.5pt,
+    minimum width=2.3cm, minimum height=1.15cm, text width=2.15cm, align=center,
+    inner sep=2pt, font=\scriptsize},
+  af model/.style={af stage, fill=black!7},
+  af acc/.style={af stage, draw=modC, line width=0.7pt},
+  af dec/.style={draw=modC, fill=white, line width=0.7pt, diamond, aspect=2.4,
+    inner sep=0.3pt, align=center, font=\scriptsize},
+  af out/.style={draw=black!55, fill=white, line width=0.45pt, rounded corners=2pt,
+    inner xsep=3pt, inner ysep=1.5pt, font=\fsix},
+  af bad/.style={af out, draw=badC, text=badC},
+  af frame/.style={draw=black!35, dashed, line width=0.45pt, rounded corners=3pt},
+  af sect/.style={font=\scriptsize\scshape, text=black!65, inner sep=1pt},
+  af lbl/.style={font=\fsix, text=black!65, inner sep=1.2pt},
+  af note/.style={font=\fsix, text=black!60, inner sep=1pt, align=center},
+}
+
+% Running-example overview figures (fig_row_construction, fig_row_adjudication).
+\tikzset{
+  ov stage/.style={font=\scriptsize\scshape, text=black!70, anchor=north west, inner sep=1pt},
+  ov sep/.style={line width=0.4pt, draw=black!25, dash pattern=on 1.5pt off 1.5pt},
+  ov flow/.style={->, line width=0.6pt, draw=black!75, >={Stealth[length=3.2pt,width=2.8pt]}},
+  ov arr/.style={->, line width=0.45pt, draw=black!55, >={Stealth[length=2.6pt,width=2.3pt]}},
+  ov card/.style={draw=black!55, fill=white, line width=0.45pt, rounded corners=1.2pt},
+  ov tok/.style={inner sep=0.8pt, anchor=base west, font=\fsix},
+  ov tag/.style={font=\fontsize{4.8}{5.4}\selectfont\bfseries, inner sep=0.4pt, anchor=north},
+  ov note/.style={font=\fsix, text=black!60, inner sep=1pt, align=center},
+  ov tool/.style={draw=black!45, fill=black!6, line width=0.4pt, rounded corners=1.5pt,
+    inner xsep=2.5pt, inner ysep=1.2pt, font=\fsix},
+  ov node/.style={draw=#1C, fill=#1F, line width=0.6pt, rounded corners=1.5pt,
+    inner xsep=2.5pt, inner ysep=1.5pt, font=\fsix, align=center},
+  ov ctx/.style={circle, draw=black!25, fill=white, line width=0.4pt, minimum size=2.6mm, inner sep=0pt},
+  ov rel/.style={font=\fontsize{4.6}{5}\selectfont\ttfamily, text=black!55, inner sep=0.6pt},
+}
+\colorlet{gF}{white}

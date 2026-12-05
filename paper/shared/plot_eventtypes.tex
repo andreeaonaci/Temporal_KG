@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+\begin{axis}[resultplot,
+  xbar, scale only axis, width=5.0cm, height=4.2cm, bar width=4.5pt,
+  xmin=0, xmax=64,
+  symbolic y coords={SanctionOrRestriction,TradeAgreement,SecurityStatement,
+    TechnologyCooperation,DiplomaticMeeting,EducationCooperation,InfrastructureProject,
+    CompanyActivity,InvestmentProject,PolicyStatement,CulturalExchange},
+  ytick=data, yticklabel style={font=\scriptsize},
+  enlarge y limits=0.05,
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  xlabel={Events},
+]
+\addplot[fill=evtC!80, draw=evtC] coordinates {
+  (2,SanctionOrRestriction) (10,TradeAgreement) (12,SecurityStatement)
+  (14,TechnologyCooperation) (27,DiplomaticMeeting) (31,EducationCooperation)
+  (33,InfrastructureProject) (37,CompanyActivity) (37,InvestmentProject)
+  (40,PolicyStatement) (54,CulturalExchange)
+};
+\end{axis}
+\end{tikzpicture}
